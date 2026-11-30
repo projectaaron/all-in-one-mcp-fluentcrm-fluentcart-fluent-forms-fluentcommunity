@@ -42,6 +42,8 @@ fluentMCP/
 │   │   ├── tool-map.ts           # The fast map: tool_map tool (overview/area/search), MCP
 │   │   │                         #   instructions string, map data for the generators
 │   │   ├── media.ts              # wp_media tools (upload_from_url/get/list, both modes)
+│   │   ├── update.ts             # Update notice: latest-release lookup (cached, silent on
+│   │   │                         #   failure, FLUENT_UPDATE_CHECK) + the line the tools show
 │   │   └── verify.ts             # verify_setup diagnostic tool
 │   └── products/
 │       ├── index.ts              # Registry: the ONLY line touched outside a new module

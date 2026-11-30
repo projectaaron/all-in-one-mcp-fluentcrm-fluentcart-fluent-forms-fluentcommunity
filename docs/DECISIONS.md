@@ -859,3 +859,31 @@ ungated, like a single Fluent Support reply. `booking_settings_install_plugin`
 is locked by default: the docs don't say which plugin it installs, so it is
 treated like the arbitrary-slug installers in Fluent Forms and FluentCart
 until a live check shows otherwise.
+
+## 2026-11-19 — Update notice instead of auto-update
+
+No install path updates itself: a `.mcpb` installed by hand is re-installed
+by hand, a config-file install is rebuilt, and every remote connector is the
+user's own deployment. Users had no way to learn a release existed short of
+revisiting the download page. The server cannot replace itself in any of
+the three, so it reports instead.
+
+- **Source:** `GET api.github.com/repos/<this repo>/releases/latest`,
+  `tag_name` only. The Release workflow creates that release for every
+  version, so no extra publishing step exists to forget.
+- **Where it shows:** the top of the `tool_map` overview (the tool most
+  sessions call first), `verify_setup` (text and a structured `update`
+  block) and the version line of `support_report`. Not in the MCP
+  `instructions`: those are sent at initialize, and waiting on a third-party
+  host there would delay every connection.
+- **Never in the way:** three second limit, one request a day shared by
+  every server in the process (the remote transports build one per
+  request), a failed lookup is retried after an hour, and every failure is
+  silent. Unauthenticated GitHub API calls are rate-limited per IP, so a
+  shared egress address (Cloudflare Workers) may get no answer; then there
+  is simply no notice.
+- **Privacy:** the request carries the server version and nothing else.
+  `FLUENT_UPDATE_CHECK=off` disables it. Only plain `x.y.z` tags count, so a
+  pre-release never prompts an update.
+- `tool_map` keeps `openWorldHint: false`: its answer is still built from
+  local data; the lookup only adds a line above it.

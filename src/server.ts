@@ -17,6 +17,7 @@ import { DiagnosticsLog, registerSupportReport, type Transport } from './core/su
 import { lockedRefusal, registerToolSpec, withDiagnostics, type ToolRuntime } from './core/tool-factory.js';
 import type { ProductModule } from './core/types.js';
 import { buildInstructions, mapAreasOf, registerToolMapTool, serverArea, type MapArea } from './core/tool-map.js';
+import { createUpdateChecker, updateNotice } from './core/update.js';
 import { registerVerifySetup, type ProductEntry } from './core/verify.js';
 import { PRODUCTS } from './products/index.js';
 import { SERVER_VERSION } from './version.js';
@@ -161,17 +162,20 @@ export function buildServer(config: ServerConfig, options: BuildOptions = {}): B
     return { module, status, client };
   });
 
-  registerToolMapTool(server, areas);
+  const transport = options.transport ?? 'unknown';
+  const checkUpdate = createUpdateChecker({ enabled: config.updateCheck === true });
+
+  registerToolMapTool(server, areas, async () => updateNotice(await checkUpdate(), transport));
   toolCount++;
 
-  registerVerifySetup(server, entries, config);
+  registerVerifySetup(server, entries, config, { check: checkUpdate, transport });
   toolCount++;
 
   // support_report needs the final tool count, so it registers last and
   // reads the count lazily through the context object.
   const known = knownToolNames();
   const unknownLocks = [...lockedTools].filter((n) => !known.has(n)).sort();
-  const supportCtx = { transport: options.transport ?? 'unknown', toolCount: 0, diagnostics, unknownLocks };
+  const supportCtx = { transport, toolCount: 0, diagnostics, unknownLocks, checkUpdate };
   registerSupportReport(server, entries, config, supportCtx);
   toolCount++;
 

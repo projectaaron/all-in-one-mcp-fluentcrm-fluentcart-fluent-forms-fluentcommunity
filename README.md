@@ -66,6 +66,7 @@ see [How this compares](#how-this-compares-to-the-native-fluent-mcps).
 - [API references](#api-references)
 - [How this compares to the native Fluent MCPs](#how-this-compares-to-the-native-fluent-mcps)
 - [Other AI clients](#other-ai-clients)
+- [Updating](#updating)
 - [Troubleshooting](#troubleshooting)
 - [Security model](#security-model)
 - [Development](#development)
@@ -234,6 +235,7 @@ All settings are environment variables (`.env.example` documents every one).
 | `FLUENT_MCP_TOKEN` | remote only | Shared secret for remote mode, 16+ characters |
 | `PORT`, `FLUENT_MCP_HOST` | remote only | Listen port (3000) and bind address (0.0.0.0) |
 | `FLUENT_HTTP_TIMEOUT_MS`, `FLUENT_HTTP_MAX_RETRIES` | no | HTTP tuning (30000 ms, 3 retries with backoff; writes are never blindly retried) |
+| `FLUENT_UPDATE_CHECK` | no | `on` (default) or `off`. When on, the server asks GitHub once a day whether a newer release exists and tells you in `verify_setup`, `support_report` and `tool_map`; see [Updating](#updating) |
 | `FLUENT_SUSPICIOUS_IP_PREFIXES` | no | Comma-separated IP prefixes that `crm_analytics_suspicious_contacts` treats as Tor/anonymizer exits, e.g. `185.220.,23.129.64.` (default: a built-in list of well-known Tor exit ranges) |
 
 ---
@@ -672,6 +674,26 @@ default mode, so existing claude.ai connectors are unaffected.
 
 ---
 
+## Updating
+
+Nothing updates itself. When a newer version is released, the server says
+so at the top of `tool_map`, in `verify_setup` and in `support_report`, with
+the version it found and how to update. To update:
+
+- **Desktop extension:** download the new `.mcpb` (same link as in
+  [Install](#a--claude-desktop-extension)) and drag it into
+  **Settings → Extensions** again.
+- **Config file:** replace the source with the new one, then
+  `npm install && npm run build` and restart your client.
+- **Remote connector:** redeploy from the new source, the same way you
+  deployed it ([docs/REMOTE.md](docs/REMOTE.md)).
+
+The notice comes from one request a day to GitHub's public releases API. It
+sends the server's version and nothing about your site, and it downloads
+nothing. `FLUENT_UPDATE_CHECK=off` turns it off.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Likely cause / fix |
@@ -682,6 +704,7 @@ default mode, so existing claude.ai connectors are unaffected.
 | No **Application Passwords** section on your WordPress profile | The site must use `https://`. A security plugin may have turned them off — in Wordfence: *Login Security → Settings*, uncheck "Disable WordPress application passwords"; Solid Security and All-In-One WP Security have similar options. Some hosts turn them off too, so ask your host |
 | 401 | Wrong or revoked credentials — create a fresh Application Password |
 | 401 even with a fresh Application Password | Your host or firewall is stripping the `Authorization` header, or a security plugin blocks REST API logins. Ask your host to pass the header through |
+| 401 on every product and you use FluentAuth | FluentAuth can refuse Application Password sign-ins. In **FluentAuth → Settings**: turn off "Block application passwords"; under **IP Access Rules**, if administrator sign-ins are limited to an allow list, add the IP the server connects from (your own computer's for the desktop extension); and clear any lockout from repeated failed attempts in FluentAuth's logs, or wait it out. Then create one fresh Application Password and run `verify_setup` |
 | 403 | The user lacks the plugin capability — or it's a customer-session tool (`cart_checkout_*`, `cart_customer_portal_*`) |
 | 404 | Plugin not active, wrong site URL (use the root), or a Pro endpoint without Pro |
 | 429 | The server retries with backoff; persistent 429s mean the site's limits need raising |
@@ -729,6 +752,9 @@ the problem and ask for the report in the same message.
 - Media sideloading refuses private, loopback, link-local and cloud-metadata
   addresses and never forwards your site credentials to the fetched URL.
 - Credentials never appear in logs, errors, or tool results.
+- Besides your site, the server contacts one other host: GitHub's public
+  releases API, once a day, for the [update notice](#updating)
+  (`FLUENT_UPDATE_CHECK=off` disables it).
 
 Full notes and how to report a vulnerability: [SECURITY.md](SECURITY.md).
 

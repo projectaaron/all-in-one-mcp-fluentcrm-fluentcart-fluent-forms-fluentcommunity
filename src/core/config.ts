@@ -27,6 +27,9 @@ export interface ServerConfig {
   /** Anonymizer/Tor IP prefixes for crm_analytics_suspicious_contacts, from
    *  FLUENT_SUSPICIOUS_IP_PREFIXES (comma-separated). Undefined = built-in list. */
   suspiciousIpPrefixes?: string[];
+  /** Ask GitHub for the latest release so verify_setup, support_report and
+   *  tool_map can say when an update exists. FLUENT_UPDATE_CHECK=off disables it. */
+  updateCheck: boolean;
 }
 
 /** Locked by default: operations no agent has any business executing —
@@ -127,6 +130,7 @@ export function loadConfig(envPrefixes: string[], env: NodeJS.ProcessEnv = proce
     credentials,
     toolMode: env.FLUENT_TOOL_MODE?.trim().toLowerCase() === 'grouped' ? 'grouped' : 'individual',
     lockedTools: parseLockedTools(env.FLUENT_LOCKED_TOOLS),
+    updateCheck: !['off', 'false', '0', 'no'].includes(env.FLUENT_UPDATE_CHECK?.trim().toLowerCase() ?? ''),
     ...(env.FLUENT_SUSPICIOUS_IP_PREFIXES?.trim()
       ? { suspiciousIpPrefixes: env.FLUENT_SUSPICIOUS_IP_PREFIXES.split(',').map((p) => p.trim()).filter(Boolean) }
       : {}),

@@ -8,6 +8,8 @@ import type { ServerConfig, ProductEnvStatus } from './config.js';
 import { FluentApiError } from './errors.js';
 import type { FluentClient } from './http.js';
 import type { ProductModule } from './types.js';
+import { updateNotice, type UpdateChecker } from './update.js';
+import type { Transport } from './support.js';
 
 export interface ProductEntry {
   module: ProductModule;
@@ -124,12 +126,17 @@ export async function runVerify(entries: ProductEntry[], config: ServerConfig): 
   return { ok, reports, lines };
 }
 
-export function registerVerifySetup(server: McpServer, entries: ProductEntry[], config: ServerConfig): void {
+export function registerVerifySetup(
+  server: McpServer,
+  entries: ProductEntry[],
+  config: ServerConfig,
+  update?: { check: UpdateChecker; transport: Transport }
+): void {
   server.registerTool(
     'verify_setup',
     {
       description:
-        'Check this MCP server\'s setup: site reachability, per-product credentials, plugin presence, and one harmless read per configured product. Run this first after installing.',
+        'Check this MCP server\'s setup: site reachability, per-product credentials, plugin presence, one harmless read per configured product, and whether a newer version of this server has been released. Run this first after installing.',
       inputSchema: {},
       outputSchema: {
         site: z.string().optional(),
@@ -147,14 +154,18 @@ export function registerVerifySetup(server: McpServer, entries: ProductEntry[], 
             detail: z.string().optional(),
           })
         ),
+        update: z
+          .object({ current: z.string(), latest: z.string().optional(), update_available: z.boolean() })
+          .optional(),
       },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async () => {
-      const { ok, reports, lines } = await runVerify(entries, config);
+      const [{ ok, reports, lines }, status] = await Promise.all([runVerify(entries, config), update?.check()]);
+      const notice = status && update ? updateNotice(status, update.transport) : undefined;
       return {
-        content: [{ type: 'text' as const, text: lines.join('\n') }],
-        structuredContent: { site: config.siteUrl, ok, products: reports },
+        content: [{ type: 'text' as const, text: [...lines, ...(notice ? [notice] : [])].join('\n') }],
+        structuredContent: { site: config.siteUrl, ok, products: reports, ...(status ? { update: status } : {}) },
       };
     }
   );

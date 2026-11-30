@@ -256,7 +256,7 @@ export function buildInstructions(areas: MapArea[], mode: ToolMode): string {
   ].join(' ');
 }
 
-export function registerToolMapTool(server: McpServer, areas: MapArea[]): void {
+export function registerToolMapTool(server: McpServer, areas: MapArea[], updateLine?: () => Promise<string | undefined>): void {
   server.registerTool(
     'tool_map',
     {
@@ -282,7 +282,8 @@ export function registerToolMapTool(server: McpServer, areas: MapArea[]): void {
       } else if (args.search) {
         text = renderSearch(areas, args.search);
       } else {
-        text = renderOverview(areas);
+        const notice = await updateLine?.();
+        text = notice ? `${notice}\n\n${renderOverview(areas)}` : renderOverview(areas);
       }
       return { content: [{ type: 'text' as const, text }] };
     }

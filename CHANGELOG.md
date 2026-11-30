@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+- Troubleshooting: a 401 on every product with FluentAuth installed, and the
+  three FluentAuth settings that cause it (application passwords blocked, IP
+  access rules, failed sign-in lockout). Checked against FluentAuth 3.2.0.
+
+### Added
+- **Update notice.** No install updates itself, so the server now checks
+  GitHub's public releases API for the latest version (once a day, three
+  second limit, silent on failure) and, when a newer one exists, says so at
+  the top of the `tool_map` overview, in `verify_setup` (text line plus an
+  `update` block: `current`, `latest`, `update_available`) and next to the
+  version in `support_report`. The line names both versions, how to update
+  for the way the server is running, and the download page. The request
+  carries only the server version; nothing is downloaded or installed.
+  `FLUENT_UPDATE_CHECK=off` disables it.
+
 ## 1.7.0 — 2026-11-19
 
 ### Added

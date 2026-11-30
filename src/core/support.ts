@@ -11,6 +11,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { DEFAULT_LOCKED_TOOLS, type ServerConfig } from './config.js';
 import { runVerify, type ProductEntry } from './verify.js';
 import { SERVER_VERSION } from '../version.js';
+import type { UpdateChecker } from './update.js';
 
 export const ISSUES_URL = 'https://github.com/projectaaron/all-in-one-mcp-fluentcrm-fluentcart-fluent-forms-fluentcommunity/issues';
 export const SUPPORT_URL = 'https://upfluent.io/support/';
@@ -157,6 +158,8 @@ export interface SupportContext {
   diagnostics: DiagnosticsLog;
   /** FLUENT_LOCKED_TOOLS entries that match no tool — they lock nothing. */
   unknownLocks?: string[];
+  /** Latest-release lookup; run with the live checks (probe). */
+  checkUpdate?: UpdateChecker;
 }
 
 function runtimeLine(): string {
@@ -212,7 +215,10 @@ export async function buildSupportReport(
   );
   lines.push('');
   lines.push('### Server');
-  lines.push(`- Version: ${SERVER_VERSION}`);
+  const update = opts.probe ? await ctx.checkUpdate?.() : undefined;
+  lines.push(
+    `- Version: ${SERVER_VERSION}${update?.latest ? ` (latest release: ${update.latest}${update.update_available ? ' — update available' : ''})` : ''}`
+  );
   lines.push(`- Transport: ${ctx.transport}`);
   lines.push(`- Runtime: ${runtimeLine()}`);
   lines.push(`- Tool mode: ${config.toolMode} (${ctx.toolCount} tools registered)`);

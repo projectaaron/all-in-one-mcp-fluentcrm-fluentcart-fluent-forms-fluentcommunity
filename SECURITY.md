@@ -62,6 +62,12 @@ community.** Read the notes below before exposing it anywhere.
   (`FLUENT_LOCKED_TOOLS=default,wp_media_upload_from_url`) or run it in an
   egress-restricted network. (Cloudflare Workers cannot reach private
   networks at all.)
+- **Update notice.** Once a day the server sends one GET to GitHub's public
+  releases API (`api.github.com`) to learn the latest version. The request
+  carries the server version as User-Agent and no site, account or usage
+  data; the response is read for its version tag only, and nothing is
+  downloaded or installed. Set `FLUENT_UPDATE_CHECK=off` to make no such
+  request, for example in an egress-restricted network.
 - **Some read tools return stored third-party secrets** by design — payment
   gateway keys (`cart_settings_get_payment_method`), storage-driver
   credentials, REST keys (`crm_settings_get_rest_keys`), review-platform
