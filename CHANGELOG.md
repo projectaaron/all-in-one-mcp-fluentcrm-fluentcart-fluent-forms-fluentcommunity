@@ -1,11 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Docs
-- Troubleshooting: a 401 on every product with FluentAuth installed, and the
-  three FluentAuth settings that cause it (application passwords blocked, IP
-  access rules, failed sign-in lockout). Checked against FluentAuth 3.2.0.
+## 1.7.1 — 2026-11-30
 
 ### Added
 - **Update notice.** No install updates itself, so the server now checks
@@ -17,6 +12,11 @@
   for the way the server is running, and the download page. The request
   carries only the server version; nothing is downloaded or installed.
   `FLUENT_UPDATE_CHECK=off` disables it.
+
+### Docs
+- Troubleshooting: a 401 on every product with FluentAuth installed, and the
+  three FluentAuth settings that cause it (application passwords blocked, IP
+  access rules, failed sign-in lockout). Checked against FluentAuth 3.2.0.
 
 ## 1.7.0 — 2026-11-19
 
