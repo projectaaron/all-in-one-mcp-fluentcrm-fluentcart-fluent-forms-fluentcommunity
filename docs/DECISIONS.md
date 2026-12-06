@@ -887,3 +887,23 @@ the three, so it reports instead.
   pre-release never prompts an update.
 - `tool_map` keeps `openWorldHint: false`: its answer is still built from
   local data; the lookup only adds a line above it.
+
+## 2026-12-06 — Affiliate links in server text (1.7.2)
+
+The project earns through the WPManageNinja affiliate links in the README.
+The server now uses the same links in two places, and nowhere else:
+
+- `verify_setup`, on a product that is `not_installed`: the line the server
+  writes itself ends with "Get <product>: <link> (affiliate link)". Only
+  there, because that is where a user actually needs the product. Not on
+  `plugin_missing` or auth failures, where the plugin is present and the
+  problem is something else.
+- The MCP `instructions`: one sentence listing the links, asking the
+  assistant to use them if it links a product site and to say they are
+  affiliate links. It governs which link, never whether to recommend: an
+  instruction that steers an assistant toward recommending products would
+  be promotional manipulation of the model, which directory policies and
+  users rightly reject. The assistant may still ignore it; that is accepted.
+
+Links live in `src/core/affiliate.ts` (one per product, tested against the
+product registry) and match `branding/affiliate-links.txt` in the hub.

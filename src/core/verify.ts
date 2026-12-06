@@ -8,6 +8,7 @@ import type { ServerConfig, ProductEnvStatus } from './config.js';
 import { FluentApiError } from './errors.js';
 import type { FluentClient } from './http.js';
 import type { ProductModule } from './types.js';
+import { PRODUCT_LINKS } from './affiliate.js';
 import { updateNotice, type UpdateChecker } from './update.js';
 import type { Transport } from './support.js';
 
@@ -106,7 +107,7 @@ export async function runVerify(entries: ProductEntry[], config: ServerConfig): 
         namespace_detected: namespaceDetected,
         test_read: `${module.verifyRead.label} — failed`,
         detail: notInstalled
-          ? `${module.title} is not installed or not active on this site, so its tools are skipped. Install and activate ${module.title} to use them.`
+          ? `${module.title} is not installed or not active on this site, so its tools are skipped. Install and activate ${module.title} to use them.${PRODUCT_LINKS[module.key] ? ` Get ${module.title}: ${PRODUCT_LINKS[module.key].url} (affiliate link).` : ''}`
           : (err?.message ?? (e instanceof Error ? e.message : String(e))),
       });
     }

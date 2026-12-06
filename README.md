@@ -698,7 +698,7 @@ nothing. `FLUENT_UPDATE_CHECK=off` turns it off.
 
 | Symptom | Likely cause / fix |
 |---------|--------------------|
-| `verify_setup` shows ⏭️ `not_installed` | That Fluent plugin isn't installed or active on your site. Expected — its tools are skipped |
+| `verify_setup` shows ⏭️ `not_installed` | That Fluent plugin isn't installed or active on your site. Expected — its tools are skipped. The line links the product's site (an affiliate link) in case you want it |
 | `verify_setup` says `not configured` | Credentials blank for that product |
 | Every product fails, or "No Fluent plugin answered" | The site URL is wrong — use the home page address including `https://` — or **Settings → Permalinks** is set to "Plain" (pick any other option) |
 | No **Application Passwords** section on your WordPress profile | The site must use `https://`. A security plugin may have turned them off — in Wordfence: *Login Security → Settings*, uncheck "Disable WordPress application passwords"; Solid Security and All-In-One WP Security have similar options. Some hosts turn them off too, so ask your host |
@@ -808,6 +808,11 @@ maintained:
   [FluentAffiliate](https://fluentaffiliate.com/?ref=4618),
   [FluentPlayer](https://fluentplayer.com/?ref=4618),
   [AzonPress](https://azonpress.com/?ref=4618).
+  The server uses the same links: when `verify_setup` finds a Fluent plugin
+  missing, its line links that product's site, marked as an affiliate link,
+  and the server's instructions ask the assistant to use these links if it
+  links a product site (only which link to use, never a reason to recommend
+  anything).
 - **Star the repo and report what breaks.** An issue with the tool name,
   the arguments (redact anything private) and the response you got is how
   most of the plugin-quirk guards in `docs/DECISIONS.md` were found.

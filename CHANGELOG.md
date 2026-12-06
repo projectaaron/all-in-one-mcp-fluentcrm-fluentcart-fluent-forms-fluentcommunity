@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.2 — 2026-12-06
+
+### Changed
+- **Product links.** When `verify_setup` finds a Fluent plugin is not
+  installed, its line now ends with a link to that product's site, marked
+  as an affiliate link (the same links as this README). The server's
+  instructions list those links and ask the assistant to use them if it
+  links a product's site, and to say they are affiliate links. They only
+  govern which link is used; they never ask the assistant to recommend a
+  product.
+
 ## 1.7.1 — 2026-11-30
 
 ### Added

@@ -94,6 +94,8 @@ describe('tool map rendering', () => {
 
   it('instructions tell a session the naming rule, the map, and the safety gate', () => {
     const text = buildInstructions(areas, 'individual');
+    expect(text).toContain('FluentCart https://fluentcart.com/?by=272');
+    expect(text).toContain('affiliate links');
     expect(text).toContain('tool_map');
     expect(text).toContain('confirm:true');
     expect(text).toContain('<area>_<operation>');

@@ -11,6 +11,7 @@ import { individualNamesFor } from './action-tools.js';
 import { wpMediaMapTools } from './media.js';
 import { isListAction, placeholdersOf } from './tool-factory.js';
 import type { ProductModule } from './types.js';
+import { affiliateInstruction } from './affiliate.js';
 
 export interface MapTool {
   /** Callable tool name (individual mode) or `area.action` (grouped mode). */
@@ -253,6 +254,7 @@ export function buildInstructions(areas: MapArea[], mode: ToolMode): string {
     'Fast map: call tool_map (no args) for a one-line overview of every area; tool_map {"area": "..."} or {"search": "..."} to find the exact tool.',
     MAP_CONVENTIONS,
     'Run verify_setup first if anything seems misconfigured. If something keeps failing, run support_report and show the user its full output unchanged — it is a redacted diagnostic they can paste into a support request or GitHub issue.',
+    affiliateInstruction(),
   ].join(' ');
 }
 
