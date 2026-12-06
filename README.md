@@ -501,7 +501,7 @@ documents publicly. The schemas live with them, not here:
 | FluentCart | [dev.fluentcart.com/restapi](https://dev.fluentcart.com/restapi/) · [GitHub](https://github.com/WPManageNinja/fluent-cart-dev-docs) |
 | Fluent Forms | [developers.fluentforms.com/api/endpoints](https://developers.fluentforms.com/api/endpoints/) |
 | FluentCommunity | [GitHub: fluent-community-developer-docs](https://github.com/WPManageNinja/fluent-community-developer-docs) |
-| Fluent Support | [fluentsupport.com/rest-api](https://fluentsupport.com/rest-api/) (a subset; the inventory comes from the live route index) · [developers.fluentsupport.com](https://developers.fluentsupport.com/) |
+| Fluent Support | [fluentsupport.com/rest-api](https://fluentsupport.com/rest-api/?ref=4618) (a subset; the inventory comes from the live route index) · [developers.fluentsupport.com](https://developers.fluentsupport.com/) |
 | FluentBooking | [developers.fluentbooking.com/rest-api](https://developers.fluentbooking.com/rest-api/) |
 | WP Social Ninja | [GitHub: wpsocialninja-docs](https://github.com/WPManageNinja/wpsocialninja-docs) |
 
@@ -557,9 +557,9 @@ The two are not exclusive: they use the same Application Password model and
 can be connected to the same site at the same time.
 
 Sources: [FluentHub MCP](https://wpmanageninja.com/fluenthub-mcp/),
-[Fluent Forms MCP server](https://fluentforms.com/fluent-forms-mcp-server/),
+[Fluent Forms MCP server](https://fluentforms.com/fluent-forms-mcp-server/?ref=4618),
 [FluentCart: Connecting AI assistants](https://docs.fluentcart.com/guide/settings-configuration/mcp),
-[FluentCRM MCP](https://fluentcrm.com/blog/fluentcrm-mcp-and-what-it-means/).
+[FluentCRM MCP](https://fluentcrm.com/blog/fluentcrm-mcp-and-what-it-means/?ref=4618).
 
 ---
 
