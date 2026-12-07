@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.2 — 2026-12-07
+
+### Changed
+- **FluentAffiliate Pro request bodies documented**, read from the Pro
+  plugin's own controllers (1.8.0) instead of guessed: manager
+  (`user_id`, `permissions[]`), license (`license_key`), connected sites
+  (`status`; `site_id` + `data`; `site_id`; `child_token`), PayPal payout
+  settings (`settings{mode, test_*/live_*}`) and webhook (`mode`). These
+  fields are now required before the request is sent, so a body with the
+  wrong shape is refused instead of reaching the site.
+
 ## 1.8.1 — 2026-12-07
 
 ### Changed

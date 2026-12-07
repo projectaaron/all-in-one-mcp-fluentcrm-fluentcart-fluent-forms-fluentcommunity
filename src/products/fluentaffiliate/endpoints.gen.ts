@@ -680,7 +680,11 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/managers",
       "summary": "Add or Update an Affiliate Manager (Pro)",
       "destructive": true,
-      "bodyNote": "Privilege change: adds or updates an affiliate manager (Pro; the body fields are not documented, read a manager first). Requires confirm:true."
+      "requiredBody": [
+        "user_id",
+        "permissions"
+      ],
+      "bodyNote": "Privilege change: sets an affiliate manager's permissions. Body: {\"user_id\": <WordPress user id>, \"permissions\": [<permission keys from list_managers .permissions, e.g. \"read_all_affiliates\">]}. Admin users cannot be changed. Pro. Requires confirm:true."
     },
     "remove_manager": {
       "op": "managers/remove-manager",
@@ -688,7 +692,7 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/managers/{id}",
       "summary": "Remove an Affiliate Manager (Pro)",
       "destructive": true,
-      "bodyNote": "Privilege change: removes an affiliate manager (Pro). Requires confirm:true."
+      "bodyNote": "Privilege change: removes the manager with this WordPress user id (the `id` in list_managers). Pro. Requires confirm:true."
     },
     "get_license": {
       "op": "license/get-license",
@@ -703,7 +707,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/license",
       "summary": "Activate License (Pro)",
       "destructive": true,
-      "bodyNote": "Saves and activates a Pro license key (Pro). Requires confirm:true."
+      "requiredBody": [
+        "license_key"
+      ],
+      "bodyNote": "Saves and activates a Pro license key. Body: {\"license_key\": \"…\"}. Pro. Requires confirm:true."
     },
     "deactivate_license": {
       "op": "license/deactivate-license",
@@ -726,7 +733,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/paypal-payouts",
       "summary": "Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first",
       "destructive": true,
-      "bodyNote": "Saves the PayPal Payouts settings (`settings.mode`, `test_*`/`live_*` client ID and secret). Changed key pairs are checked with PayPal first and a webhook is registered for each configured mode without one (problems come back in `notices`). Send the masked secret back unchanged to keep the stored one. Pro. Requires confirm:true."
+      "requiredBody": [
+        "settings"
+      ],
+      "bodyNote": "Saves the PayPal Payouts settings. Body: {\"settings\": {\"mode\": \"test|live\", \"test_*\"/\"live_*\" client ID and secret}} — read get_paypal_payout_settings first; send a masked secret back unchanged to keep the stored one. Both client ID and secret are required per mode; keys are checked with PayPal before saving. Pro. Requires confirm:true."
     },
     "disconnect_paypal_payouts": {
       "op": "paypal-payouts/disconnect-paypal-payouts",
@@ -749,7 +759,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/paypal-payouts/webhook",
       "summary": "Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live",
       "destructive": true,
-      "bodyNote": "Registers the webhook at PayPal for a mode (`mode`: `test` or `live`) and saves its ID. Pro. Requires confirm:true."
+      "requiredBody": [
+        "mode"
+      ],
+      "bodyNote": "Registers the webhook at PayPal for a mode and saves its ID. Body: {\"mode\": \"test|live\"} (missing means test; the mode's keys must be saved first). Pro. Requires confirm:true."
     },
     "get_connected_sites_config": {
       "op": "connected-sites/get-connected-sites-config",
@@ -764,7 +777,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/connected-sites-config",
       "summary": "Update Connected Sites Status (Pro): the global connected-sites status",
       "destructive": true,
-      "bodyNote": "Updates the global connected-sites status (Pro; body fields not documented, read the config first). Requires confirm:true."
+      "requiredBody": [
+        "status"
+      ],
+      "bodyNote": "Sets the global connected-sites status. Body: {\"status\": \"…\"} (read get_connected_sites_config for the current value first). Pro. Requires confirm:true."
     },
     "update_connected_site": {
       "op": "connected-sites/update-connected-site",
@@ -772,7 +788,11 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/connected-sites-config/update",
       "summary": "Update a Connected Site (Pro): one connected site's config",
       "destructive": true,
-      "bodyNote": "Updates a single connected site's config (Pro; body fields not documented). Requires confirm:true."
+      "requiredBody": [
+        "site_id",
+        "data"
+      ],
+      "bodyNote": "Updates one connected site's config. Body: {\"site_id\": \"…\", \"data\": {…the site's settings…}} (read get_connected_sites_config for the site and its fields first). Pro. Requires confirm:true."
     },
     "disconnect_connected_site": {
       "op": "connected-sites/disconnect-connected-site",
@@ -780,7 +800,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/connected-sites-config/disconnect",
       "summary": "Disconnect a Connected Site (Pro)",
       "destructive": true,
-      "bodyNote": "Disconnects a connected site (Pro). Requires confirm:true."
+      "requiredBody": [
+        "site_id"
+      ],
+      "bodyNote": "Disconnects a connected site. Body: {\"site_id\": \"…\"} (from get_connected_sites_config). Pro. Requires confirm:true."
     },
     "issue_connected_site": {
       "op": "connected-sites/issue-connected-site",
@@ -788,7 +811,10 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/connected-sites-config/issue",
       "summary": "Issue Site Token (Pro): validates and issues a token for a new site (locked by default)",
       "destructive": true,
-      "bodyNote": "Validates and issues a token for a new connected site (Pro): mints a credential, so it is locked by default. Requires confirm:true."
+      "requiredBody": [
+        "child_token"
+      ],
+      "bodyNote": "Mints a connection for a new site: body {\"child_token\": \"<token generated by the other site>\"}; it validates the token and the site URL, stores a server token and returns the connect config (a credential), so it is locked by default. Pro. Requires confirm:true."
     },
     "install_addons": {
       "op": "addons/install-addons",

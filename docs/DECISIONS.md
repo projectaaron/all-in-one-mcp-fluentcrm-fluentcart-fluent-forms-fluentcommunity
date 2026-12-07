@@ -998,3 +998,7 @@ read. The area note no longer says every payment operation needs Pro.
 ## 2026-12-07 — FluentAffiliate Pro corrected from the developer docs (1.8.1)
 
 The vendor's `fluent-affiliate-developer-docs` repo (generated from the plugin source, one OpenAPI file per operation, 116 operations matching ours exactly) replaced my route-named guesses for the 42 Pro operations. Corrections: `paypal-batch` is recovery of a lost batch, the PayPal webhook route registers it, PayPal and captcha secrets are masked, and `issue-connected-site` mints a token, so it is locked by default (17 locked). Owner also asked to gate `booking_payments_update_event_settings` like the new cart-settings write (330 gated). Request bodies are still undocumented (no schemas), so notes say so where that holds.
+
+## 2026-12-07 — FluentAffiliate Pro bodies read from the plugin source (1.8.2)
+
+The vendor docs have no request-body schemas, so the owner asked to verify the Pro write bodies. Writing to the production site to find out was rejected (managers, license and connected sites are privilege and credential changes); instead the installed Pro 1.8.0 controllers on the owner's site were read (read-only, through WP-CLI) for their `getSafe`/`validate` calls, via a temporary file in uploads that was deleted afterwards. Result: nine operations now state their exact body and require its key fields. Not verified by a live write; shapes come from source.
