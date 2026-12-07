@@ -65,8 +65,10 @@ fluentMCP/
 │       │                         #   see scripts/gen-fluentsupport-docs.mjs)
 │       ├── fluentbooking/        # Same layout (curated from the official REST docs —
 │       │                         #   see scripts/gen-fluentbooking-docs.mjs)
+│       ├── fluentaffiliate/      # Same layout (live route index + free plugin source —
+│       │                         #   see scripts/gen-fluentaffiliate-docs.mjs)
 │       └── _template/            # Scaffold (.tpl files, ignored by tsc/generators)
-├── tests/                        # Vitest, mocked HTTP, no network — 549 tests
+├── tests/                        # Vitest, mocked HTTP, no network — 597 tests
 │   ├── helpers.ts                # mockFetch + client factory
 │   ├── core/*.test.ts            # http, config, shape, factory, verify (via in-memory MCP client)
 │   ├── products.test.ts          # Table-driven (grouped handler): EVERY action × routing/gating
@@ -82,6 +84,7 @@ fluentMCP/
 │   ├── gen-fluentcommunity-docs.mjs # FluentCommunity inventory from the live route index
 │   ├── gen-fluentsupport-docs.mjs # Fluent Support inventory from the live route index
 │   ├── gen-fluentbooking-docs.mjs # FluentBooking inventory (official docs + optional live check)
+│   ├── gen-fluentaffiliate-docs.mjs # FluentAffiliate inventory (live route index + free plugin source)
 │   ├── gen-tool-catalog.mjs      # dist registry -> docs/TOOL_MAP.md + TOOL_CATALOG.md + manifest sync
 │   ├── smoke-test.mjs            # Post-install READ-ONLY smoke test over stdio
 │   └── *-operations.txt          # Discovered operation lists (ordering + offline fallback)
@@ -100,7 +103,7 @@ fluentMCP/
 │   ├── api-reference/            # GENERATED per-product endpoint inventories (endpoints.json + overview);
 │   │                         #   schemas live in WPManageNinja's own docs (see README → API references)
 │   │   ├── <product>.md          # Overviews (fluentcrm, fluentcart, wpsocialninja,
-│   │   │                         #   fluentforms, fluentcommunity, fluentsupport, fluentbooking)
+│   │   │                         #   fluentforms, fluentcommunity, fluentsupport, fluentbooking, fluentaffiliate)
 │   │   ├── <product>/            # Per-endpoint docs + endpoints.json
 │   │   ├── auth.md               # Confirmed auth models (hand-written)
 │   │   └── MAINTAINING.md        # How scraping works + how to refresh (hand-written)

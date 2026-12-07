@@ -907,3 +907,90 @@ The server now uses the same links in two places, and nowhere else:
 
 Links live in `src/core/affiliate.ts` (one per product, tested against the
 product registry) and match `branding/affiliate-links.txt` in the hub.
+
+## 2026-12-07 — FluentAffiliate (eighth product)
+
+**Source of truth: the live route index plus the free plugin's route file.**
+FluentAffiliate publishes no REST reference or OpenAPI. The route index
+(`GET /wp-json/fluent-affiliate/v2`, free + Pro, read from marriageaftergod.com
+on the day) lists 116 operations once the namespace root is dropped and the
+index's repeated registrations are collapsed by method and path. The free
+plugin (1.8.0, WordPress.org) holds 74 of them in `app/Http/Routes/api.php`,
+which gave the controller and method names, the policies and the validation
+rules for the money operations; the other 42 are Pro, whose source is not
+public, so they are named from the paths and their notes say "named from the
+route" or "not documented" instead of describing behaviour. The
+generator keeps the live drift check; it ran clean (`--site`). Limit: the
+index shows only the routes enabled on that site.
+
+**Areas follow what an operator does:** affiliates (with their FluentCRM
+contact), referrals with visits, payouts with PayPal, groups with creatives,
+settings, administration, the portal, and read-only reports: 8 areas. The
+repo-wide area ceiling in `tests/coverage.test.ts` was a loose smoke alarm
+(100) that the total hit at eight products; it is raised to 120 rather than
+merging unrelated areas, since the per-product cap (25) is the real rule.
+
+**Gating follows money, privilege, code and data.** Gated (33): process
+payout, setting a transaction processing or paid, marking all paid, removing a
+transaction, the four PayPal operations, creating, updating and deleting a
+referral (a commission drives what the next payout owes), program-wide
+referral settings (rates, cookie, payout method), managers, license, the
+PayPal connection, webhook and connected-site changes, the plugin's own MCP
+switch and the FluentHub turn-on, migrations, and every DELETE. Not gated:
+creating an affiliate, changing one's status, rate or details, renaming a
+payout (the controller only updates the title and description), the payout
+dry check, CRM tags and lists, and ordinary settings. Locked by default:
+`affiliate_admin_install_addons` and `affiliate_admin_install_mcp_toolkit`
+(they fetch and run plugin code, like the other installers) and
+`affiliate_admin_wipe_data` (truncates every table; the controller also wants
+the text `WIPE ALL DATA`).
+
+**Writes that clear or disable on a missing key require it.** Read from the
+free controllers: the CRM tag and list updates are syncs (an empty or
+misspelled key would strip every tag or list from the affiliate's contact),
+`update_feature` and `update_integration_status` save `no` when `is_enabled`
+is left out, and the program referral settings and the email settings are
+replaced as sent. Each now fails fast without its key
+(`tag_ids`, `list_ids`, `is_enabled`, `integration`, `config`,
+`referral_config`, `settings`, `email_key`, `migrator`) instead of reaching
+production with a body that silently clears something. Affiliate groups and
+creatives are stored as generic meta rows, so they get no summary projection.
+
+**Unverified, said so in the summaries and docs:** what
+`settings/paypal-payouts/webhook` does (registers or receives), what
+`settings/connected-sites-config/issue` returns, and whether the Pro settings
+reads (`get_paypal_payout_settings`, `get_connected_sites_config`,
+`get_license`, `get_captcha`) return stored secrets. Both operations are
+gated; the reads are listed in SECURITY.md as possibly secret-returning.
+
+**Portal.** `portal/*` runs under `UserPolicy` and acts as the Application
+Password's own user, like Fluent Support's customer portal: it is not an
+administrator view of all affiliates.
+
+**Native MCP.** FluentAffiliate itself has MCP settings routes (turn MCP on,
+enable the FluentHub server, install the toolkit), so the README's comparison
+now says so for it and for FluentBooking. What those expose is not documented
+and was not checked.
+
+## 2026-12-07 — FluentBooking: three FluentCart payment routes the docs omit
+
+Running the FluentBooking live drift check for the first time (it was logged
+as "run before releasing" in 1.7.0 and never ran) reported three live routes
+missing from the inventory and no stale entries. They are not on
+developers.fluentbooking.com but are in the free plugin (2.6.0,
+`app/Services/Integrations/FluentCart/Http/cart_api.php`), loaded when the
+FluentCart integration is active, so the names, policies and body shapes are
+read from source, not guessed: `POST /calendars/{id}/events/{event_id}/cart-settings`
+(`CalendarPolicy`), `GET /integrations/options/cart-products` and
+`POST /integrations/create/cart-product` (`SettingsPolicy`, the latter also
+needs FluentCart's create-products permission). They join `booking_payments`
+(13 operations), alongside the WooCommerce product list.
+
+**Gating.** Saving cart settings sets the event type to `cart` or `free`
+(`enabled` defaults to `no` when omitted, so a body without it would silently
+make a paid event free), and creating a cart product publishes a purchasable
+FluentCart product at the given price (a missing `price` creates a free
+one). Both are gated and refuse without `settings` / `title` and `price`. The
+sibling `update_event_settings` (other payment drivers) stays ungated as
+shipped in 1.7.0; whether it should match is open. The product list is a
+read. The area note no longer says every payment operation needs Pro.

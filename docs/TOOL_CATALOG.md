@@ -228,7 +228,7 @@ Example calls:
 - `support_portal`: `{"name":"support_portal_list_tickets","arguments":{"per_page":5}}`
 - `support_utilities`: `{"name":"support_utilities_list_cron_events","arguments":{"per_page":5}}`
 
-## FluentBooking (`booking_*`, 9 areas, 139 tools)
+## FluentBooking (`booking_*`, 9 areas, 142 tools)
 
 | Area | Class | Tools | Description |
 |------|-------|-------|-------------|
@@ -238,7 +238,7 @@ Example calls:
 | `booking_meetings` | read/write/delete | 25 | Booked meetings: list, search and export, read, patch and delete, create and reschedule a booking, open slots, notes, activity, group attendees, confirmation emails, and the attendee's FluentCRM contact, tags and lists. |
 | `booking_availability` | read/write/delete | 9 | Availability schedules (working hours): list, create, update, rename, clone, make default and delete, and see which event types use them. |
 | `booking_integrations` | read/write/delete | 20 | Connected services: global integrations, per-host integration settings, Zoom accounts, and each calendar's remote calendars (Google, Outlook, CalDAV), conflict checking and Zoom connection. |
-| `booking_payments` | read/write/delete | 10 | Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce products, and a booking's payment transaction. |
+| `booking_payments` | read/write/delete | 13 | Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce and FluentCart products, and a booking's payment transaction. |
 | `booking_settings` | read/write/delete | 26 | Global settings: general, payment and theme settings, feature modules, add-ons, team members and hosts, spam protection, the Pro license, and the site-side MCP adapter. |
 | `booking_reports` | read | 3 | Read-only reporting: booking totals for a period, graph data, and the latest booking activity. |
 
@@ -253,6 +253,30 @@ Example calls:
 - `booking_payments`: `{"name":"booking_payments_list_methods","arguments":{"per_page":5}}`
 - `booking_settings`: `{"name":"booking_settings_list_pages","arguments":{"per_page":5}}`
 - `booking_reports`: `{"name":"booking_reports_list_activities","arguments":{"per_page":5}}`
+
+## FluentAffiliate (`affiliate_*`, 8 areas, 116 tools)
+
+| Area | Class | Tools | Description |
+|------|-------|-------|-------------|
+| `affiliate_affiliates` | read/write/delete | 20 | Affiliates end to end: list, export, create for a WordPress user, update (status, commission rate, group, payment details), change status, delete, their referrals, visits, payout transactions, customers and stats, and their FluentCRM contact, tags and lists. |
+| `affiliate_referrals` | read/write/delete | 8 | Referrals (commissions) and visits (tracked clicks): list, export, create, update and delete referrals, and list and export visits. |
+| `affiliate_payouts` | read/write/delete | 15 | Payouts: list and read, create a payout from unpaid referrals, validate a payout configuration, rename, list a payout's referrals and transactions, export them, set a transaction to processing or paid, mark all paid, remove a transaction, and the PayPal actions on a payout. |
+| `affiliate_reports` | read | 2 | Read-only dashboard reports: headline stats and the chart series. |
+| `affiliate_groups` | read/write/delete | 14 | Affiliate groups (an affiliate's commission rate can come from its group) with their affiliates, overview and statistics, and creatives (shareable with groups or specific affiliates). |
+| `affiliate_settings` | read/write/delete | 23 | Program settings: referral settings (rates, cookie, payout method), email sender and notification emails, features, portal and registration pages and form fields, integrations (FluentCart, WooCommerce and others), captcha, and select-option lookups. |
+| `affiliate_admin` | read/write/delete | 26 | Administration: affiliate managers, license, PayPal payout settings, connected sites, addon installs, the plugin's own MCP switch, and migrations from other affiliate plugins (including the data wipe). |
+| `affiliate_portal` | read/write | 8 | The affiliate portal as the signed-in user sees it: their own stats, referrals, transactions, visits, creatives and settings. |
+
+Example calls:
+
+- `affiliate_affiliates`: `{"name":"affiliate_affiliates_list","arguments":{"per_page":5}}`
+- `affiliate_referrals`: `{"name":"affiliate_referrals_list","arguments":{"per_page":5}}`
+- `affiliate_payouts`: `{"name":"affiliate_payouts_list","arguments":{"per_page":5}}`
+- `affiliate_reports`: `{"name":"affiliate_reports_get_dashboard_stats","arguments":{}}`
+- `affiliate_groups`: `{"name":"affiliate_groups_list_groups","arguments":{"per_page":5}}`
+- `affiliate_settings`: `{"name":"affiliate_settings_list_notification_emails","arguments":{"per_page":5}}`
+- `affiliate_admin`: `{"name":"affiliate_admin_list_managers","arguments":{"per_page":5}}`
+- `affiliate_portal`: `{"name":"affiliate_portal_list_referrals","arguments":{"per_page":5}}`
 
 ## Server built-ins (6 tools)
 
@@ -269,4 +293,4 @@ Examples: `{"name": "verify_setup", "arguments": {}}` ·
 `{"name": "tool_map", "arguments": {"search": "refund"}}` ·
 `{"name": "wp_media_upload_from_url", "arguments": {"source_url": "https://cdn.example.com/photo.jpg", "alt_text": "Product photo"}}`
 
-**Total: 1703 tools** (`FLUENT_TOOL_MODE=grouped` serves 96 instead).
+**Total: 1822 tools** (`FLUENT_TOOL_MODE=grouped` serves 104 instead).

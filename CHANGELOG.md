@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.8.0 — 2026-12-07
+
+### Added
+- **FluentAffiliate** (free + Pro, 1.8.0): the eighth product, `affiliate_*`,
+  116 endpoints in 8 areas — `affiliate_affiliates`, `affiliate_referrals`,
+  `affiliate_payouts`, `affiliate_groups`, `affiliate_settings`,
+  `affiliate_admin`, `affiliate_portal` and `affiliate_reports` (read-only).
+  Affiliates and their stats, referrals (commissions) and visits, payouts and
+  their transactions (including PayPal), affiliate groups and creatives,
+  program settings, managers, license, migrations from other affiliate
+  plugins, and the affiliate portal. FluentAffiliate publishes no REST
+  reference, so the inventory comes from the live route index plus the free
+  plugin's route file; 74 operations are in the free plugin and 42 need Pro
+  (`docs/api-reference/fluentaffiliate.md`, `scripts/gen-fluentaffiliate-docs.mjs`).
+  33 operations are confirm-gated: payouts, payout transactions, PayPal,
+  creating, changing and deleting commissions, program-wide referral settings,
+  managers, license, PayPal and connected-site changes, the plugin's own MCP
+  switch, migrations and deleting affiliates, groups and creatives. Three are
+  locked by default: the addon installer, the MCP toolkit installer and the
+  data wipe (16 locked tools). `verify_setup`, `support_report`, the smoke test
+  and the per-product credential override (`FLUENTAFFILIATE_API_*`) cover it
+  like the others, and a missing FluentAffiliate links its site (affiliate
+  link). 1,822 tools / 1,809 endpoints; grouped mode has 111 tools.
+
+### Fixed
+- **FluentBooking: three missing routes.** The live drift check, which had
+  never been run, found three FluentCart payment routes that the FluentBooking
+  docs omit but the free plugin (2.6.0) serves, so they had no tools:
+  `booking_payments_save_event_cart_settings`,
+  `booking_payments_list_cart_products` and
+  `booking_payments_create_cart_product` (142 endpoints now). Saving an event
+  type's FluentCart payment settings (it can turn payment off and make the
+  event free) and creating a FluentCart product (it publishes one in the
+  store) are confirm-gated (329 gated tools); a missing `settings`, `title` or
+  `price` is refused before anything is sent.
+
 ## 1.7.2 — 2026-12-06
 
 ### Changed

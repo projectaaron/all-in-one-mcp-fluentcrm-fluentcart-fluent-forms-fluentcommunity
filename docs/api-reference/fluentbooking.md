@@ -205,6 +205,9 @@ mirror what the FluentBooking admin sends, so read a record first
 | POST | `/integrations/settings/payment-methods/disconnect` | Disconnect a Payment Method |
 | GET | `/integrations/settings/payment-methods/currencies` | List Currencies |
 | GET | `/integrations/options/woo-products` | List WooCommerce Products |
+| POST | `/calendars/{id}/events/{event_id}/cart-settings` | Save an Event Type's FluentCart Payment Settings |
+| GET | `/integrations/options/cart-products` | List FluentCart Products for Paid Bookings (query: search, include_id; up to 20) |
+| POST | `/integrations/create/cart-product` | Create a FluentCart Product for Paid Bookings |
 
 ## settings
 

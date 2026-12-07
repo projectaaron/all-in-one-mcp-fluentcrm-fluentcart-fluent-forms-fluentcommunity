@@ -11,6 +11,7 @@ export const PRODUCT_LINKS: Readonly<Record<string, { title: string; url: string
   fluentcommunity: { title: 'FluentCommunity', url: 'https://fluentcommunity.co/?ref=4618' },
   fluentsupport: { title: 'Fluent Support', url: 'https://fluentsupport.com/?ref=4618' },
   fluentbooking: { title: 'FluentBooking', url: 'https://fluentbooking.com/?ref=4618' },
+  fluentaffiliate: { title: 'FluentAffiliate', url: 'https://fluentaffiliate.com/?ref=4618' },
   wpsocialninja: { title: 'WP Social Ninja', url: 'https://wpsocialninja.com/?ref=4618' },
 };
 

@@ -84,7 +84,8 @@ describe('overall surface', () => {
     }
     const total = PRODUCTS.reduce((n, p) => n + p.tools.length, 0) + 1;
     expect(total).toBeGreaterThanOrEqual(30);
-    expect(total).toBeLessThanOrEqual(100);
+    // Smoke alarm only (see above): 101 areas at eight products, each well under the per-product cap.
+    expect(total).toBeLessThanOrEqual(120);
   });
 
   it('tool names carry their product prefix and one-sentence descriptions', () => {
@@ -110,5 +111,77 @@ describe('overall surface', () => {
     expect(find('cart_orders', 'delete_order').destructive).toBe(true);
     expect(find('crm_contacts', 'delete_contacts').destructive).toBe(true);
     expect(find('cart_licensing', 'regenerate_license_key').destructive).toBe(true);
+  });
+
+  it('FluentBooking FluentCart payment routes are covered, gated and guarded', () => {
+    const booking = PRODUCTS.find((p) => p.key === 'fluentbooking')!;
+    const actions = booking.tools.find((t) => t.name === 'booking_payments')!.actions;
+    // Found by the live drift check: in the free plugin, absent from the official docs.
+    expect(actions.save_event_cart_settings).toMatchObject({ method: 'POST', path: '/calendars/{id}/events/{event_id}/cart-settings', destructive: true, requiredBody: ['settings'] });
+    expect(actions.create_cart_product).toMatchObject({ method: 'POST', path: '/integrations/create/cart-product', destructive: true, requiredBody: ['title', 'price'] });
+    expect(actions.list_cart_products).toMatchObject({ method: 'GET', path: '/integrations/options/cart-products', destructive: false });
+  });
+
+  it('FluentAffiliate writes that would clear or disable on a missing key require it', () => {
+    const affiliate = PRODUCTS.find((p) => p.key === 'fluentaffiliate')!;
+    const required = (tool: string, action: string) => affiliate.tools.find((t) => t.name === tool)?.actions[action]?.requiredBody;
+    for (const [tool, action, keys] of [
+      ['affiliate_affiliates', 'update_affiliate_crm_tags', ['tag_ids']], // a sync: no key = every tag removed
+      ['affiliate_affiliates', 'update_affiliate_crm_lists', ['list_ids']],
+      ['affiliate_settings', 'update_feature', ['is_enabled']], // missing = saved as "no"
+      ['affiliate_settings', 'update_integration_status', ['integration', 'is_enabled']],
+      ['affiliate_settings', 'save_integration_config', ['integration', 'config']],
+      ['affiliate_settings', 'save_referral_config', ['referral_config']], // replaces program-wide rates
+      ['affiliate_settings', 'update_email_config', ['settings']], // replaces the email settings
+      ['affiliate_payouts', 'process_payout', ['config']],
+      ['affiliate_admin', 'start_migration', ['migrator']], // would default to AffiliateWP
+      ['affiliate_admin', 'wipe_data', ['confirmation']],
+    ] as const) {
+      expect(required(tool, action), `${tool}.${action}`).toEqual(keys);
+    }
+  });
+
+  it('FluentAffiliate money, privilege, code and data operations are gated', () => {
+    const affiliate = PRODUCTS.find((p) => p.key === 'fluentaffiliate')!;
+    const gated = (tool: string, action: string) => {
+      const def = affiliate.tools.find((t) => t.name === tool)?.actions[action];
+      if (!def) throw new Error(`${tool}.${action} not found`);
+      return def.destructive;
+    };
+    // Money: payouts, transaction state, PayPal, commissions, program-wide rates.
+    for (const [tool, action] of [
+      ['affiliate_payouts', 'process_payout'],
+      ['affiliate_payouts', 'update_payout_transaction_status'],
+      ['affiliate_payouts', 'bulk_update_payout_transactions'],
+      ['affiliate_payouts', 'delete_payout_transaction'],
+      ['affiliate_payouts', 'paypal_send_payout'],
+      ['affiliate_payouts', 'paypal_batch_payout'],
+      ['affiliate_payouts', 'paypal_sync_payout'],
+      ['affiliate_payouts', 'paypal_mark_not_sent'],
+      ['affiliate_referrals', 'create_referral'],
+      ['affiliate_referrals', 'update_referral'],
+      ['affiliate_referrals', 'delete_referral'],
+      ['affiliate_settings', 'save_referral_config'],
+      // Privilege, credentials, code and data.
+      ['affiliate_admin', 'add_manager'],
+      ['affiliate_admin', 'activate_license'],
+      ['affiliate_admin', 'save_paypal_payout_settings'],
+      ['affiliate_admin', 'issue_connected_site'],
+      ['affiliate_admin', 'install_addons'],
+      ['affiliate_admin', 'install_mcp_toolkit'],
+      ['affiliate_admin', 'save_mcp_settings'],
+      ['affiliate_admin', 'start_migration'],
+      ['affiliate_admin', 'wipe_data'],
+      ['affiliate_affiliates', 'delete_affiliate'],
+    ] as const) {
+      expect(gated(tool, action), `${tool}.${action}`).toBe(true);
+    }
+    // Reads, the payout dry check and the dashboard never gate.
+    expect(gated('affiliate_payouts', 'validate_payout_config')).toBe(false);
+    expect(gated('affiliate_payouts', 'get_payout')).toBe(false);
+    for (const def of Object.values(affiliate.tools.find((t) => t.name === 'affiliate_reports')!.actions)) {
+      expect(def.method).toBe('GET');
+      expect(def.destructive).toBe(false);
+    }
   });
 });

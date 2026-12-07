@@ -1,7 +1,7 @@
 # Tool map
 
 The fast map of this server: **every tool, one line each, grouped by area** —
-1703 tools in 94 areas. **Generated** by
+1822 tools in 102 areas. **Generated** by
 `scripts/gen-tool-catalog.mjs` from the live registry; regenerate after any
 tool-surface change. Sessions get the same map at runtime from the
 `tool_map` tool (no args = area overview, `{"area": …}` /
@@ -107,9 +107,17 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 | `booking_meetings` | 25 | Booked meetings: list, search and export, read, patch and delete, create and reschedule a booking, open slots, notes, activity, group attendees, confirmation emails, and the attendee's FluentCRM contact, tags and lists. |
 | `booking_availability` | 9 | Availability schedules (working hours): list, create, update, rename, clone, make default and delete, and see which event types use them. |
 | `booking_integrations` | 20 | Connected services: global integrations, per-host integration settings, Zoom accounts, and each calendar's remote calendars (Google, Outlook, CalDAV), conflict checking and Zoom connection. |
-| `booking_payments` | 10 | Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce products, and a booking's payment transaction. |
+| `booking_payments` | 13 | Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce and FluentCart products, and a booking's payment transaction. |
 | `booking_settings` | 26 | Global settings: general, payment and theme settings, feature modules, add-ons, team members and hosts, spam protection, the Pro license, and the site-side MCP adapter. |
 | `booking_reports` | 3 | Read-only reporting: booking totals for a period, graph data, and the latest booking activity. |
+| `affiliate_affiliates` | 20 | Affiliates end to end: list, export, create for a WordPress user, update (status, commission rate, group, payment details), change status, delete, their referrals, visits, payout transactions, customers and stats, and their FluentCRM contact, tags and lists. |
+| `affiliate_referrals` | 8 | Referrals (commissions) and visits (tracked clicks): list, export, create, update and delete referrals, and list and export visits. |
+| `affiliate_payouts` | 15 | Payouts: list and read, create a payout from unpaid referrals, validate a payout configuration, rename, list a payout's referrals and transactions, export them, set a transaction to processing or paid, mark all paid, remove a transaction, and the PayPal actions on a payout. |
+| `affiliate_reports` | 2 | Read-only dashboard reports: headline stats and the chart series. |
+| `affiliate_groups` | 14 | Affiliate groups (an affiliate's commission rate can come from its group) with their affiliates, overview and statistics, and creatives (shareable with groups or specific affiliates). |
+| `affiliate_settings` | 23 | Program settings: referral settings (rates, cookie, payout method), email sender and notification emails, features, portal and registration pages and form fields, integrations (FluentCart, WooCommerce and others), captcha, and select-option lookups. |
+| `affiliate_admin` | 26 | Administration: affiliate managers, license, PayPal payout settings, connected sites, addon installs, the plugin's own MCP switch, and migrations from other affiliate plugins (including the data wipe). |
+| `affiliate_portal` | 8 | The affiliate portal as the signed-in user sees it: their own stats, referrals, transactions, visits, creatives and settings. |
 | `server` | 6 | Built-in tools: this map, setup verification, a support report for bug reports, and the WordPress media library. |
 
 ## FluentCRM (`crm_*`)
@@ -2054,7 +2062,7 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `booking_integrations_get_calendar_feed(id)` — Get a Calendar's General Integration Feed
 - `booking_integrations_disconnect_calendar_feed(id)` ⚠ — Disconnect a Calendar's General Integration Feed
 
-### booking_payments — Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce products, and a booking's payment transaction. Everything except reading an event type's payment settings needs FluentBooking Pro.
+### booking_payments — Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce and FluentCart products, and a booking's payment transaction. Everything except reading an event type's payment settings and the FluentCart operations needs FluentBooking Pro; the FluentCart operations are in the free plugin but need FluentCart active.
 
 - `booking_payments_get_event_settings(id, event_id)` — Get Event Type Payment Settings
 - `booking_payments_update_event_settings(id, event_id)` — Update Event Type Payment Settings
@@ -2066,6 +2074,9 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `booking_payments_disconnect_method` ⚠ — Disconnect a Payment Method
 - `booking_payments_list_currencies` — List Currencies (paginated)
 - `booking_payments_list_woo_products` — List WooCommerce Products (paginated)
+- `booking_payments_save_event_cart_settings(id, event_id)` ⚠ — Save an Event Type's FluentCart Payment Settings
+- `booking_payments_list_cart_products` — List FluentCart Products for Paid Bookings (query: search, include_id; up to 20) (paginated)
+- `booking_payments_create_cart_product` ⚠ — Create a FluentCart Product for Paid Bookings
 
 ### booking_settings — Global settings: general, payment and theme settings, feature modules, add-ons, team members and hosts, spam protection, the Pro license, and the site-side MCP adapter. Team, spam protection and license settings need FluentBooking Pro.
 
@@ -2101,6 +2112,148 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `booking_reports_get` — Get Booking Report Totals (startTime and endTime together)
 - `booking_reports_get_graph` — Get Booking Graph Data (date_range[])
 - `booking_reports_list_activities` — List the Latest 100 Booking Activities (paginated)
+
+## FluentAffiliate (`affiliate_*`)
+
+### affiliate_affiliates — Affiliates end to end: list, export, create for a WordPress user, update (status, commission rate, group, payment details), change status, delete, their referrals, visits, payout transactions, customers and stats, and their FluentCRM contact, tags and lists. Linking customers to an affiliate needs FluentAffiliate Pro.
+
+- `affiliate_affiliates_list` — List Affiliates (paginated)
+- `affiliate_affiliates_export` — Export Affiliates
+- `affiliate_affiliates_create` — Create an Affiliate for a WordPress User
+- `affiliate_affiliates_get(id)` — Get Affiliate
+- `affiliate_affiliates_update(id)` — Update Affiliate (status, rate, group, payment details)
+- `affiliate_affiliates_delete(id)` ⚠ — Delete Affiliate (with their visits and referrals)
+- `affiliate_affiliates_update_status(id)` — Change Affiliate Status
+- `affiliate_affiliates_list_transactions(id)` — List an Affiliate's Payout Transactions (paginated)
+- `affiliate_affiliates_list_visits(id)` — List an Affiliate's Visits (paginated)
+- `affiliate_affiliates_list_referrals(id)` — List an Affiliate's Referrals (paginated)
+- `affiliate_affiliates_list_customers(id)` — List an Affiliate's Customers (paginated)
+- `affiliate_affiliates_get_overview_stats(id)` — Get an Affiliate's Overview Stats
+- `affiliate_affiliates_get_statistics(id)` — Get an Affiliate's Statistics
+- `affiliate_affiliates_search_customers(id)` — Search Customers to Link to an Affiliate (Pro) (paginated)
+- `affiliate_affiliates_link_customer(id)` — Link a Customer to an Affiliate (Pro)
+- `affiliate_affiliates_remove_customer(id, customerId)` ⚠ — Remove a Customer Link from an Affiliate (Pro)
+- `affiliate_affiliates_get_crm_contact(id)` — Get an Affiliate's FluentCRM Contact
+- `affiliate_affiliates_get_crm_options(id)` — List FluentCRM Tags and Lists Available for an Affiliate
+- `affiliate_affiliates_update_crm_tags(id)` — Update an Affiliate's FluentCRM Tags
+- `affiliate_affiliates_update_crm_lists(id)` — Update an Affiliate's FluentCRM Lists
+
+### affiliate_referrals — Referrals (commissions) and visits (tracked clicks): list, export, create, update and delete referrals, and list and export visits.
+
+- `affiliate_referrals_list` — List Referrals (paginated)
+- `affiliate_referrals_export` — Export Referrals
+- `affiliate_referrals_create` ⚠ — Create a Referral (commission) for an Affiliate
+- `affiliate_referrals_get(id)` — Get Referral
+- `affiliate_referrals_update(id)` ⚠ — Update Referral (amount, status, type, description)
+- `affiliate_referrals_delete(id)` ⚠ — Delete Referral
+- `affiliate_referrals_list_visits` — List Visits (paginated)
+- `affiliate_referrals_export_visits` — Export Visits
+
+### affiliate_payouts — Payouts: list and read, create a payout from unpaid referrals, validate a payout configuration, rename, list a payout's referrals and transactions, export them, set a transaction to processing or paid, mark all paid, remove a transaction, and the PayPal actions on a payout. PayPal sending, batching and syncing need FluentAffiliate Pro.
+
+- `affiliate_payouts_list` — List Payouts (paginated)
+- `affiliate_payouts_validate_config` — Validate a Payout Configuration (no payout is created)
+- `affiliate_payouts_process` ⚠ — Create a Payout from Unpaid Referrals
+- `affiliate_payouts_get(id)` — Get Payout
+- `affiliate_payouts_update(id)` — Update Payout Title and Description
+- `affiliate_payouts_list_referrals(id)` — List a Payout's Referrals (paginated)
+- `affiliate_payouts_list_transactions(id)` — List a Payout's Transactions (paginated)
+- `affiliate_payouts_export_transactions(id)` — Export a Payout's Transactions
+- `affiliate_payouts_delete_transaction(id, transaction_id)` ⚠ — Remove a Transaction from a Payout
+- `affiliate_payouts_update_transaction_status(id, transaction_id)` ⚠ — Set a Payout Transaction to Processing or Paid
+- `affiliate_payouts_bulk_update_transactions(id)` ⚠ — Mark All of a Payout's Transactions Paid
+- `affiliate_payouts_paypal_send(id)` ⚠ — PayPal Send for a Payout (Pro; route-named)
+- `affiliate_payouts_paypal_batch(id)` ⚠ — PayPal Batch for a Payout (Pro; route-named)
+- `affiliate_payouts_paypal_sync(id)` ⚠ — PayPal Sync for a Payout (Pro; route-named)
+- `affiliate_payouts_paypal_mark_not_sent(id)` ⚠ — PayPal Not-Sent for a Payout (Pro; route-named)
+
+### affiliate_reports — Read-only dashboard reports: headline stats and the chart series.
+
+- `affiliate_reports_get_dashboard_stats` — Get Dashboard Stats
+- `affiliate_reports_get_dashboard_chart_stats` — Get Dashboard Chart Stats
+
+### affiliate_groups — Affiliate groups (an affiliate's commission rate can come from its group) with their affiliates, overview and statistics, and creatives (shareable with groups or specific affiliates). Groups and creatives need FluentAffiliate Pro.
+
+- `affiliate_groups_list_groups` — List Affiliate Groups (Pro) (paginated)
+- `affiliate_groups_create` — Create an Affiliate Group (Pro)
+- `affiliate_groups_get(id)` — Get Affiliate Group (Pro)
+- `affiliate_groups_update(id)` — Update Affiliate Group (Pro)
+- `affiliate_groups_delete(id)` ⚠ — Delete Affiliate Group (Pro)
+- `affiliate_groups_list_group_affiliates(id)` — List an Affiliate Group's Affiliates (Pro) (paginated)
+- `affiliate_groups_get_overview(id)` — Get an Affiliate Group's Overview (Pro)
+- `affiliate_groups_get_statistics(id)` — Get an Affiliate Group's Statistics (Pro)
+- `affiliate_groups_list_group_options` — List Affiliate Groups as Select Options (Pro) (paginated)
+- `affiliate_groups_list_creatives` — List Creatives (Pro) (paginated)
+- `affiliate_groups_create_creative` — Create a Creative (Pro)
+- `affiliate_groups_get_creative(id)` — Get Creative (Pro)
+- `affiliate_groups_update_creative(id)` — Update Creative (Pro)
+- `affiliate_groups_delete_creative(id)` ⚠ — Delete Creative (Pro)
+
+### affiliate_settings — Program settings: referral settings (rates, cookie, payout method), email sender and notification emails, features, portal and registration pages and form fields, integrations (FluentCart, WooCommerce and others), captcha, and select-option lookups. Captcha and saving registration fields need FluentAffiliate Pro.
+
+- `affiliate_settings_get_email_config` — Get Email Sender Settings
+- `affiliate_settings_update_email_config` — Update Email Sender Settings
+- `affiliate_settings_list_notification_emails` — List Notification Emails (paginated)
+- `affiliate_settings_update_notification_email` — Update One Notification Email
+- `affiliate_settings_list_features` — List Features (paginated)
+- `affiliate_settings_get_feature(feature_key)` — Get a Feature's Settings
+- `affiliate_settings_update_feature(feature_key)` — Turn a Feature On or Off and Save Its Settings
+- `affiliate_settings_get_referral_config` — Get Referral Settings (rates, cookie, payout method, …)
+- `affiliate_settings_save_referral_config` ⚠ — Save Referral Settings
+- `affiliate_settings_list_pages` — List Pages for the Affiliate Portal and Registration (paginated)
+- `affiliate_settings_create_page` — Create the Affiliate Portal Page
+- `affiliate_settings_get_registration_fields` — Get Affiliate Registration Form Fields
+- `affiliate_settings_save_registration_fields` — Save Affiliate Registration Form Fields (Pro)
+- `affiliate_settings_list_affiliate_options` — List Affiliates as Select Options (paginated)
+- `affiliate_settings_list_user_options` — List WordPress Users as Select Options (paginated)
+- `affiliate_settings_list_integrations` — List Integrations (FluentCart, WooCommerce, forms, …) (paginated)
+- `affiliate_settings_get_integration_config` — Get an Integration's Settings
+- `affiliate_settings_save_integration_config` — Save an Integration's Settings
+- `affiliate_settings_update_integration_status` — Turn an Integration On or Off
+- `affiliate_settings_list_integration_product_category_options` — List Product and Category Options for Custom Commissions (paginated)
+- `affiliate_settings_get_captcha` — Get Registration Captcha Settings (Pro)
+- `affiliate_settings_save_captcha` — Save Registration Captcha Settings (Pro)
+- `affiliate_settings_validate_captcha_keys` — Check Captcha Keys (Pro)
+
+### affiliate_admin — Administration: affiliate managers, license, PayPal payout settings, connected sites, addon installs, the plugin's own MCP switch, and migrations from other affiliate plugins (including the data wipe). Managers, license, PayPal payouts and connected sites need FluentAffiliate Pro. The data wipe, the addon installer and the MCP toolkit installer are locked by default.
+
+- `affiliate_admin_list_managers` — List Affiliate Managers (Pro) (paginated)
+- `affiliate_admin_add_manager` ⚠ — Add an Affiliate Manager (Pro; body not documented)
+- `affiliate_admin_remove_manager(id)` ⚠ — Remove an Affiliate Manager (Pro)
+- `affiliate_admin_get_license` — Get License Status (Pro)
+- `affiliate_admin_activate_license` ⚠ — Activate License (Pro)
+- `affiliate_admin_deactivate_license` ⚠ — Deactivate License (Pro)
+- `affiliate_admin_get_paypal_payout_settings` — Get PayPal Payout Settings (Pro)
+- `affiliate_admin_save_paypal_payout_settings` ⚠ — Save PayPal Payout Settings (Pro; body not documented)
+- `affiliate_admin_disconnect_paypal_payouts` ⚠ — PayPal Payout Settings (Pro; assumed to disconnect, not documented)
+- `affiliate_admin_test_paypal_payout_connection` — Test the PayPal Payout Connection (Pro)
+- `affiliate_admin_paypal_payout_webhook` ⚠ — PayPal Payout Webhook (Pro; not documented whether this registers or receives it)
+- `affiliate_admin_get_connected_sites_config` — Get Connected Sites Settings (Pro)
+- `affiliate_admin_update_connected_sites_config` ⚠ — Update Connected Sites Settings (Pro; body not documented)
+- `affiliate_admin_update_connected_site` ⚠ — Update a Connected Site (Pro; body not documented)
+- `affiliate_admin_disconnect_connected_site` ⚠ — Disconnect a Connected Site (Pro; route-named)
+- `affiliate_admin_issue_connected_site` ⚠ — Issue a Connected Site Connection (Pro; behaviour not documented)
+- `affiliate_admin_install_addons` ⚠ 🔒 — Install FluentAffiliate Addon Plugins
+- `affiliate_admin_get_mcp_settings` — Get the Plugin's MCP Settings
+- `affiliate_admin_save_mcp_settings` ⚠ — Turn the Plugin's MCP On or Off
+- `affiliate_admin_enable_mcp_hub` ⚠ — Turn On the FluentHub MCP Server for FluentAffiliate
+- `affiliate_admin_install_mcp_toolkit` ⚠ 🔒 — Install the MCP Toolkit Plugin
+- `affiliate_admin_list_migrations` — List Available Migrations (AffiliateWP, SliceWP, …) (paginated)
+- `affiliate_admin_start_migration` ⚠ — Start or Resume a Migration from Another Affiliate Plugin
+- `affiliate_admin_get_migration_status` — Get Migration Progress
+- `affiliate_admin_get_migration_statistics` — Get Migration Statistics
+- `affiliate_admin_wipe_data` ⚠ 🔒 — Wipe All FluentAffiliate Data (SuperAdminPolicy; needs the confirmation text)
+
+### affiliate_portal — The affiliate portal as the signed-in user sees it: their own stats, referrals, transactions, visits, creatives and settings. These routes act as the WordPress user of the Application Password (an affiliate's own record), not as an administrator over all affiliates.
+
+- `affiliate_portal_get_bootstrap` — Get Affiliate Portal Bootstrap Data
+- `affiliate_portal_get_stats` — Get the Signed-in Affiliate's Stats
+- `affiliate_portal_list_referrals` — List the Signed-in Affiliate's Referrals (paginated)
+- `affiliate_portal_list_transactions` — List the Signed-in Affiliate's Transactions (paginated)
+- `affiliate_portal_list_visits` — List the Signed-in Affiliate's Visits (paginated)
+- `affiliate_portal_get_settings` — Get the Signed-in Affiliate's Settings
+- `affiliate_portal_update_settings` — Update the Signed-in Affiliate's Settings
+- `affiliate_portal_list_creatives` — List Creatives for the Signed-in Affiliate (Pro) (paginated)
 
 ## Server built-ins
 

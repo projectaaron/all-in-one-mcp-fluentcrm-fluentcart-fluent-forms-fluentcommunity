@@ -1,0 +1,1402 @@
+{
+  "product": "fluentaffiliate",
+  "source": "live REST route index (GET /wp-json/fluent-affiliate/v2, free + Pro), named from the free plugin route file (FluentAffiliate 1.8.0); FluentAffiliate publishes no REST reference",
+  "scraped": "2026-12-07",
+  "baseUrl": "https://{website}/wp-json/fluent-affiliate/v2",
+  "namespace": "fluent-affiliate/v2",
+  "count": 116,
+  "endpoints": [
+    {
+      "group": "reports",
+      "slug": "get-dashboard-stats",
+      "operationId": "getDashboardStats",
+      "method": "GET",
+      "path": "/reports/dashboard-stats",
+      "summary": "GET Get Dashboard Stats",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "get-dashboard-chart-stats",
+      "operationId": "getDashboardChartStats",
+      "method": "GET",
+      "path": "/reports/dashboard-chart-stats",
+      "summary": "GET Get Dashboard Chart Stats",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "list-affiliates",
+      "operationId": "listAffiliates",
+      "method": "GET",
+      "path": "/affiliates",
+      "summary": "GET List Affiliates",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "export-affiliates",
+      "operationId": "exportAffiliates",
+      "method": "GET",
+      "path": "/affiliates/export",
+      "summary": "GET Export Affiliates",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "create-affiliate",
+      "operationId": "createAffiliate",
+      "method": "POST",
+      "path": "/affiliates",
+      "summary": "POST Create an Affiliate for a WordPress User",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "get-affiliate",
+      "operationId": "getAffiliate",
+      "method": "GET",
+      "path": "/affiliates/{id}",
+      "summary": "GET Get Affiliate",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "update-affiliate",
+      "operationId": "updateAffiliate",
+      "method": "PATCH",
+      "path": "/affiliates/{id}",
+      "summary": "PATCH Update Affiliate (status, rate, group, payment details)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "delete-affiliate",
+      "operationId": "deleteAffiliate",
+      "method": "DELETE",
+      "path": "/affiliates/{id}",
+      "summary": "DELETE Delete Affiliate (with their visits and referrals)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "update-affiliate-status",
+      "operationId": "updateAffiliateStatus",
+      "method": "PATCH",
+      "path": "/affiliates/{id}/status",
+      "summary": "PATCH Change Affiliate Status",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "list-affiliate-transactions",
+      "operationId": "listAffiliateTransactions",
+      "method": "GET",
+      "path": "/affiliates/{id}/transactions",
+      "summary": "GET List an Affiliate's Payout Transactions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "list-affiliate-visits",
+      "operationId": "listAffiliateVisits",
+      "method": "GET",
+      "path": "/affiliates/{id}/visits",
+      "summary": "GET List an Affiliate's Visits",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "list-affiliate-referrals",
+      "operationId": "listAffiliateReferrals",
+      "method": "GET",
+      "path": "/affiliates/{id}/referrals",
+      "summary": "GET List an Affiliate's Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "list-affiliate-customers",
+      "operationId": "listAffiliateCustomers",
+      "method": "GET",
+      "path": "/affiliates/{id}/customers",
+      "summary": "GET List an Affiliate's Customers",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "get-affiliate-overview-stats",
+      "operationId": "getAffiliateOverviewStats",
+      "method": "GET",
+      "path": "/affiliates/{id}/stats",
+      "summary": "GET Get an Affiliate's Overview Stats",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "get-affiliate-statistics",
+      "operationId": "getAffiliateStatistics",
+      "method": "GET",
+      "path": "/affiliates/{id}/statistics",
+      "summary": "GET Get an Affiliate's Statistics",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "search-affiliate-customers",
+      "operationId": "searchAffiliateCustomers",
+      "method": "GET",
+      "path": "/affiliates/{id}/customers/search",
+      "summary": "GET Search Customers to Link to an Affiliate (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "link-affiliate-customer",
+      "operationId": "linkAffiliateCustomer",
+      "method": "POST",
+      "path": "/affiliates/{id}/customers/link",
+      "summary": "POST Link a Customer to an Affiliate (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliates",
+      "slug": "remove-affiliate-customer",
+      "operationId": "removeAffiliateCustomer",
+      "method": "DELETE",
+      "path": "/affiliates/{id}/customers/{customerId}",
+      "summary": "DELETE Remove a Customer Link from an Affiliate (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliate-crm",
+      "slug": "get-affiliate-crm-contact",
+      "operationId": "getAffiliateCrmContact",
+      "method": "GET",
+      "path": "/affiliates/{id}/crm-contact",
+      "summary": "GET Get an Affiliate's FluentCRM Contact",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliate-crm",
+      "slug": "get-affiliate-crm-options",
+      "operationId": "getAffiliateCrmOptions",
+      "method": "GET",
+      "path": "/affiliates/{id}/crm-options",
+      "summary": "GET List FluentCRM Tags and Lists Available for an Affiliate",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliate-crm",
+      "slug": "update-affiliate-crm-tags",
+      "operationId": "updateAffiliateCrmTags",
+      "method": "POST",
+      "path": "/affiliates/{id}/crm-contact/tags",
+      "summary": "POST Update an Affiliate's FluentCRM Tags",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "affiliate-crm",
+      "slug": "update-affiliate-crm-lists",
+      "operationId": "updateAffiliateCrmLists",
+      "method": "POST",
+      "path": "/affiliates/{id}/crm-contact/lists",
+      "summary": "POST Update an Affiliate's FluentCRM Lists",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "list-referrals",
+      "operationId": "listReferrals",
+      "method": "GET",
+      "path": "/referrals",
+      "summary": "GET List Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "export-referrals",
+      "operationId": "exportReferrals",
+      "method": "GET",
+      "path": "/referrals/export",
+      "summary": "GET Export Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "create-referral",
+      "operationId": "createReferral",
+      "method": "POST",
+      "path": "/referrals",
+      "summary": "POST Create a Referral (commission) for an Affiliate",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "get-referral",
+      "operationId": "getReferral",
+      "method": "GET",
+      "path": "/referrals/{id}",
+      "summary": "GET Get Referral",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "update-referral",
+      "operationId": "updateReferral",
+      "method": "PATCH",
+      "path": "/referrals/{id}",
+      "summary": "PATCH Update Referral (amount, status, type, description)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referrals",
+      "slug": "delete-referral",
+      "operationId": "deleteReferral",
+      "method": "DELETE",
+      "path": "/referrals/{id}",
+      "summary": "DELETE Delete Referral",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "visits",
+      "slug": "list-visits",
+      "operationId": "listVisits",
+      "method": "GET",
+      "path": "/visits",
+      "summary": "GET List Visits",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "visits",
+      "slug": "export-visits",
+      "operationId": "exportVisits",
+      "method": "GET",
+      "path": "/visits/export",
+      "summary": "GET Export Visits",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "list-payouts",
+      "operationId": "listPayouts",
+      "method": "GET",
+      "path": "/payouts",
+      "summary": "GET List Payouts",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "validate-payout-config",
+      "operationId": "validatePayoutConfig",
+      "method": "POST",
+      "path": "/payouts/validate-payout-config",
+      "summary": "POST Validate a Payout Configuration (no payout is created)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "process-payout",
+      "operationId": "processPayout",
+      "method": "POST",
+      "path": "/payouts/process-payout",
+      "summary": "POST Create a Payout from Unpaid Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "get-payout",
+      "operationId": "getPayout",
+      "method": "GET",
+      "path": "/payouts/{id}",
+      "summary": "GET Get Payout",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "update-payout",
+      "operationId": "updatePayout",
+      "method": "PATCH",
+      "path": "/payouts/{id}",
+      "summary": "PATCH Update Payout Title and Description",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "list-payout-referrals",
+      "operationId": "listPayoutReferrals",
+      "method": "GET",
+      "path": "/payouts/{id}/referrals",
+      "summary": "GET List a Payout's Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "list-payout-transactions",
+      "operationId": "listPayoutTransactions",
+      "method": "GET",
+      "path": "/payouts/{id}/transactions",
+      "summary": "GET List a Payout's Transactions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "export-payout-transactions",
+      "operationId": "exportPayoutTransactions",
+      "method": "GET",
+      "path": "/payouts/{id}/transactions-export",
+      "summary": "GET Export a Payout's Transactions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "delete-payout-transaction",
+      "operationId": "deletePayoutTransaction",
+      "method": "DELETE",
+      "path": "/payouts/{id}/transactions/{transaction_id}",
+      "summary": "DELETE Remove a Transaction from a Payout",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "update-payout-transaction-status",
+      "operationId": "updatePayoutTransactionStatus",
+      "method": "PATCH",
+      "path": "/payouts/{id}/transactions/{transaction_id}",
+      "summary": "PATCH Set a Payout Transaction to Processing or Paid",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payouts",
+      "slug": "bulk-update-payout-transactions",
+      "operationId": "bulkUpdatePayoutTransactions",
+      "method": "PATCH",
+      "path": "/payouts/{id}/transactions/bulk-action",
+      "summary": "PATCH Mark All of a Payout's Transactions Paid",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal",
+      "slug": "paypal-send-payout",
+      "operationId": "paypalSendPayout",
+      "method": "POST",
+      "path": "/payouts/{id}/paypal-send",
+      "summary": "POST PayPal Send for a Payout (Pro; route-named)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal",
+      "slug": "paypal-batch-payout",
+      "operationId": "paypalBatchPayout",
+      "method": "POST",
+      "path": "/payouts/{id}/paypal-batch",
+      "summary": "POST PayPal Batch for a Payout (Pro; route-named)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal",
+      "slug": "paypal-sync-payout",
+      "operationId": "paypalSyncPayout",
+      "method": "POST",
+      "path": "/payouts/{id}/paypal-sync",
+      "summary": "POST PayPal Sync for a Payout (Pro; route-named)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal",
+      "slug": "paypal-mark-not-sent",
+      "operationId": "paypalMarkNotSent",
+      "method": "POST",
+      "path": "/payouts/{id}/paypal-not-sent",
+      "summary": "POST PayPal Not-Sent for a Payout (Pro; route-named)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "list-groups",
+      "operationId": "listGroups",
+      "method": "GET",
+      "path": "/settings/groups",
+      "summary": "GET List Affiliate Groups (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "create-group",
+      "operationId": "createGroup",
+      "method": "POST",
+      "path": "/settings/groups",
+      "summary": "POST Create an Affiliate Group (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "get-group",
+      "operationId": "getGroup",
+      "method": "GET",
+      "path": "/settings/groups/{id}",
+      "summary": "GET Get Affiliate Group (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "update-group",
+      "operationId": "updateGroup",
+      "method": "PATCH",
+      "path": "/settings/groups/{id}",
+      "summary": "PATCH Update Affiliate Group (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "delete-group",
+      "operationId": "deleteGroup",
+      "method": "DELETE",
+      "path": "/settings/groups/{id}",
+      "summary": "DELETE Delete Affiliate Group (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "list-group-affiliates",
+      "operationId": "listGroupAffiliates",
+      "method": "GET",
+      "path": "/settings/groups/{id}/affiliates",
+      "summary": "GET List an Affiliate Group's Affiliates (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "get-group-overview",
+      "operationId": "getGroupOverview",
+      "method": "GET",
+      "path": "/settings/groups/{id}/overview",
+      "summary": "GET Get an Affiliate Group's Overview (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "get-group-statistics",
+      "operationId": "getGroupStatistics",
+      "method": "GET",
+      "path": "/settings/groups/{id}/statistics",
+      "summary": "GET Get an Affiliate Group's Statistics (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "groups",
+      "slug": "list-group-options",
+      "operationId": "listGroupOptions",
+      "method": "GET",
+      "path": "/settings/options/affiliate-groups",
+      "summary": "GET List Affiliate Groups as Select Options (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "creatives",
+      "slug": "list-creatives",
+      "operationId": "listCreatives",
+      "method": "GET",
+      "path": "/settings/creatives",
+      "summary": "GET List Creatives (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "creatives",
+      "slug": "create-creative",
+      "operationId": "createCreative",
+      "method": "POST",
+      "path": "/settings/creatives",
+      "summary": "POST Create a Creative (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "creatives",
+      "slug": "get-creative",
+      "operationId": "getCreative",
+      "method": "GET",
+      "path": "/settings/creatives/{id}",
+      "summary": "GET Get Creative (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "creatives",
+      "slug": "update-creative",
+      "operationId": "updateCreative",
+      "method": "PATCH",
+      "path": "/settings/creatives/{id}",
+      "summary": "PATCH Update Creative (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "creatives",
+      "slug": "delete-creative",
+      "operationId": "deleteCreative",
+      "method": "DELETE",
+      "path": "/settings/creatives/{id}",
+      "summary": "DELETE Delete Creative (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "email",
+      "slug": "get-email-config",
+      "operationId": "getEmailConfig",
+      "method": "GET",
+      "path": "/settings/email-config",
+      "summary": "GET Get Email Sender Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "email",
+      "slug": "update-email-config",
+      "operationId": "updateEmailConfig",
+      "method": "POST",
+      "path": "/settings/email-config",
+      "summary": "POST Update Email Sender Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "email",
+      "slug": "list-notification-emails",
+      "operationId": "listNotificationEmails",
+      "method": "GET",
+      "path": "/settings/email-config/emails",
+      "summary": "GET List Notification Emails",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "email",
+      "slug": "update-notification-email",
+      "operationId": "updateNotificationEmail",
+      "method": "PATCH",
+      "path": "/settings/email-config/emails",
+      "summary": "PATCH Update One Notification Email",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "features",
+      "slug": "list-features",
+      "operationId": "listFeatures",
+      "method": "GET",
+      "path": "/settings/features",
+      "summary": "GET List Features",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "features",
+      "slug": "get-feature",
+      "operationId": "getFeature",
+      "method": "GET",
+      "path": "/settings/features/{feature_key}",
+      "summary": "GET Get a Feature's Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "features",
+      "slug": "update-feature",
+      "operationId": "updateFeature",
+      "method": "POST",
+      "path": "/settings/features/{feature_key}",
+      "summary": "POST Turn a Feature On or Off and Save Its Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referral-config",
+      "slug": "get-referral-config",
+      "operationId": "getReferralConfig",
+      "method": "GET",
+      "path": "/settings/referral-config",
+      "summary": "GET Get Referral Settings (rates, cookie, payout method, …)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "referral-config",
+      "slug": "save-referral-config",
+      "operationId": "saveReferralConfig",
+      "method": "POST",
+      "path": "/settings/referral-config",
+      "summary": "POST Save Referral Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "pages",
+      "slug": "list-pages",
+      "operationId": "listPages",
+      "method": "GET",
+      "path": "/settings/pages",
+      "summary": "GET List Pages for the Affiliate Portal and Registration",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "pages",
+      "slug": "create-page",
+      "operationId": "createPage",
+      "method": "POST",
+      "path": "/settings/create-page",
+      "summary": "POST Create the Affiliate Portal Page",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "registration",
+      "slug": "get-registration-fields",
+      "operationId": "getRegistrationFields",
+      "method": "GET",
+      "path": "/settings/registration-fields",
+      "summary": "GET Get Affiliate Registration Form Fields",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "registration",
+      "slug": "save-registration-fields",
+      "operationId": "saveRegistrationFields",
+      "method": "POST",
+      "path": "/settings/registration-fields",
+      "summary": "POST Save Affiliate Registration Form Fields (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "options",
+      "slug": "list-affiliate-options",
+      "operationId": "listAffiliateOptions",
+      "method": "GET",
+      "path": "/settings/options/affiliates",
+      "summary": "GET List Affiliates as Select Options",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "options",
+      "slug": "list-user-options",
+      "operationId": "listUserOptions",
+      "method": "GET",
+      "path": "/settings/options/users",
+      "summary": "GET List WordPress Users as Select Options",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "list-integrations",
+      "operationId": "listIntegrations",
+      "method": "GET",
+      "path": "/settings/integrations",
+      "summary": "GET List Integrations (FluentCart, WooCommerce, forms, …)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "get-integration-config",
+      "operationId": "getIntegrationConfig",
+      "method": "GET",
+      "path": "/settings/integration/config",
+      "summary": "GET Get an Integration's Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "save-integration-config",
+      "operationId": "saveIntegrationConfig",
+      "method": "POST",
+      "path": "/settings/integration/config",
+      "summary": "POST Save an Integration's Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "update-integration-status",
+      "operationId": "updateIntegrationStatus",
+      "method": "POST",
+      "path": "/settings/integration/update-status",
+      "summary": "POST Turn an Integration On or Off",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "list-integration-product-category-options",
+      "operationId": "listIntegrationProductCategoryOptions",
+      "method": "GET",
+      "path": "/settings/integration/product_cat_options",
+      "summary": "GET List Product and Category Options for Custom Commissions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "captcha",
+      "slug": "get-captcha-settings",
+      "operationId": "getCaptchaSettings",
+      "method": "GET",
+      "path": "/settings/captcha",
+      "summary": "GET Get Registration Captcha Settings (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "captcha",
+      "slug": "save-captcha-settings",
+      "operationId": "saveCaptchaSettings",
+      "method": "POST",
+      "path": "/settings/captcha",
+      "summary": "POST Save Registration Captcha Settings (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "captcha",
+      "slug": "validate-captcha-keys",
+      "operationId": "validateCaptchaKeys",
+      "method": "POST",
+      "path": "/settings/captcha/validate",
+      "summary": "POST Check Captcha Keys (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "managers",
+      "slug": "list-managers",
+      "operationId": "listManagers",
+      "method": "GET",
+      "path": "/settings/managers",
+      "summary": "GET List Affiliate Managers (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "managers",
+      "slug": "add-manager",
+      "operationId": "addManager",
+      "method": "POST",
+      "path": "/settings/managers",
+      "summary": "POST Add an Affiliate Manager (Pro; body not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "managers",
+      "slug": "remove-manager",
+      "operationId": "removeManager",
+      "method": "DELETE",
+      "path": "/settings/managers/{id}",
+      "summary": "DELETE Remove an Affiliate Manager (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "license",
+      "slug": "get-license",
+      "operationId": "getLicense",
+      "method": "GET",
+      "path": "/settings/license",
+      "summary": "GET Get License Status (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "license",
+      "slug": "activate-license",
+      "operationId": "activateLicense",
+      "method": "POST",
+      "path": "/settings/license",
+      "summary": "POST Activate License (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "license",
+      "slug": "deactivate-license",
+      "operationId": "deactivateLicense",
+      "method": "DELETE",
+      "path": "/settings/license",
+      "summary": "DELETE Deactivate License (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal-payouts",
+      "slug": "get-paypal-payout-settings",
+      "operationId": "getPaypalPayoutSettings",
+      "method": "GET",
+      "path": "/settings/paypal-payouts",
+      "summary": "GET Get PayPal Payout Settings (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal-payouts",
+      "slug": "save-paypal-payout-settings",
+      "operationId": "savePaypalPayoutSettings",
+      "method": "POST",
+      "path": "/settings/paypal-payouts",
+      "summary": "POST Save PayPal Payout Settings (Pro; body not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal-payouts",
+      "slug": "disconnect-paypal-payouts",
+      "operationId": "disconnectPaypalPayouts",
+      "method": "DELETE",
+      "path": "/settings/paypal-payouts",
+      "summary": "DELETE PayPal Payout Settings (Pro; assumed to disconnect, not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal-payouts",
+      "slug": "test-paypal-payout-connection",
+      "operationId": "testPaypalPayoutConnection",
+      "method": "POST",
+      "path": "/settings/paypal-payouts/test",
+      "summary": "POST Test the PayPal Payout Connection (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "paypal-payouts",
+      "slug": "paypal-payout-webhook",
+      "operationId": "paypalPayoutWebhook",
+      "method": "POST",
+      "path": "/settings/paypal-payouts/webhook",
+      "summary": "POST PayPal Payout Webhook (Pro; not documented whether this registers or receives it)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "connected-sites",
+      "slug": "get-connected-sites-config",
+      "operationId": "getConnectedSitesConfig",
+      "method": "GET",
+      "path": "/settings/connected-sites-config",
+      "summary": "GET Get Connected Sites Settings (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "connected-sites",
+      "slug": "update-connected-sites-config",
+      "operationId": "updateConnectedSitesConfig",
+      "method": "PATCH",
+      "path": "/settings/connected-sites-config",
+      "summary": "PATCH Update Connected Sites Settings (Pro; body not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "connected-sites",
+      "slug": "update-connected-site",
+      "operationId": "updateConnectedSite",
+      "method": "PATCH",
+      "path": "/settings/connected-sites-config/update",
+      "summary": "PATCH Update a Connected Site (Pro; body not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "connected-sites",
+      "slug": "disconnect-connected-site",
+      "operationId": "disconnectConnectedSite",
+      "method": "POST",
+      "path": "/settings/connected-sites-config/disconnect",
+      "summary": "POST Disconnect a Connected Site (Pro; route-named)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "connected-sites",
+      "slug": "issue-connected-site",
+      "operationId": "issueConnectedSite",
+      "method": "POST",
+      "path": "/settings/connected-sites-config/issue",
+      "summary": "POST Issue a Connected Site Connection (Pro; behaviour not documented)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "addons",
+      "slug": "install-addons",
+      "operationId": "installAddons",
+      "method": "POST",
+      "path": "/settings/addons/install",
+      "summary": "POST Install FluentAffiliate Addon Plugins",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mcp",
+      "slug": "get-mcp-settings",
+      "operationId": "getMcpSettings",
+      "method": "GET",
+      "path": "/settings/mcp",
+      "summary": "GET Get the Plugin's MCP Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mcp",
+      "slug": "save-mcp-settings",
+      "operationId": "saveMcpSettings",
+      "method": "POST",
+      "path": "/settings/mcp",
+      "summary": "POST Turn the Plugin's MCP On or Off",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mcp",
+      "slug": "enable-mcp-hub",
+      "operationId": "enableMcpHub",
+      "method": "POST",
+      "path": "/settings/mcp/enable-hub",
+      "summary": "POST Turn On the FluentHub MCP Server for FluentAffiliate",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mcp",
+      "slug": "install-mcp-toolkit",
+      "operationId": "installMcpToolkit",
+      "method": "POST",
+      "path": "/settings/mcp/install-toolkit",
+      "summary": "POST Install the MCP Toolkit Plugin",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migrations",
+      "slug": "list-migrations",
+      "operationId": "listMigrations",
+      "method": "GET",
+      "path": "/settings/migrations",
+      "summary": "GET List Available Migrations (AffiliateWP, SliceWP, …)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migrations",
+      "slug": "start-migration",
+      "operationId": "startMigration",
+      "method": "POST",
+      "path": "/settings/migrations/start",
+      "summary": "POST Start or Resume a Migration from Another Affiliate Plugin",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migrations",
+      "slug": "get-migration-status",
+      "operationId": "getMigrationStatus",
+      "method": "GET",
+      "path": "/settings/migrations/status",
+      "summary": "GET Get Migration Progress",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migrations",
+      "slug": "get-migration-statistics",
+      "operationId": "getMigrationStatistics",
+      "method": "GET",
+      "path": "/settings/migrations/statistics",
+      "summary": "GET Get Migration Statistics",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migrations",
+      "slug": "wipe-data",
+      "operationId": "wipeData",
+      "method": "POST",
+      "path": "/settings/migrations/wipe",
+      "summary": "POST Wipe All FluentAffiliate Data (SuperAdminPolicy; needs the confirmation text)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "get-portal-bootstrap",
+      "operationId": "getPortalBootstrap",
+      "method": "GET",
+      "path": "/portal/bootstrap",
+      "summary": "GET Get Affiliate Portal Bootstrap Data",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "get-portal-stats",
+      "operationId": "getPortalStats",
+      "method": "GET",
+      "path": "/portal/stats",
+      "summary": "GET Get the Signed-in Affiliate's Stats",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "list-portal-referrals",
+      "operationId": "listPortalReferrals",
+      "method": "GET",
+      "path": "/portal/referrals",
+      "summary": "GET List the Signed-in Affiliate's Referrals",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "list-portal-transactions",
+      "operationId": "listPortalTransactions",
+      "method": "GET",
+      "path": "/portal/transactions",
+      "summary": "GET List the Signed-in Affiliate's Transactions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "list-portal-visits",
+      "operationId": "listPortalVisits",
+      "method": "GET",
+      "path": "/portal/visits",
+      "summary": "GET List the Signed-in Affiliate's Visits",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "get-portal-settings",
+      "operationId": "getPortalSettings",
+      "method": "GET",
+      "path": "/portal/settings",
+      "summary": "GET Get the Signed-in Affiliate's Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "update-portal-settings",
+      "operationId": "updatePortalSettings",
+      "method": "POST",
+      "path": "/portal/settings",
+      "summary": "POST Update the Signed-in Affiliate's Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "portal",
+      "slug": "list-portal-creatives",
+      "operationId": "listPortalCreatives",
+      "method": "GET",
+      "path": "/portal/creatives",
+      "summary": "GET List Creatives for the Signed-in Affiliate (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    }
+  ]
+}

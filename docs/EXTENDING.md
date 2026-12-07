@@ -9,7 +9,7 @@ Nothing in `src/core/` or in existing product modules is modified at any step.
 Reserved tool prefixes: `crm_*` (FluentCRM), `cart_*` (FluentCart),
 `forms_*` (FluentForms), `booking_*` (FluentBooking), `support_*`
 (FluentSupport), `boards_*` (FluentBoards), `smtp_*` (FluentSMTP),
-`community_*` (FluentCommunity).
+`community_*` (FluentCommunity), `affiliate_*` (FluentAffiliate).
 
 Throughout, replace `<product>` (e.g. `fluentforms`), `<PREFIX>` (env prefix,
 e.g. `FLUENTFORMS`), and `<tp>` (tool prefix, e.g. `forms`).

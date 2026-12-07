@@ -27,10 +27,10 @@ community.** Read the notes below before exposing it anywhere.
   built-in rate limit — put one at the edge (Cloudflare rule, nginx
   `limit_req`) if the endpoint is reachable from the open internet.
 - **Keep your MCP client on "ask" for writes.** The server annotates every tool
-  honestly (`readOnlyHint`, `destructiveHint`) and gates 231 destructive
+  honestly (`readOnlyHint`, `destructiveHint`) and gates 329 destructive
   operations behind `confirm: true` — including every operation that installs
   or activates plugin code, grants a user manager rights or permissions, or
-  mints an API key — but the human approval prompt is your client's. Thirteen
+  mints an API key — but the human approval prompt is your client's. Sixteen
   catastrophic operations are locked by default and refuse even with
   `confirm: true` (see `FLUENT_LOCKED_TOOLS` in `.env.example`).
 - **Prompt injection is the threat model.** Content the tools read back
@@ -71,7 +71,11 @@ community.** Read the notes below before exposing it anywhere.
 - **Some read tools return stored third-party secrets** by design — payment
   gateway keys (`cart_settings_get_payment_method`), storage-driver
   credentials, REST keys (`crm_settings_get_rest_keys`), review-platform
-  tokens. They land in the assistant's context like any other response. Lock
+  tokens, and, unverified, FluentAffiliate's PayPal payout, connected-sites,
+  license and captcha settings (`affiliate_admin_get_paypal_payout_settings`,
+  `affiliate_admin_get_connected_sites_config`, `affiliate_admin_get_license`,
+  `affiliate_settings_get_captcha`; their Pro source is not public, so what
+  they return is not confirmed). They land in the assistant's context like any other response. Lock
   them with `FLUENT_LOCKED_TOOLS` if your assistant's transcripts are
   retained somewhere you don't control.
 
@@ -96,3 +100,7 @@ fixed, if you want it.
   policy), and its `support_utilities` public receivers accept what external
   services post under a per-integration token. FluentBooking's booking
   create, reschedule and update tools act on real attendees' meetings.
+  FluentAffiliate's `affiliate_portal_*` tools act as the signed-in user's own
+  affiliate record; its payout, commission, PayPal, manager, license and
+  connection tools move money or change who can, and are confirm-gated, and
+  the addon and MCP-toolkit installers and the data wipe are locked by default.

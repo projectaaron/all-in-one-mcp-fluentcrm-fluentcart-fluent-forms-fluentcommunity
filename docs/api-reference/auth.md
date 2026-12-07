@@ -2,7 +2,7 @@
 
 Verified against each product's official docs on 2026-07-16 (not guessed;
 WP Social Ninja, Fluent Forms and FluentCommunity verified against a live
-install and the plugin source on 2026-09-10; Fluent Support on 2026-11-03; FluentBooking against its official docs on 2026-11-19). All products authenticate with **WordPress
+install and the plugin source on 2026-09-10; Fluent Support on 2026-11-03; FluentBooking against its official docs on 2026-11-19; FluentAffiliate against the live route index and the free plugin source (1.8.0) on 2026-12-07). All products authenticate with **WordPress
 Application Passwords over HTTP Basic auth** — but the credentials are
 created in different places and carry different permission models.
 
@@ -154,7 +154,33 @@ created in different places and carry different permission models.
   scopes the API to what FluentBooking lets that host manage. Pro-only
   routes (assignments, advanced and recurring settings, booking notes, team,
   spam protection, license, calendar integrations, SMS, webhooks and most
-  payments) return 404 without FluentBooking Pro.
+  payments) return 404 without FluentBooking Pro. The FluentCart payment
+  routes (`cart-settings`, `options/cart-products`, `create/cart-product`) are
+  in the free plugin but need FluentCart active.
+
+## FluentAffiliate
+
+- **Source:** no REST reference is published. The inventory comes from the
+  live route index (`GET /wp-json/fluent-affiliate/v2`, free + Pro) and the
+  free plugin's route file (FluentAffiliate 1.8.0 on WordPress.org). Generated
+  index: [`fluentaffiliate.md`](./fluentaffiliate.md).
+- **Namespace:** `https://<site>/wp-json/fluent-affiliate/v2`
+- **Model:** HTTP Basic `username:application_password`, capability-checked per
+  route policy: `ReportPolicy`, `AffiliatePolicy`, `ReferralPolicy`,
+  `PayoutPolicy`, `VisitPolicy` for the admin screens, `AdminPolicy` for
+  `settings/*`, `SuperAdminPolicy` for `settings/migrations/wipe`, and
+  `UserPolicy` for `portal/*`.
+- **Portal context:** `portal/*` serves the affiliate's own portal, so under an
+  administrator's Application Password it returns that user's data (or an
+  error when they are not an affiliate), not every affiliate's.
+- **Pro:** affiliate groups, creatives, PayPal payouts, managers, license,
+  captcha, connected sites, customer links and the registration-field editor
+  are Pro routes (404 without FluentAffiliate Pro); their source is not
+  public, so they are named from the route paths; their bodies and exact
+  behaviour are undocumented.
+- **Not confirmed:** whether `settings/paypal-payouts/webhook` registers or
+  receives PayPal's webhook, and what `settings/connected-sites-config/issue`
+  returns.
 
 ## What this server does with it
 
@@ -176,6 +202,7 @@ created in different places and carry different permission models.
 | `FLUENTCART_API_USERNAME` / `FLUENTCART_API_PASSWORD` | FluentCart | optional override |
 | `FLUENTSUPPORT_API_USERNAME` / `FLUENTSUPPORT_API_PASSWORD` | Fluent Support | optional override — e.g. a support-agent user |
 | `FLUENTBOOKING_API_USERNAME` / `FLUENTBOOKING_API_PASSWORD` | FluentBooking | optional override — e.g. a host user |
+| `FLUENTAFFILIATE_API_USERNAME` / `FLUENTAFFILIATE_API_PASSWORD` | FluentAffiliate | optional override — e.g. an affiliate manager user |
 
 401/403 troubleshooting lives in the README; the short version: 401 means
 the Basic credentials are wrong or the key was revoked; 403 usually means

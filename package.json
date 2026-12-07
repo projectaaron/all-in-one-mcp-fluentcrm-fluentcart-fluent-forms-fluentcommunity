@@ -1,7 +1,7 @@
 {
   "name": "fluentmcp",
-  "version": "1.7.2",
-  "description": "All-In-One MCP for Fluent Suite — MCP server that gives AI assistants safe, complete control of WPManageNinja products (FluentCRM, FluentCart, Fluent Forms, FluentCommunity, Fluent Support, FluentBooking, WP Social Ninja) on a WordPress site",
+  "version": "1.8.0",
+  "description": "All-In-One MCP for Fluent Suite — MCP server that gives AI assistants safe, complete control of WPManageNinja products (FluentCRM, FluentCart, Fluent Forms, FluentCommunity, Fluent Support, FluentBooking, FluentAffiliate, WP Social Ninja) on a WordPress site",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -23,6 +23,7 @@
     "fluentcommunity",
     "fluentsupport",
     "fluentbooking",
+    "fluentaffiliate",
     "wp-social-ninja",
     "wpmanageninja",
     "claude",

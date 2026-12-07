@@ -103,6 +103,9 @@ describe('locked tools', () => {
       'crm_contacts_delete_contacts',
       'social_settings_delete_all_data',
       'forms_utilities_install_plugin',
+      'affiliate_admin_wipe_data',
+      'affiliate_admin_install_addons',
+      'affiliate_admin_install_mcp_toolkit',
     ]) {
       expect(DEFAULT_LOCKED_TOOLS).toContain(name);
     }

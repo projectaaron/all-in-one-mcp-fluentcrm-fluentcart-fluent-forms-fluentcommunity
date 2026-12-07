@@ -1,10 +1,10 @@
 {
   "product": "fluentbooking",
-  "source": "https://developers.fluentbooking.com/rest-api/ module pages (free + Pro, FluentBooking 2.6.0), checked against the live REST route index when run with a site",
-  "scraped": "2026-11-19",
+  "source": "https://developers.fluentbooking.com/rest-api/ module pages (free + Pro, FluentBooking 2.6.0) plus three FluentCart payment routes from the free plugin's route file, checked against the live REST route index when run with a site",
+  "scraped": "2026-12-07",
   "baseUrl": "https://{website}/wp-json/fluent-booking/v2",
   "namespace": "fluent-booking/v2",
-  "count": 139,
+  "count": 142,
   "endpoints": [
     {
       "group": "calendars",
@@ -1321,6 +1321,42 @@
       "method": "GET",
       "path": "/integrations/options/woo-products",
       "summary": "GET List WooCommerce Products",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payments",
+      "slug": "save-event-cart-settings",
+      "operationId": "saveEventCartSettings",
+      "method": "POST",
+      "path": "/calendars/{id}/events/{event_id}/cart-settings",
+      "summary": "POST Save an Event Type's FluentCart Payment Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payments",
+      "slug": "list-cart-products",
+      "operationId": "listCartProducts",
+      "method": "GET",
+      "path": "/integrations/options/cart-products",
+      "summary": "GET List FluentCart Products for Paid Bookings (query: search, include_id; up to 20)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "payments",
+      "slug": "create-cart-product",
+      "operationId": "createCartProduct",
+      "method": "POST",
+      "path": "/integrations/create/cart-product",
+      "summary": "POST Create a FluentCart Product for Paid Bookings",
       "security": [
         "ApplicationPasswords"
       ],

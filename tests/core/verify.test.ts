@@ -126,6 +126,7 @@ describe('verify_setup', () => {
     expect(byKey.fluentcommunity).toBe('not_installed');
     expect(byKey.fluentsupport).toBe('not_installed');
     expect(byKey.fluentbooking).toBe('not_installed');
+    expect(byKey.fluentaffiliate).toBe('not_installed');
     expect(byKey.wpsocialninja).toBe('not_installed');
     expect(res.content[0].text).toContain('⏭️ Fluent Forms: not_installed');
     expect(res.content[0].text).toContain('Get Fluent Forms: https://fluentforms.com/?ref=4618 (affiliate link).');

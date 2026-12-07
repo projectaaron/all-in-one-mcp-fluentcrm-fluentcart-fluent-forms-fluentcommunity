@@ -58,6 +58,12 @@ export const DEFAULT_LOCKED_TOOLS = [
   // FluentBooking's settings installer: its docs don't say which plugin it
   // installs, so it is treated like the arbitrary-slug installers above.
   'booking_settings_install_plugin',
+  // FluentAffiliate: the addon and MCP-toolkit installers fetch and run plugin
+  // code, and the data wipe truncates every affiliate, referral, payout and
+  // transaction table with no undo.
+  'affiliate_admin_install_addons',
+  'affiliate_admin_install_mcp_toolkit',
+  'affiliate_admin_wipe_data',
   // Mints a standing REST API key — a persistent credential a compromised
   // session could hand to someone else. Create keys in wp-admin instead.
   'crm_settings_create_rest_key',

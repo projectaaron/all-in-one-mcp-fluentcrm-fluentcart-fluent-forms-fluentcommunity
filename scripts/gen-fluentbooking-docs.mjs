@@ -11,7 +11,9 @@
    operation here. With a site, the table is checked against the live REST
    route index (GET /wp-json/fluent-booking/v2) — an unmapped live route or a
    stale table entry fails the run with the routes named, the same
-   loud-on-drift contract the other generators have.
+   loud-on-drift contract the other generators have. Three FluentCart payment
+   routes are in the free plugin but not in the docs; they were found by that
+   check and are named from the plugin's route file (the table marks them).
 
    Run: node scripts/gen-fluentbooking-docs.mjs [--site https://example.com]
    (defaults to FLUENT_SITE_URL; --offline skips the live check.) */
@@ -148,7 +150,7 @@ const OPS = [
   ['GET', '/calendars/{id}/integrations/general_integration_feed', 'calendar-integrations', 'get-calendar-integration-feed', 'GET Get a Calendar\'s General Integration Feed'],
   ['POST', '/calendars/{id}/integrations/general_integration_feed/disconnect', 'calendar-integrations', 'disconnect-calendar-integration-feed', 'POST Disconnect a Calendar\'s General Integration Feed'],
 
-  // ---- payments (Pro, apart from reading an event's payment settings)
+  // ---- payments (Pro, apart from reading an event's payment settings and the FluentCart routes)
   ['GET', '/calendars/{id}/events/{event_id}/payment-settings', 'payments', 'get-event-payment-settings', 'GET Get Event Type Payment Settings'],
   ['POST', '/calendars/{id}/events/{event_id}/payment-settings', 'payments', 'update-event-payment-settings', 'POST Update Event Type Payment Settings'],
   ['PUT', '/schedules/{id}/transactions/{transaction_id}', 'payments', 'update-booking-transaction', 'PUT Update a Booking\'s Payment Transaction'],
@@ -159,6 +161,12 @@ const OPS = [
   ['POST', '/integrations/settings/payment-methods/disconnect', 'payments', 'disconnect-payment-method', 'POST Disconnect a Payment Method'],
   ['GET', '/integrations/settings/payment-methods/currencies', 'payments', 'list-currencies', 'GET List Currencies'],
   ['GET', '/integrations/options/woo-products', 'payments', 'list-woo-products', 'GET List WooCommerce Products'],
+  // The FluentCart payment integration lives in the free plugin
+  // (app/Services/Integrations/FluentCart/Http/cart_api.php, FluentBooking 2.6.0)
+  // and is not on the docs site; found by the live drift check on 2026-12-07.
+  ['POST', '/calendars/{id}/events/{event_id}/cart-settings', 'payments', 'save-event-cart-settings', 'POST Save an Event Type\'s FluentCart Payment Settings'],
+  ['GET', '/integrations/options/cart-products', 'payments', 'list-cart-products', 'GET List FluentCart Products for Paid Bookings (query: search, include_id; up to 20)'],
+  ['POST', '/integrations/create/cart-product', 'payments', 'create-cart-product', 'POST Create a FluentCart Product for Paid Bookings'],
 
   // ---- settings (SettingsPolicy, PlatformPolicy, SuperAdminPolicy)
   ['GET', '/settings/general', 'settings', 'get-general-settings', 'GET Get General Settings'],
@@ -246,7 +254,7 @@ const existing = fs.existsSync(`${outDir}/endpoints.json`)
 
 const inventory = {
   product: 'fluentbooking',
-  source: 'https://developers.fluentbooking.com/rest-api/ module pages (free + Pro, FluentBooking 2.6.0), checked against the live REST route index when run with a site',
+  source: 'https://developers.fluentbooking.com/rest-api/ module pages (free + Pro, FluentBooking 2.6.0) plus three FluentCart payment routes from the free plugin\'s route file, checked against the live REST route index when run with a site',
   scraped: today,
   baseUrl: `https://{website}/wp-json/${NAMESPACE}`,
   namespace: NAMESPACE,

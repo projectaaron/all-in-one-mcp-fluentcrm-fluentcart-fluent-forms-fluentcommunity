@@ -786,6 +786,36 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/integrations/options/woo-products",
       "summary": "List WooCommerce Products",
       "destructive": false
+    },
+    "save_event_cart_settings": {
+      "op": "payments/save-event-cart-settings",
+      "method": "POST",
+      "path": "/calendars/{id}/events/{event_id}/cart-settings",
+      "summary": "Save an Event Type's FluentCart Payment Settings",
+      "destructive": true,
+      "requiredBody": [
+        "settings"
+      ],
+      "bodyNote": "Money: turns FluentCart payment on or off for this event type (off makes it a free event) and picks the product. Body: {\"settings\": {\"enabled\": \"yes|no\", \"multi_payment_enabled\": \"yes|no\", \"cart_product_id\": <FluentCart variation id from list_cart_products> (when not multi), \"multi_payment_cart_ids\": [<variation ids>] (when multi)}}. Leaving enabled out turns payment off. Requires confirm:true."
+    },
+    "list_cart_products": {
+      "op": "payments/list-cart-products",
+      "method": "GET",
+      "path": "/integrations/options/cart-products",
+      "summary": "List FluentCart Products for Paid Bookings (query: search, include_id; up to 20)",
+      "destructive": false
+    },
+    "create_cart_product": {
+      "op": "payments/create-cart-product",
+      "method": "POST",
+      "path": "/integrations/create/cart-product",
+      "summary": "Create a FluentCart Product for Paid Bookings",
+      "destructive": true,
+      "requiredBody": [
+        "title",
+        "price"
+      ],
+      "bodyNote": "Publishes a new FluentCart digital product (one-time, one variation) at this price: it appears in the store. Body: {\"title\": \"…\", \"price\": 49.00}; leaving price out creates a free product. Needs FluentCart and its create-products permission. Requires confirm:true."
     }
   },
   "booking_settings": {
@@ -1025,8 +1055,8 @@ export const TOOL_META: Record<string, { description: string; note?: string; ide
     "note": "Per-host settings, Zoom and calendar integrations need FluentBooking Pro."
   },
   "booking_payments": {
-    "description": "Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce products, and a booking's payment transaction.",
-    "note": "Everything except reading an event type's payment settings needs FluentBooking Pro."
+    "description": "Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce and FluentCart products, and a booking's payment transaction.",
+    "note": "Everything except reading an event type's payment settings and the FluentCart operations needs FluentBooking Pro; the FluentCart operations are in the free plugin but need FluentCart active."
   },
   "booking_settings": {
     "description": "Global settings: general, payment and theme settings, feature modules, add-ons, team members and hosts, spam protection, the Pro license, and the site-side MCP adapter.",
