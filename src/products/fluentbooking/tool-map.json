@@ -111,7 +111,11 @@
         "title",
         "price"
       ],
-      "bodyNote": "Publishes a new FluentCart digital product (one-time, one variation) at this price: it appears in the store. Body: {\"title\": \"\u2026\", \"price\": 49.00}; leaving price out creates a free product. Needs FluentCart and its create-products permission. Requires confirm:true."
+      "bodyNote": "Publishes a new FluentCart digital product (one-time, one variation) at this price: it appears in the store. Body: {\"title\": \"…\", \"price\": 49.00}; leaving price out creates a free product. Needs FluentCart and its create-products permission. Requires confirm:true."
+    },
+    "payments/update-event-payment-settings": {
+      "destructive": true,
+      "bodyNote": "Money: changes how this event type takes payment (driver, price and currency settings). Read the current settings first and send the full object back with your change. Requires confirm:true."
     }
   }
 }

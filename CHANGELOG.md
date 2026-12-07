@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.1 — 2026-12-07
+
+### Changed
+- **FluentAffiliate Pro summaries and notes** rewritten from the vendor's
+  developer docs (the 42 Pro operations were named from routes before):
+  PayPal send / recover batch / sync / mark not sent, PayPal settings and
+  webhook registration, connected sites, managers, license. PayPal and
+  captcha secrets are returned masked; SECURITY.md no longer lists them as
+  possible secret reads.
+- **Locked by default:** `affiliate_admin_issue_connected_site` (mints a
+  connected-site token). 17 locked tools.
+- **Confirm-gated:** `booking_payments_update_event_settings` (changes how an
+  event type takes payment). 330 gated tools.
+- README comparison: FluentAffiliate documents its native MCP.
+
 ## 1.8.0 — 2026-12-07
 
 ### Added

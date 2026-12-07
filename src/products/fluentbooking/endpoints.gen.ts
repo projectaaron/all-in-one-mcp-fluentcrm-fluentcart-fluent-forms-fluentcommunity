@@ -728,7 +728,8 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "method": "POST",
       "path": "/calendars/{id}/events/{event_id}/payment-settings",
       "summary": "Update Event Type Payment Settings",
-      "destructive": false
+      "destructive": true,
+      "bodyNote": "Money: changes how this event type takes payment (driver, price and currency settings). Read the current settings first and send the full object back with your change. Requires confirm:true."
     },
     "update_booking_transaction": {
       "op": "payments/update-booking-transaction",

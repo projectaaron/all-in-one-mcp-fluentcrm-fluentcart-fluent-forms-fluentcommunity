@@ -2065,7 +2065,7 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 ### booking_payments — Paid bookings: an event type's payment settings, payment methods and their connection, currencies, WooCommerce and FluentCart products, and a booking's payment transaction. Everything except reading an event type's payment settings and the FluentCart operations needs FluentBooking Pro; the FluentCart operations are in the free plugin but need FluentCart active.
 
 - `booking_payments_get_event_settings(id, event_id)` — Get Event Type Payment Settings
-- `booking_payments_update_event_settings(id, event_id)` — Update Event Type Payment Settings
+- `booking_payments_update_event_settings(id, event_id)` ⚠ — Update Event Type Payment Settings
 - `booking_payments_update_transaction(id, transaction_id)` ⚠ — Update a Booking's Payment Transaction
 - `booking_payments_list_methods` — List Payment Methods (paginated)
 - `booking_payments_get_method_settings` — Get Payment Method Settings
@@ -2162,10 +2162,10 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `affiliate_payouts_delete_transaction(id, transaction_id)` ⚠ — Remove a Transaction from a Payout
 - `affiliate_payouts_update_transaction_status(id, transaction_id)` ⚠ — Set a Payout Transaction to Processing or Paid
 - `affiliate_payouts_bulk_update_transactions(id)` ⚠ — Mark All of a Payout's Transactions Paid
-- `affiliate_payouts_paypal_send(id)` ⚠ — PayPal Send for a Payout (Pro; route-named)
-- `affiliate_payouts_paypal_batch(id)` ⚠ — PayPal Batch for a Payout (Pro; route-named)
-- `affiliate_payouts_paypal_sync(id)` ⚠ — PayPal Sync for a Payout (Pro; route-named)
-- `affiliate_payouts_paypal_mark_not_sent(id)` ⚠ — PayPal Not-Sent for a Payout (Pro; route-named)
+- `affiliate_payouts_paypal_send(id)` ⚠ — Send PayPal Payout (Pro): queues the payout's `processing` transactions for sending in one PayPal batch
+- `affiliate_payouts_paypal_batch(id)` ⚠ — Recover PayPal Batch (Pro): saves a lost PayPal batch_id and settles the transactions from it
+- `affiliate_payouts_paypal_sync(id)` ⚠ — Sync PayPal Payout (Pro): reads the batch from PayPal and settles each transaction
+- `affiliate_payouts_paypal_mark_not_sent(id)` ⚠ — Mark PayPal Payout Not Sent (Pro): open transactions become `failed`
 
 ### affiliate_reports — Read-only dashboard reports: headline stats and the chart series.
 
@@ -2218,21 +2218,21 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 ### affiliate_admin — Administration: affiliate managers, license, PayPal payout settings, connected sites, addon installs, the plugin's own MCP switch, and migrations from other affiliate plugins (including the data wipe). Managers, license, PayPal payouts and connected sites need FluentAffiliate Pro. The data wipe, the addon installer and the MCP toolkit installer are locked by default.
 
 - `affiliate_admin_list_managers` — List Affiliate Managers (Pro) (paginated)
-- `affiliate_admin_add_manager` ⚠ — Add an Affiliate Manager (Pro; body not documented)
+- `affiliate_admin_add_manager` ⚠ — Add or Update an Affiliate Manager (Pro)
 - `affiliate_admin_remove_manager(id)` ⚠ — Remove an Affiliate Manager (Pro)
 - `affiliate_admin_get_license` — Get License Status (Pro)
 - `affiliate_admin_activate_license` ⚠ — Activate License (Pro)
 - `affiliate_admin_deactivate_license` ⚠ — Deactivate License (Pro)
 - `affiliate_admin_get_paypal_payout_settings` — Get PayPal Payout Settings (Pro)
-- `affiliate_admin_save_paypal_payout_settings` ⚠ — Save PayPal Payout Settings (Pro; body not documented)
-- `affiliate_admin_disconnect_paypal_payouts` ⚠ — PayPal Payout Settings (Pro; assumed to disconnect, not documented)
+- `affiliate_admin_save_paypal_payout_settings` ⚠ — Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first
+- `affiliate_admin_disconnect_paypal_payouts` ⚠ — PayPal Payout Settings (Pro): removes the PayPal keys and their registered webhooks
 - `affiliate_admin_test_paypal_payout_connection` — Test the PayPal Payout Connection (Pro)
-- `affiliate_admin_paypal_payout_webhook` ⚠ — PayPal Payout Webhook (Pro; not documented whether this registers or receives it)
+- `affiliate_admin_paypal_payout_webhook` ⚠ — Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live
 - `affiliate_admin_get_connected_sites_config` — Get Connected Sites Settings (Pro)
-- `affiliate_admin_update_connected_sites_config` ⚠ — Update Connected Sites Settings (Pro; body not documented)
-- `affiliate_admin_update_connected_site` ⚠ — Update a Connected Site (Pro; body not documented)
-- `affiliate_admin_disconnect_connected_site` ⚠ — Disconnect a Connected Site (Pro; route-named)
-- `affiliate_admin_issue_connected_site` ⚠ — Issue a Connected Site Connection (Pro; behaviour not documented)
+- `affiliate_admin_update_connected_sites_config` ⚠ — Update Connected Sites Status (Pro): the global connected-sites status
+- `affiliate_admin_update_connected_site` ⚠ — Update a Connected Site (Pro): one connected site's config
+- `affiliate_admin_disconnect_connected_site` ⚠ — Disconnect a Connected Site (Pro)
+- `affiliate_admin_issue_connected_site` ⚠ 🔒 — Issue Site Token (Pro): validates and issues a token for a new site (locked by default)
 - `affiliate_admin_install_addons` ⚠ 🔒 — Install FluentAffiliate Addon Plugins
 - `affiliate_admin_get_mcp_settings` — Get the Plugin's MCP Settings
 - `affiliate_admin_save_mcp_settings` ⚠ — Turn the Plugin's MCP On or Off

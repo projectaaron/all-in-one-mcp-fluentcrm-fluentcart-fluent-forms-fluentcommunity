@@ -96,10 +96,10 @@ response body shapes are not documented upstream: read a record first
 
 | Method | Path | Summary |
 |---|---|---|
-| POST | `/payouts/{id}/paypal-send` | PayPal Send for a Payout (Pro; route-named) |
-| POST | `/payouts/{id}/paypal-batch` | PayPal Batch for a Payout (Pro; route-named) |
-| POST | `/payouts/{id}/paypal-sync` | PayPal Sync for a Payout (Pro; route-named) |
-| POST | `/payouts/{id}/paypal-not-sent` | PayPal Not-Sent for a Payout (Pro; route-named) |
+| POST | `/payouts/{id}/paypal-send` | Send PayPal Payout (Pro): queues the payout's `processing` transactions for sending in one PayPal batch |
+| POST | `/payouts/{id}/paypal-batch` | Recover PayPal Batch (Pro): saves a lost PayPal batch_id and settles the transactions from it |
+| POST | `/payouts/{id}/paypal-sync` | Sync PayPal Payout (Pro): reads the batch from PayPal and settles each transaction |
+| POST | `/payouts/{id}/paypal-not-sent` | Mark PayPal Payout Not Sent (Pro): open transactions become `failed` |
 
 ## groups
 
@@ -193,7 +193,7 @@ response body shapes are not documented upstream: read a record first
 | Method | Path | Summary |
 |---|---|---|
 | GET | `/settings/managers` | List Affiliate Managers (Pro) |
-| POST | `/settings/managers` | Add an Affiliate Manager (Pro; body not documented) |
+| POST | `/settings/managers` | Add or Update an Affiliate Manager (Pro) |
 | DELETE | `/settings/managers/{id}` | Remove an Affiliate Manager (Pro) |
 
 ## license
@@ -209,20 +209,20 @@ response body shapes are not documented upstream: read a record first
 | Method | Path | Summary |
 |---|---|---|
 | GET | `/settings/paypal-payouts` | Get PayPal Payout Settings (Pro) |
-| POST | `/settings/paypal-payouts` | Save PayPal Payout Settings (Pro; body not documented) |
-| DELETE | `/settings/paypal-payouts` | PayPal Payout Settings (Pro; assumed to disconnect, not documented) |
+| POST | `/settings/paypal-payouts` | Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first |
+| DELETE | `/settings/paypal-payouts` | PayPal Payout Settings (Pro): removes the PayPal keys and their registered webhooks |
 | POST | `/settings/paypal-payouts/test` | Test the PayPal Payout Connection (Pro) |
-| POST | `/settings/paypal-payouts/webhook` | PayPal Payout Webhook (Pro; not documented whether this registers or receives it) |
+| POST | `/settings/paypal-payouts/webhook` | Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live |
 
 ## connected-sites
 
 | Method | Path | Summary |
 |---|---|---|
 | GET | `/settings/connected-sites-config` | Get Connected Sites Settings (Pro) |
-| PATCH | `/settings/connected-sites-config` | Update Connected Sites Settings (Pro; body not documented) |
-| PATCH | `/settings/connected-sites-config/update` | Update a Connected Site (Pro; body not documented) |
-| POST | `/settings/connected-sites-config/disconnect` | Disconnect a Connected Site (Pro; route-named) |
-| POST | `/settings/connected-sites-config/issue` | Issue a Connected Site Connection (Pro; behaviour not documented) |
+| PATCH | `/settings/connected-sites-config` | Update Connected Sites Status (Pro): the global connected-sites status |
+| PATCH | `/settings/connected-sites-config/update` | Update a Connected Site (Pro): one connected site's config |
+| POST | `/settings/connected-sites-config/disconnect` | Disconnect a Connected Site (Pro) |
+| POST | `/settings/connected-sites-config/issue` | Issue Site Token (Pro): validates and issues a token for a new site (locked by default) |
 
 ## addons
 

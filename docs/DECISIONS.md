@@ -994,3 +994,7 @@ one). Both are gated and refuse without `settings` / `title` and `price`. The
 sibling `update_event_settings` (other payment drivers) stays ungated as
 shipped in 1.7.0; whether it should match is open. The product list is a
 read. The area note no longer says every payment operation needs Pro.
+
+## 2026-12-07 — FluentAffiliate Pro corrected from the developer docs (1.8.1)
+
+The vendor's `fluent-affiliate-developer-docs` repo (generated from the plugin source, one OpenAPI file per operation, 116 operations matching ours exactly) replaced my route-named guesses for the 42 Pro operations. Corrections: `paypal-batch` is recovery of a lost batch, the PayPal webhook route registers it, PayPal and captcha secrets are masked, and `issue-connected-site` mints a token, so it is locked by default (17 locked). Owner also asked to gate `booking_payments_update_event_settings` like the new cart-settings write (330 gated). Request bodies are still undocumented (no schemas), so notes say so where that holds.

@@ -64,6 +64,8 @@ export const DEFAULT_LOCKED_TOOLS = [
   'affiliate_admin_install_addons',
   'affiliate_admin_install_mcp_toolkit',
   'affiliate_admin_wipe_data',
+  // Mints a connected-site token (a credential) for a new site.
+  'affiliate_admin_issue_connected_site',
   // Mints a standing REST API key — a persistent credential a compromised
   // session could hand to someone else. Create keys in wp-admin instead.
   'crm_settings_create_rest_key',

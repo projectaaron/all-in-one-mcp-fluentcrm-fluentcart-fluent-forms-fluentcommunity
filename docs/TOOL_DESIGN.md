@@ -125,15 +125,15 @@ likely cause, what to try).
   Notable catches: FluentCRM's `reset_database` (full CRM wipe) and
   FluentCart's `regenerate_license_key` are confirm-gated, as is every operation that
   installs/activates plugin code, grants manager rights or permissions, or
-  mints an API key. 328 of 1,809 endpoint actions classify as destructive (329 tools with `crm_contacts_bulk_action_by_filter`).
-- **Locked tools — a tier above `confirm`.** Sixteen operations have no
+  mints an API key. 329 of 1,809 endpoint actions classify as destructive (330 tools with `crm_contacts_bulk_action_by_filter`).
+- **Locked tools — a tier above `confirm`.** Seventeen operations have no
   legitimate agent use and refuse unconditionally (server-side, both modes):
   `crm_settings_reset_database`, `crm_contacts_delete_contacts`,
   `crm_settings_delete_rest_key`, `crm_settings_test_delete_request`,
   `cart_settings_disconnect_payment_method`,
   `cart_licensing_regenerate_license_key`, the plugin installers, and in
-  FluentAffiliate `affiliate_admin_wipe_data`, `affiliate_admin_install_addons`
-  and `affiliate_admin_install_mcp_toolkit` (the full set is
+  FluentAffiliate `affiliate_admin_wipe_data`, `affiliate_admin_install_addons`,
+  `affiliate_admin_install_mcp_toolkit` and `affiliate_admin_issue_connected_site` (the full set is
   `DEFAULT_LOCKED_TOOLS` in `src/core/config.ts`). Locked tools stay registered and
   visible (🔒 in tool_map and TOOL_MAP.md) so a session gets an explicit
   refusal naming FLUENT_LOCKED_TOOLS rather than a missing tool. The set is

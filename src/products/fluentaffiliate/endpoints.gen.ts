@@ -328,33 +328,33 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "paypal/paypal-send-payout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-send",
-      "summary": "PayPal Send for a Payout (Pro; route-named)",
+      "summary": "Send PayPal Payout (Pro): queues the payout's `processing` transactions for sending in one PayPal batch",
       "destructive": true,
-      "bodyNote": "Money: the PayPal 'send' action on this payout (Pro; named from the route, behaviour not documented). Requires confirm:true."
+      "bodyNote": "Money: queues the payout's `processing` transactions for sending in one PayPal batch (15,000 items, one currency); the payout moves to `sending`, so a repeat sends once. Rejected if already sent, or if PayPal may already have it (use paypal-batch-payout then). Pro. Requires confirm:true."
     },
     "paypal_batch_payout": {
       "op": "paypal/paypal-batch-payout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-batch",
-      "summary": "PayPal Batch for a Payout (Pro; route-named)",
+      "summary": "Recover PayPal Batch (Pro): saves a lost PayPal batch_id and settles the transactions from it",
       "destructive": true,
-      "bodyNote": "Money: the PayPal 'batch' action on this payout (Pro; named from the route, behaviour not documented). Requires confirm:true."
+      "bodyNote": "Recovery for a lost PayPal batch: saves the PayPal `batch_id` and settles the transactions from it. The batch must carry this payout's sender batch ID. Pro. Requires confirm:true."
     },
     "paypal_sync_payout": {
       "op": "paypal/paypal-sync-payout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-sync",
-      "summary": "PayPal Sync for a Payout (Pro; route-named)",
+      "summary": "Sync PayPal Payout (Pro): reads the batch from PayPal and settles each transaction",
       "destructive": true,
-      "bodyNote": "Money: the PayPal 'sync' action on this payout; it may change the payout's recorded state (Pro; behaviour not documented). Requires confirm:true."
+      "bodyNote": "Reads the payout's batch from PayPal and settles each transaction from it (the webhook and the hourly job run the same sync). Pro. Requires confirm:true."
     },
     "paypal_mark_not_sent": {
       "op": "paypal/paypal-mark-not-sent",
       "method": "POST",
       "path": "/payouts/{id}/paypal-not-sent",
-      "summary": "PayPal Not-Sent for a Payout (Pro; route-named)",
+      "summary": "Mark PayPal Payout Not Sent (Pro): open transactions become `failed`",
       "destructive": true,
-      "bodyNote": "Money: the PayPal 'not sent' action on this payout (Pro; behaviour not documented). Requires confirm:true."
+      "bodyNote": "Marks an unconfirmed PayPal payout as not sent, after checking it is not in the PayPal account: its open transactions become `failed`. Pro. Requires confirm:true."
     }
   },
   "affiliate_reports": {
@@ -678,9 +678,9 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "managers/add-manager",
       "method": "POST",
       "path": "/settings/managers",
-      "summary": "Add an Affiliate Manager (Pro; body not documented)",
+      "summary": "Add or Update an Affiliate Manager (Pro)",
       "destructive": true,
-      "bodyNote": "Treated as a privilege change (Pro; named from the route, body not documented). Requires confirm:true."
+      "bodyNote": "Privilege change: adds or updates an affiliate manager (Pro; the body fields are not documented, read a manager first). Requires confirm:true."
     },
     "remove_manager": {
       "op": "managers/remove-manager",
@@ -688,7 +688,7 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/managers/{id}",
       "summary": "Remove an Affiliate Manager (Pro)",
       "destructive": true,
-      "bodyNote": "Treated as a privilege change (Pro; named from the route). Requires confirm:true."
+      "bodyNote": "Privilege change: removes an affiliate manager (Pro). Requires confirm:true."
     },
     "get_license": {
       "op": "license/get-license",
@@ -703,7 +703,7 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/license",
       "summary": "Activate License (Pro)",
       "destructive": true,
-      "bodyNote": "Changes the site's license (Pro; named from the route, body not documented). Requires confirm:true."
+      "bodyNote": "Saves and activates a Pro license key (Pro). Requires confirm:true."
     },
     "deactivate_license": {
       "op": "license/deactivate-license",
@@ -711,7 +711,7 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/license",
       "summary": "Deactivate License (Pro)",
       "destructive": true,
-      "bodyNote": "Changes the site's license (Pro; named from the route). Requires confirm:true."
+      "bodyNote": "Deactivates the Pro license (Pro). Requires confirm:true."
     },
     "get_paypal_payout_settings": {
       "op": "paypal-payouts/get-paypal-payout-settings",
@@ -724,17 +724,17 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "paypal-payouts/save-paypal-payout-settings",
       "method": "POST",
       "path": "/settings/paypal-payouts",
-      "summary": "Save PayPal Payout Settings (Pro; body not documented)",
+      "summary": "Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first",
       "destructive": true,
-      "bodyNote": "Changes the PayPal payout settings, which may include credentials (Pro; body not documented). Requires confirm:true."
+      "bodyNote": "Saves the PayPal Payouts settings (`settings.mode`, `test_*`/`live_*` client ID and secret). Changed key pairs are checked with PayPal first and a webhook is registered for each configured mode without one (problems come back in `notices`). Send the masked secret back unchanged to keep the stored one. Pro. Requires confirm:true."
     },
     "disconnect_paypal_payouts": {
       "op": "paypal-payouts/disconnect-paypal-payouts",
       "method": "DELETE",
       "path": "/settings/paypal-payouts",
-      "summary": "PayPal Payout Settings (Pro; assumed to disconnect, not documented)",
+      "summary": "PayPal Payout Settings (Pro): removes the PayPal keys and their registered webhooks",
       "destructive": true,
-      "bodyNote": "DELETE on the PayPal payout settings; assumed to disconnect, not documented (Pro). Requires confirm:true."
+      "bodyNote": "Removes the PayPal keys; the registered webhooks are removed at PayPal first, and the keys are removed even when PayPal cannot be reached. Pro. Requires confirm:true."
     },
     "test_paypal_payout_connection": {
       "op": "paypal-payouts/test-paypal-payout-connection",
@@ -747,9 +747,9 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "paypal-payouts/paypal-payout-webhook",
       "method": "POST",
       "path": "/settings/paypal-payouts/webhook",
-      "summary": "PayPal Payout Webhook (Pro; not documented whether this registers or receives it)",
+      "summary": "Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live",
       "destructive": true,
-      "bodyNote": "Changes PayPal payout webhook state (Pro); whether it registers or receives it is not documented. Requires confirm:true."
+      "bodyNote": "Registers the webhook at PayPal for a mode (`mode`: `test` or `live`) and saves its ID. Pro. Requires confirm:true."
     },
     "get_connected_sites_config": {
       "op": "connected-sites/get-connected-sites-config",
@@ -762,33 +762,33 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "connected-sites/update-connected-sites-config",
       "method": "PATCH",
       "path": "/settings/connected-sites-config",
-      "summary": "Update Connected Sites Settings (Pro; body not documented)",
+      "summary": "Update Connected Sites Status (Pro): the global connected-sites status",
       "destructive": true,
-      "bodyNote": "Changes the connected-sites settings (Pro; body not documented). Requires confirm:true."
+      "bodyNote": "Updates the global connected-sites status (Pro; body fields not documented, read the config first). Requires confirm:true."
     },
     "update_connected_site": {
       "op": "connected-sites/update-connected-site",
       "method": "PATCH",
       "path": "/settings/connected-sites-config/update",
-      "summary": "Update a Connected Site (Pro; body not documented)",
+      "summary": "Update a Connected Site (Pro): one connected site's config",
       "destructive": true,
-      "bodyNote": "Changes a connected site (Pro; body not documented). Requires confirm:true."
+      "bodyNote": "Updates a single connected site's config (Pro; body fields not documented). Requires confirm:true."
     },
     "disconnect_connected_site": {
       "op": "connected-sites/disconnect-connected-site",
       "method": "POST",
       "path": "/settings/connected-sites-config/disconnect",
-      "summary": "Disconnect a Connected Site (Pro; route-named)",
+      "summary": "Disconnect a Connected Site (Pro)",
       "destructive": true,
-      "bodyNote": "Named from the route (Pro). Requires confirm:true."
+      "bodyNote": "Disconnects a connected site (Pro). Requires confirm:true."
     },
     "issue_connected_site": {
       "op": "connected-sites/issue-connected-site",
       "method": "POST",
       "path": "/settings/connected-sites-config/issue",
-      "summary": "Issue a Connected Site Connection (Pro; behaviour not documented)",
+      "summary": "Issue Site Token (Pro): validates and issues a token for a new site (locked by default)",
       "destructive": true,
-      "bodyNote": "Named from the route (Pro); what it issues or returns is not documented. Requires confirm:true."
+      "bodyNote": "Validates and issues a token for a new connected site (Pro): mints a credential, so it is locked by default. Requires confirm:true."
     },
     "install_addons": {
       "op": "addons/install-addons",

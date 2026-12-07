@@ -79,10 +79,10 @@ const OPS = [
   ['PATCH', '/payouts/{id}/transactions/bulk-action', 'payouts', 'bulk-update-payout-transactions', 'PATCH Mark All of a Payout\'s Transactions Paid'],
 
   // ---- paypal (Pro: PayPal payouts)
-  ['POST', '/payouts/{id}/paypal-send', 'paypal', 'paypal-send-payout', 'POST PayPal Send for a Payout (Pro; route-named)'],
-  ['POST', '/payouts/{id}/paypal-batch', 'paypal', 'paypal-batch-payout', 'POST PayPal Batch for a Payout (Pro; route-named)'],
-  ['POST', '/payouts/{id}/paypal-sync', 'paypal', 'paypal-sync-payout', 'POST PayPal Sync for a Payout (Pro; route-named)'],
-  ['POST', '/payouts/{id}/paypal-not-sent', 'paypal', 'paypal-mark-not-sent', 'POST PayPal Not-Sent for a Payout (Pro; route-named)'],
+  ['POST', '/payouts/{id}/paypal-send', 'paypal', 'paypal-send-payout', 'POST Send PayPal Payout (Pro): queues the payout\'s `processing` transactions for sending in one PayPal batch'],
+  ['POST', '/payouts/{id}/paypal-batch', 'paypal', 'paypal-batch-payout', 'POST Recover PayPal Batch (Pro): saves a lost PayPal batch_id and settles the transactions from it'],
+  ['POST', '/payouts/{id}/paypal-sync', 'paypal', 'paypal-sync-payout', 'POST Sync PayPal Payout (Pro): reads the batch from PayPal and settles each transaction'],
+  ['POST', '/payouts/{id}/paypal-not-sent', 'paypal', 'paypal-mark-not-sent', 'POST Mark PayPal Payout Not Sent (Pro): open transactions become `failed`'],
 
   // ---- groups (Pro: affiliate groups, AdminPolicy)
   ['GET', '/settings/groups', 'groups', 'list-groups', 'GET List Affiliate Groups (Pro)'],
@@ -143,7 +143,7 @@ const OPS = [
 
   // ---- managers (Pro)
   ['GET', '/settings/managers', 'managers', 'list-managers', 'GET List Affiliate Managers (Pro)'],
-  ['POST', '/settings/managers', 'managers', 'add-manager', 'POST Add an Affiliate Manager (Pro; body not documented)'],
+  ['POST', '/settings/managers', 'managers', 'add-manager', 'POST Add or Update an Affiliate Manager (Pro)'],
   ['DELETE', '/settings/managers/{id}', 'managers', 'remove-manager', 'DELETE Remove an Affiliate Manager (Pro)'],
 
   // ---- license (Pro)
@@ -153,17 +153,17 @@ const OPS = [
 
   // ---- paypal-payouts (Pro: connection settings)
   ['GET', '/settings/paypal-payouts', 'paypal-payouts', 'get-paypal-payout-settings', 'GET Get PayPal Payout Settings (Pro)'],
-  ['POST', '/settings/paypal-payouts', 'paypal-payouts', 'save-paypal-payout-settings', 'POST Save PayPal Payout Settings (Pro; body not documented)'],
-  ['DELETE', '/settings/paypal-payouts', 'paypal-payouts', 'disconnect-paypal-payouts', 'DELETE PayPal Payout Settings (Pro; assumed to disconnect, not documented)'],
+  ['POST', '/settings/paypal-payouts', 'paypal-payouts', 'save-paypal-payout-settings', 'POST Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first'],
+  ['DELETE', '/settings/paypal-payouts', 'paypal-payouts', 'disconnect-paypal-payouts', 'DELETE PayPal Payout Settings (Pro): removes the PayPal keys and their registered webhooks'],
   ['POST', '/settings/paypal-payouts/test', 'paypal-payouts', 'test-paypal-payout-connection', 'POST Test the PayPal Payout Connection (Pro)'],
-  ['POST', '/settings/paypal-payouts/webhook', 'paypal-payouts', 'paypal-payout-webhook', 'POST PayPal Payout Webhook (Pro; not documented whether this registers or receives it)'],
+  ['POST', '/settings/paypal-payouts/webhook', 'paypal-payouts', 'paypal-payout-webhook', 'POST Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live'],
 
   // ---- connected-sites (Pro)
   ['GET', '/settings/connected-sites-config', 'connected-sites', 'get-connected-sites-config', 'GET Get Connected Sites Settings (Pro)'],
-  ['PATCH', '/settings/connected-sites-config', 'connected-sites', 'update-connected-sites-config', 'PATCH Update Connected Sites Settings (Pro; body not documented)'],
-  ['PATCH', '/settings/connected-sites-config/update', 'connected-sites', 'update-connected-site', 'PATCH Update a Connected Site (Pro; body not documented)'],
-  ['POST', '/settings/connected-sites-config/disconnect', 'connected-sites', 'disconnect-connected-site', 'POST Disconnect a Connected Site (Pro; route-named)'],
-  ['POST', '/settings/connected-sites-config/issue', 'connected-sites', 'issue-connected-site', 'POST Issue a Connected Site Connection (Pro; behaviour not documented)'],
+  ['PATCH', '/settings/connected-sites-config', 'connected-sites', 'update-connected-sites-config', 'PATCH Update Connected Sites Status (Pro): the global connected-sites status'],
+  ['PATCH', '/settings/connected-sites-config/update', 'connected-sites', 'update-connected-site', 'PATCH Update a Connected Site (Pro): one connected site\'s config'],
+  ['POST', '/settings/connected-sites-config/disconnect', 'connected-sites', 'disconnect-connected-site', 'POST Disconnect a Connected Site (Pro)'],
+  ['POST', '/settings/connected-sites-config/issue', 'connected-sites', 'issue-connected-site', 'POST Issue Site Token (Pro): validates and issues a token for a new site (locked by default)'],
 
   // ---- addons
   ['POST', '/settings/addons/install', 'addons', 'install-addons', 'POST Install FluentAffiliate Addon Plugins'],

@@ -309,20 +309,20 @@ closes that at the executor:
   plugin advertises *before* writing, and the stored record is returned
   *after* — if the plugin doesn't list it, the tool errors.
 
-**Nothing irreversible runs by accident.** 329 operations are classified
+**Nothing irreversible runs by accident.** 330 operations are classified
 destructive (⚠ in the map): deletes, refunds, cancels, bulk actions, resets,
 mass sends, plugin installs and activations, manager/permission grants,
 API-key minting, payouts and commissions, and the public form-submit that fires real notifications. Called without `confirm: true`, the tool refuses, does
 nothing, and explains what would have happened. Annotations are accurate per
 operation — every read-only tool really is `readOnlyHint: true`.
 
-**Some things no agent should ever do.** Sixteen operations are locked by
+**Some things no agent should ever do.** Seventeen operations are locked by
 default and refuse even with `confirm: true`: full CRM wipe
 (`crm_settings_reset_database`), audience-wide contact delete, REST-key
 creation and deletion, the test delete resolver, payment-method disconnect,
 license-key regeneration, WP Social Ninja's delete-all-data, and the plugin
 installers in Fluent Forms, FluentCart, FluentBooking and FluentAffiliate settings (they fetch and run new code on
-your site), and FluentAffiliate's wipe of all its data. They stay visible (🔒 in the map) so sessions get a clear refusal
+your site), FluentAffiliate's wipe of all its data, and FluentAffiliate's connected-site token issuing. They stay visible (🔒 in the map) so sessions get a clear refusal
 instead of a mystery. Adjust with `FLUENT_LOCKED_TOOLS`.
 
 **Keep your client on "ask" for writes.** The server does its part; the
@@ -470,7 +470,7 @@ see [API references](#api-references).
 | `affiliate_payouts` | Payouts: list, validate and create⚠ a payout, rename, transactions (paid⚠, bulk paid⚠, remove⚠), export, PayPal actions⚠ *(Pro)* |
 | `affiliate_groups` | Affiliate groups, their affiliates, overview and statistics, and creatives *(Pro)* |
 | `affiliate_settings` | Referral settings⚠ (rates, cookie, payout method), emails, features, portal pages, registration form, integrations, captcha |
-| `affiliate_admin` | Managers⚠, license⚠, PayPal payout settings⚠, connected sites⚠, MCP switch⚠, migrations from other affiliate plugins⚠; addon install, MCP toolkit install and the data wipe are 🔒 locked |
+| `affiliate_admin` | Managers⚠, license⚠, PayPal payout settings⚠, connected sites⚠, MCP switch⚠, migrations from other affiliate plugins⚠; addon install, MCP toolkit install, the data wipe and connected-site token issuing are 🔒 locked |
 | `affiliate_reports` | Read-only dashboard stats and chart series |
 | `affiliate_portal` | The affiliate portal as the signed-in user: stats, referrals, transactions, visits, creatives, settings |
 
@@ -547,14 +547,14 @@ pages, since their coverage grows.
 | | Native Fluent MCPs (FluentHub / per-product) | All-In-One MCP for Fluent Suite |
 |---|---|---|
 | **Runs where** | Inside WordPress, as plugin code (FluentHub or the WordPress MCP Adapter; needs WordPress 6.9+ for the Abilities API) | Outside WordPress: Claude Desktop extension, local Node process, or a Cloudflare Worker. Nothing installed on the site. |
-| **Products covered** | FluentCRM, FluentCart, Fluent Forms, Fluent Support, FluentBoards. FluentCommunity and WP Social Ninja: none announced. FluentBooking and FluentAffiliate have an MCP switch in their own settings; what they expose is not documented. | FluentCRM, FluentCart, Fluent Forms, FluentCommunity, Fluent Support, FluentBooking, FluentAffiliate, WP Social Ninja. FluentBoards coming soon (see [Roadmap](#roadmap-more-fluent-products)). |
+| **Products covered** | FluentCRM, FluentCart, Fluent Forms, Fluent Support, FluentBoards. FluentCommunity and WP Social Ninja: none announced. FluentBooking and FluentAffiliate have an MCP switch in their own settings (FluentAffiliate documents its native MCP tools; FluentBooking does not say what it exposes). | FluentCRM, FluentCart, Fluent Forms, FluentCommunity, Fluent Support, FluentBooking, FluentAffiliate, WP Social Ninja. FluentBoards coming soon (see [Roadmap](#roadmap-more-fluent-products)). |
 | **Servers to connect** | One per product (Fluent Forms has its own; CRM/Cart/Support/Boards go through FluentHub, each with its own enable switch and snippet) | One. All eight products behind one connector, one credential. Products you don't have are simply off. |
 | **Tool count** | FluentCRM ~25 (some Pro-only) · FluentCart 30 · Fluent Forms 20 free / 23 Pro · Fluent Support ~20 | 1,822 tools: every one of the 1,809 endpoints plus 13 built-ins and helpers. CRM 372 (365 endpoints + 7 helpers: sequences, analytics, bulk-by-filter) · Cart 438 · Forms 91 · Community 278 · Support 253 · Booking 142 · Affiliate 116 · Social Ninja 126 |
 | **Coverage model** | Curated: a hand-picked subset of common operations | Complete: every documented REST endpoint of each product, generated from the vendor's own API reference and re-checked weekly |
 | **Writes** | Selected writes per product (e.g. Cart: order status, notes, refunds, customer create/update, subscription cancel, coupons, labels) | Every write the admin UI can do: create, update, delete, bulk actions, settings, automations, sequences, templates, integrations, licensing, courses, spaces, chat, reviews, and so on |
 | **Explicitly not exposed natively** | FluentCart: settings, shipping, tax, licensing administration, email templates. FluentCRM: templates, forms, webhooks, settings, SMS, reports (per the vendor's own write-ups). Fluent Forms: form settings beyond styling and notifications, integrations beyond listing | All of those, plus the rest of each REST surface |
 | **Partial updates** | Tool-specific | Merge by default on every update: the record is read, your fields are merged in, written, re-read and diffed. Omitted fields survive. `mode:"replace"` is explicit and confirm-gated. |
-| **Safety** | Preview-then-confirm on selected sensitive actions (refunds, cancellations); permissions inherited from the WordPress user | `confirm:true` gate on 329 destructive or privilege-changing operations, 16 locked outright, `dry_run` on every write, post-write verification, read-back guards, per-operation policy you control via `FLUENT_LOCKED_TOOLS`; permissions likewise inherited from the WordPress user |
+| **Safety** | Preview-then-confirm on selected sensitive actions (refunds, cancellations); permissions inherited from the WordPress user | `confirm:true` gate on 330 destructive or privilege-changing operations, 17 locked outright, `dry_run` on every write, post-write verification, read-back guards, per-operation policy you control via `FLUENT_LOCKED_TOOLS`; permissions likewise inherited from the WordPress user |
 | **Auth** | WordPress Application Password | WordPress Application Password (per product overrides optional) |
 | **Where you can use it** | Claude Desktop, Claude Code, Cursor, Codex via HTTP to your site | Same clients, plus claude.ai web and mobile through the remote connector |
 | **Price / license** | Free with the plugins (some tools Pro-only) | Source is MIT and open. The ready-built extension is free for a limited time during early access; a paid license is planned afterwards |

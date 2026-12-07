@@ -504,7 +504,7 @@
       "operationId": "paypalSendPayout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-send",
-      "summary": "POST PayPal Send for a Payout (Pro; route-named)",
+      "summary": "POST Send PayPal Payout (Pro): queues the payout's `processing` transactions for sending in one PayPal batch",
       "security": [
         "ApplicationPasswords"
       ],
@@ -516,7 +516,7 @@
       "operationId": "paypalBatchPayout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-batch",
-      "summary": "POST PayPal Batch for a Payout (Pro; route-named)",
+      "summary": "POST Recover PayPal Batch (Pro): saves a lost PayPal batch_id and settles the transactions from it",
       "security": [
         "ApplicationPasswords"
       ],
@@ -528,7 +528,7 @@
       "operationId": "paypalSyncPayout",
       "method": "POST",
       "path": "/payouts/{id}/paypal-sync",
-      "summary": "POST PayPal Sync for a Payout (Pro; route-named)",
+      "summary": "POST Sync PayPal Payout (Pro): reads the batch from PayPal and settles each transaction",
       "security": [
         "ApplicationPasswords"
       ],
@@ -540,7 +540,7 @@
       "operationId": "paypalMarkNotSent",
       "method": "POST",
       "path": "/payouts/{id}/paypal-not-sent",
-      "summary": "POST PayPal Not-Sent for a Payout (Pro; route-named)",
+      "summary": "POST Mark PayPal Payout Not Sent (Pro): open transactions become `failed`",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1008,7 +1008,7 @@
       "operationId": "addManager",
       "method": "POST",
       "path": "/settings/managers",
-      "summary": "POST Add an Affiliate Manager (Pro; body not documented)",
+      "summary": "POST Add or Update an Affiliate Manager (Pro)",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1080,7 +1080,7 @@
       "operationId": "savePaypalPayoutSettings",
       "method": "POST",
       "path": "/settings/paypal-payouts",
-      "summary": "POST Save PayPal Payout Settings (Pro; body not documented)",
+      "summary": "POST Save PayPal Payout Settings (Pro): `settings.mode` and test_*/live_* client ID and secret; checked with PayPal first",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1092,7 +1092,7 @@
       "operationId": "disconnectPaypalPayouts",
       "method": "DELETE",
       "path": "/settings/paypal-payouts",
-      "summary": "DELETE PayPal Payout Settings (Pro; assumed to disconnect, not documented)",
+      "summary": "DELETE PayPal Payout Settings (Pro): removes the PayPal keys and their registered webhooks",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1116,7 +1116,7 @@
       "operationId": "paypalPayoutWebhook",
       "method": "POST",
       "path": "/settings/paypal-payouts/webhook",
-      "summary": "POST PayPal Payout Webhook (Pro; not documented whether this registers or receives it)",
+      "summary": "POST Register PayPal Webhook (Pro): registers the webhook at PayPal for `mode` test or live",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1140,7 +1140,7 @@
       "operationId": "updateConnectedSitesConfig",
       "method": "PATCH",
       "path": "/settings/connected-sites-config",
-      "summary": "PATCH Update Connected Sites Settings (Pro; body not documented)",
+      "summary": "PATCH Update Connected Sites Status (Pro): the global connected-sites status",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1152,7 +1152,7 @@
       "operationId": "updateConnectedSite",
       "method": "PATCH",
       "path": "/settings/connected-sites-config/update",
-      "summary": "PATCH Update a Connected Site (Pro; body not documented)",
+      "summary": "PATCH Update a Connected Site (Pro): one connected site's config",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1164,7 +1164,7 @@
       "operationId": "disconnectConnectedSite",
       "method": "POST",
       "path": "/settings/connected-sites-config/disconnect",
-      "summary": "POST Disconnect a Connected Site (Pro; route-named)",
+      "summary": "POST Disconnect a Connected Site (Pro)",
       "security": [
         "ApplicationPasswords"
       ],
@@ -1176,7 +1176,7 @@
       "operationId": "issueConnectedSite",
       "method": "POST",
       "path": "/settings/connected-sites-config/issue",
-      "summary": "POST Issue a Connected Site Connection (Pro; behaviour not documented)",
+      "summary": "POST Issue Site Token (Pro): validates and issues a token for a new site (locked by default)",
       "security": [
         "ApplicationPasswords"
       ],
