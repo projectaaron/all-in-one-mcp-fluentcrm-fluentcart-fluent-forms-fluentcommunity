@@ -1,6 +1,6 @@
 # FluentCRM REST API — Reference
 
-> **Source:** <https://developers.fluentcrm.com/rest-api/> · **Scraped:** 2026-11-02 · **Endpoints:** 365 across 33 groups
+> **Source:** <https://developers.fluentcrm.com/rest-api/> · **Scraped:** 2026-12-07 · **Endpoints:** 369 across 33 groups
 > Regenerate with `node scripts/gen-api-docs.mjs fluentcrm` — see [MAINTAINING.md](./MAINTAINING.md).
 
 **Base URL:** `https://{website}/wp-json/fluent-crm/v2` (namespace `fluent-crm/v2`)
@@ -44,7 +44,7 @@ Request/response schemas for every endpoint below are in FluentCRM's own develop
 | Labels | 4 |
 | Docs & Addons | 3 |
 | Global Search | 1 |
-| Settings | 42 |
+| Settings | 46 |
 | Pro Settings | 7 |
 | Public Bounce Handlers | 2 |
 | ai | 7 |
@@ -487,6 +487,10 @@ Request/response schemas for every endpoint below are in FluentCRM's own develop
 | GET | `/setting/db-index-health` | GET Database Index Health |
 | POST | `/setting/db-index-health/repair` | POST Repair Database Indexes |
 | POST | `/setting/double-optin/preview` | POST Preview Double Opt-in |
+| DELETE | `/setting/audit-logs` | DELETE Audit Logs |
+| POST | `/setting/audit-logs/export` | POST Export Audit Logs |
+| GET | `/setting/audit-logs/filters` | GET Audit Log Filters |
+| GET | `/setting/audit-logs` | GET Audit Logs |
 
 ### Pro Settings
 

@@ -100,6 +100,11 @@ describe('remote streamable-http server', () => {
     const explicit = await rpcResult(await post(`/mcp/${TOKEN}/individual`, LIST));
     expect(explicit.result.tools.length).toBe(INDIVIDUAL_TOOL_COUNT);
 
+    const lean = await rpcResult(await post(`/mcp/${TOKEN}/lean`, LIST));
+    expect(lean.result.tools.map((t: { name: string }) => t.name).sort()).toEqual(
+      ['describe_tool', 'run_destructive', 'run_read', 'run_write', 'support_report', 'tool_map', 'verify_setup'],
+    );
+
     // The mode word is never accepted as the token itself.
     expect((await post('/mcp/grouped', LIST)).status).toBe(401);
     expect((await post(`/mcp/${TOKEN}/nonsense`, LIST)).status).toBe(404);
@@ -110,6 +115,7 @@ describe('remote streamable-http server', () => {
     expect(parseMcpPath('/mcp/abc')).toEqual({ tokenSegment: 'abc' });
     expect(parseMcpPath('/mcp/abc/grouped')).toEqual({ tokenSegment: 'abc', toolMode: 'grouped' });
     expect(parseMcpPath('/mcp/individual/')).toEqual({ toolMode: 'individual' });
+    expect(parseMcpPath('/mcp/abc/lean')).toEqual({ tokenSegment: 'abc', toolMode: 'lean' });
     expect(parseMcpPath('/mcp/abc/def')).toBeUndefined();
     expect(parseMcpPath('/other')).toBeUndefined();
   });

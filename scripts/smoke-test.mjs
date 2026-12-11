@@ -23,6 +23,7 @@ const READS = {
   fluentsupport: { tool: 'support_mailboxes_list', args: { per_page: 1 }, label: 'Fluent Support: list 1 mailbox' },
   fluentbooking: { tool: 'booking_calendars_list', args: { per_page: 1 }, label: 'FluentBooking: list 1 calendar' },
   fluentaffiliate: { tool: 'affiliate_affiliates_list', args: { per_page: 1 }, label: 'FluentAffiliate: list 1 affiliate' },
+  fluentplayer: { tool: 'player_media_list', args: { per_page: 1 }, label: 'FluentPlayer: list 1 media item' },
 };
 
 // Pin the individual surface — the READS table uses individual tool names,

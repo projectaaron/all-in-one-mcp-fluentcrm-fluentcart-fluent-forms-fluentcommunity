@@ -1,0 +1,80 @@
+{
+  "product": "fluentplayer",
+  "toolPrefix": "player",
+  "tools": {
+    "player_media": {
+      "description": "Videos and audio in FluentPlayer: list, search, read, create from a URL or provider, update (title, source, player settings, layers), trash, restore, delete for good, duplicate, bulk actions, tags, subtitles and imported YouTube or Vimeo captions, timed content, and page-builder previews.",
+      "groups": ["media"],
+      "note": "Subtitles, captions, timed content and duplicating need FluentPlayer Pro."
+    },
+    "player_playlists": {
+      "description": "Playlists: list, read, create, update, duplicate, bulk actions, trash, restore and delete for good.",
+      "groups": ["playlists"],
+      "note": "Playlists need FluentPlayer Pro."
+    },
+    "player_presets": {
+      "description": "Player presets (saved player looks and behaviour): list, read, create, update and delete.",
+      "groups": ["presets"],
+      "note": "Creating, changing and deleting presets needs FluentPlayer Pro."
+    },
+    "player_analytics": {
+      "description": "Read-only viewing analytics: overall stats, top videos and viewers, locations, devices, new vs returning viewers, retention and performance over time, for all media, one video or one viewer.",
+      "groups": ["analytics"],
+      "note": "Analytics need FluentPlayer Pro."
+    },
+    "player_settings": {
+      "description": "Player settings and connections: global settings (read, update, reset), smartcodes, the connected YouTube channel, integrations and email providers (settings, lists and tags, connection tests, captured-email export), and the forms, shortcodes and FluentCart products and coupons that can be shown as layers over a video.",
+      "groups": ["settings", "integrations", "layers"]
+    },
+    "player_admin": {
+      "description": "Administration: the plugin's own MCP server (status, on/off, client snippets, activity log, adapter install) and the Pro license.",
+      "groups": ["admin"]
+    },
+    "player_migration": {
+      "description": "Import from other WordPress video players: list and detect sources, scan one, migrate presets, settings, media, playlists, visits and captured emails, rewrite post content to FluentPlayer, and reset a migration.",
+      "groups": ["migration"]
+    },
+    "player_hosting": {
+      "description": "Video hosts connected to FluentPlayer: Bunny Stream and Bunny Storage, Cloudflare R2, Cloudflare Stream, Mux (assets, uploads, tracks and captions, live streams, signing keys, playback restrictions, delivery usage) and Gumlet (assets, uploads, live streams).",
+      "groups": ["bunny", "r2", "cloudflare-stream", "mux", "gumlet"],
+      "note": "Video hosts need FluentPlayer Pro and the host connected in FluentPlayer's settings. Upload routes take a multipart file from the browser; through this server create from a URL instead (Mux create asset, or media create)."
+    }
+  },
+  "operationOverrides": {
+    "media/create-media": {
+      "bodyNote": "Read an existing item first (player_media_get with detail:\"full\") and mirror its shape; FluentPlayer publishes no body schema."
+    },
+    "integrations/save-integration-settings": {
+      "destructive": true,
+      "bodyNote": "Stores the integration's credentials and settings, replacing the saved ones. Requires confirm:true."
+    },
+    "integrations/save-email-provider": {
+      "destructive": true,
+      "bodyNote": "Stores email provider credentials and settings, replacing the saved ones. Requires confirm:true."
+    },
+    "admin/toggle-mcp": {
+      "destructive": true,
+      "bodyNote": "Turns FluentPlayer's own MCP server on or off for every connected client. Requires confirm:true."
+    },
+    "admin/install-mcp-adapter": {
+      "destructive": true,
+      "bodyNote": "Installs and activates plugin code on the site."
+    },
+    "admin/save-license": {
+      "destructive": true,
+      "bodyNote": "Activates a license key on this site. Requires confirm:true."
+    },
+    "migration/migrate-presets": { "destructive": true, "bodyNote": "Imports presets from another player. Requires confirm:true." },
+    "migration/migrate-settings": { "destructive": true, "bodyNote": "Overwrites FluentPlayer settings with another player's. Requires confirm:true." },
+    "migration/migrate-media": { "destructive": true, "bodyNote": "Imports media items from another player. Requires confirm:true." },
+    "migration/migrate-playlists": { "destructive": true, "bodyNote": "Imports playlists from another player. Requires confirm:true." },
+    "migration/migrate-visits": { "destructive": true, "bodyNote": "Imports viewing history from another player. Requires confirm:true." },
+    "migration/migrate-email-submissions": { "destructive": true, "bodyNote": "Imports captured emails from another player. Requires confirm:true." },
+    "migration/rewrite-content": {
+      "destructive": true,
+      "bodyNote": "Rewrites post and page content across the site to FluentPlayer shortcodes and blocks. Requires confirm:true."
+    },
+    "mux/generate-mux-signing-key": { "destructive": true, "bodyNote": "Creates a new Mux signing key (a credential). Requires confirm:true." },
+    "mux/save-mux-signing-key": { "destructive": true, "bodyNote": "Stores a Mux signing key (a credential). Requires confirm:true." }
+  }
+}

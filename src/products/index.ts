@@ -10,5 +10,6 @@ import { fluentcommunity } from './fluentcommunity/index.js';
 import { fluentsupport } from './fluentsupport/index.js';
 import { fluentbooking } from './fluentbooking/index.js';
 import { fluentaffiliate } from './fluentaffiliate/index.js';
+import { fluentplayer } from './fluentplayer/index.js';
 
-export const PRODUCTS: ProductModule[] = [fluentcrm, fluentcart, wpsocialninja, fluentforms, fluentcommunity, fluentsupport, fluentbooking, fluentaffiliate];
+export const PRODUCTS: ProductModule[] = [fluentcrm, fluentcart, wpsocialninja, fluentforms, fluentcommunity, fluentsupport, fluentbooking, fluentaffiliate, fluentplayer];

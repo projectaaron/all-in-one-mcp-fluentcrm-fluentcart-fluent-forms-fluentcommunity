@@ -101,6 +101,16 @@ URLs, namespace, output paths, group titles):
 - **New Fluent product** → add a `PRODUCTS` entry (host + spec base +
   namespace) and follow `docs/EXTENDING.md`.
 
+### Routes the vendor docs miss (`<product>/supplement.json`)
+
+When a plugin registers routes its docs do not list, or the docs list a route
+no version registers, record it in `docs/api-reference/<product>/supplement.json`
+(FluentCart has one): `endpoints` are appended to `endpoints.json` with their
+`source`, `exclude` drops documented operations by `group/slug`. The generator
+re-applies it on every run and prints a notice when the docs start listing a
+supplement entry; remove that entry then. Find drift by diffing the live route
+index (`/wp-json/<namespace>`) against `src/products/<product>/endpoints.gen.ts`.
+
 ## CI auto-refresh
 
 A weekly workflow in the maintainer's main repository (where this project is

@@ -5,12 +5,15 @@
  *  Tool surface: `individual` mode (default) registers one tool per
  *  operation with a focused schema; `grouped` mode (FLUENT_TOOL_MODE=grouped)
  *  registers the legacy one-tool-per-area surface for clients that can't
- *  handle a large tool list. */
+ *  handle a large tool list; `lean` mode (FLUENT_TOOL_MODE=lean) builds the
+ *  individual surface on a capturing server and exposes it through
+ *  describe_tool and three runners (src/core/lean.ts). */
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { individualNamesFor, registerActionTools } from './core/action-tools.js';
 import { loadConfig, productEnvStatus, type ServerConfig } from './core/config.js';
 import { FluentClient } from './core/http.js';
+import { createCapture, registerLeanTools } from './core/lean.js';
 import { registerWpMediaTool, registerWpMediaTools, wpMediaMapTools } from './core/media.js';
 import type { RouteRef } from './core/path-safety.js';
 import { DiagnosticsLog, registerSupportReport, type Transport } from './core/support.js';
@@ -119,6 +122,11 @@ export function buildServer(config: ServerConfig, options: BuildOptions = {}): B
     { instructions: buildInstructions(areas, mode) }
   );
 
+  // Lean mode builds every operation exactly as individual mode does, on a
+  // capturing server, and exposes it through describe_tool and the runners.
+  const capture = mode === 'lean' ? createCapture() : undefined;
+  const opServer = capture?.server ?? server;
+
   let toolCount = 0;
   const entries: ProductEntry[] = PRODUCTS.map((module, i) => {
     const status = statuses[i];
@@ -144,8 +152,8 @@ export function buildServer(config: ServerConfig, options: BuildOptions = {}): B
           // Grouped mode checks locks by each action's canonical individual name.
           ...(mode === 'grouped' ? { canonicalNames: individualNamesFor(spec) } : {}),
         };
-        if (mode === 'individual') {
-          toolCount += registerActionTools(server, spec, runtime, { productTitle: module.title }).length;
+        if (mode !== 'grouped') {
+          toolCount += registerActionTools(opServer, spec, runtime, { productTitle: module.title }).length;
         } else {
           registerToolSpec(server, spec, runtime);
           toolCount++;
@@ -154,7 +162,7 @@ export function buildServer(config: ServerConfig, options: BuildOptions = {}): B
       // Hand-written product extras (e.g. the sequence schedule preview) —
       // standalone tools in both modes.
       if (module.extras) {
-        toolCount += module.extras.register(guardedServer(server, lockedTools, diagnostics), client, {
+        toolCount += module.extras.register(guardedServer(opServer, lockedTools, diagnostics), client, {
           suspiciousIpPrefixes: config.suspiciousIpPrefixes,
         }).length;
       }
@@ -183,14 +191,18 @@ export function buildServer(config: ServerConfig, options: BuildOptions = {}): B
   // they register only when at least one product is configured.
   const firstClient = entries.find((e) => e.client)?.client;
   if (firstClient) {
-    const media = guardedServer(server, lockedTools, diagnostics);
-    if (mode === 'individual') {
+    const media = guardedServer(opServer, lockedTools, diagnostics);
+    if (mode !== 'grouped') {
       toolCount += registerWpMediaTools(media, firstClient).length;
     } else {
       registerWpMediaTool(media, firstClient);
       toolCount++;
     }
   }
+
+  // In lean mode toolCount so far counts captured operations; the MCP
+  // surface is tool_map, verify_setup, support_report and the lean tools.
+  if (capture) toolCount = 3 + registerLeanTools(server, capture.tools).length;
 
   supportCtx.toolCount = toolCount;
   return { server, entries, toolCount, config, diagnostics, unknownLocks };

@@ -1,6 +1,6 @@
 # FluentCart REST API — Reference
 
-> **Source:** <https://dev.fluentcart.com/restapi/> · **Scraped:** 2026-11-02 · **Endpoints:** 438 across 24 groups
+> **Source:** <https://dev.fluentcart.com/restapi/> · **Scraped:** 2026-12-11 · **Endpoints:** 513 across 24 groups
 > Regenerate with `node scripts/gen-api-docs.mjs fluentcart` — see [MAINTAINING.md](./MAINTAINING.md).
 
 **Base URL:** `https://{website}/wp-json/fluent-cart/v2` (namespace `fluent-cart/v2`)
@@ -27,10 +27,10 @@ Request/response schemas for every endpoint below are in FluentCart's own develo
 | Coupons | 12 |
 | Subscriptions | 19 |
 | Tax | 27 |
-| Shipping | 19 |
+| Shipping | 18 |
 | Settings | 39 |
 | Email Notifications | 15 |
-| Reports | 43 |
+| Reports | 54 |
 | Integrations | 12 |
 | Files | 5 |
 | Labels & Attributes | 15 |
@@ -270,7 +270,6 @@ Request/response schemas for every endpoint below are in FluentCart's own develo
 | PUT | `/shipping/methods` | PUT Update Shipping Method |
 | PUT | `/shipping/zones/{id}` | PUT Update Shipping Zone |
 | POST | `/shipping/zones/update-order` | POST Update Zone Order |
-| GET | `/shipping/classes/{id}/profile` | GET Get Shipping Class Profile |
 | GET | `/shipping/packages` | GET Get Shipping Packages |
 | GET | `/shipping/zone/countries` | GET Get Countries By Continent |
 | POST | `/shipping/packages` | POST Save Shipping Packages |
@@ -344,48 +343,59 @@ Request/response schemas for every endpoint below are in FluentCart's own develo
 | Method | Path | Summary |
 |--------|------|---------|
 | GET | `/reports/country-heat-map` | GET Get Country Heat Map |
-| GET | `/reports/customer-report` | GET Get Customer Report |
-| GET | `/reports/daily-signups` | GET Get Daily Signups |
 | GET | `/reports/dashboard-stats` | GET Get Dashboard Stats |
 | GET | `/reports/fetch-new-vs-returning-customer` | GET Get New vs Returning Customers |
-| GET | `/reports/fetch-order-by-group` | GET Get Orders by Group |
 | GET | `/reports/fetch-report-by-day-and-hour` | GET Get Report by Day and Hour |
 | GET | `/reports/fetch-report-meta` | GET Get Report Meta |
 | GET | `/reports/fetch-top-sold-products` | GET Get Top Sold Products |
-| GET | `/reports/fetch-top-sold-variants` | GET Get Top Sold Variants |
 | GET | `/reports/future-renewals` | GET Get Future Renewals |
 | POST | `/reports/retention-snapshots/generate` | POST Generate Retention Snapshots |
-| GET | `/reports/get-dashboard-summary` | GET Get Dashboard Summary |
-| GET | `/reports/overview` | GET Get Revenue Overview |
+| GET | `/reports/overview` | GET Get Reports Overview |
 | GET | `/reports/get-recent-activities` | GET Get Recent Activities |
 | GET | `/reports/get-recent-orders` | GET Get Recent Orders |
 | GET | `/reports/revenue` | GET Get Revenue Data |
 | GET | `/reports/item-count-distribution` | GET Get Item Count Distribution |
-| GET | `/reports/license-chart` | GET Get License Line Chart |
+| GET | `/reports/license-chart` | GET Get License Chart |
 | GET | `/reports/license-pie-chart` | GET Get License Pie Chart |
 | GET | `/reports/license-summary` | GET Get License Summary |
 | GET | `/reports/order-chart` | GET Get Order Chart |
 | GET | `/reports/order-completion-time` | GET Get Order Completion Time |
 | GET | `/reports/order-value-distribution` | GET Get Order Value Distribution |
-| GET | `/reports/product-performance` | GET Get Product Performance |
-| GET | `/reports/product-report` | GET Get Product Report |
-| GET | `/reports/quick-order-stats` | GET Get Quick Order Stats |
-| GET | `/reports/refund-chart` | GET Get Refund Chart |
-| GET | `/reports/refund-data-by-group` | GET Get Refund Data by Group |
-| GET | `/reports/report-overview` | GET Get Report Overview |
-| GET | `/reports/retention-chart` | GET Get Retention Chart |
-| GET | `/reports/retention-snapshots/status` | GET Check Retention Snapshot Status |
-| GET | `/reports/revenue-by-group` | GET Get Revenue by Group |
-| GET | `/reports/sales-growth` | GET Get Sales Growth |
 | GET | `/reports/sales-growth-chart` | GET Get Sales Growth Chart |
-| GET | `/reports/sales-report` | GET Get Sales Report |
-| GET | `/reports/search-repeat-customer` | GET Search Repeat Customers |
 | GET | `/reports/sources` | GET Get Source Report |
-| GET | `/reports/subscription-chart` | GET Get Subscription Chart |
 | GET | `/reports/subscription-cohorts` | GET Get Subscription Cohorts |
 | GET | `/reports/subscription-retention` | GET Get Subscription Retention |
-| GET | `/reports/top-products-sold` | GET Get Top Products Sold _(deprecated)_ |
 | GET | `/reports/weeks-between-refund` | GET Get Weeks Between Refund |
+| GET | `/reports/channel-rules` | GET Get Channel Rules |
+| GET | `/reports/coupon-overview` | GET Get Coupon Overview |
+| GET | `/reports/coupons` | GET Get Coupons |
+| GET | `/reports/customer-insights` | GET Get Customer Insights |
+| GET | `/reports/customer-overview` | GET Get Customer Overview |
+| GET | `/reports/customer-repeat` | GET Get Customer Repeat Purchases |
+| GET | `/reports/customer-segment-customers` | GET Get Customer Segment Customers |
+| GET | `/reports/customer-segments` | GET Get Customer Segments |
+| GET | `/reports/customer-value` | GET Get Customer Value |
+| GET | `/reports/failed-orders` | GET Get Failed Orders |
+| GET | `/reports/installments` | GET Get Installments |
+| GET | `/reports/installments/at-risk` | GET Get Installments at Risk |
+| GET | `/reports/installments/variations` | GET Get Installments by Variation |
+| GET | `/reports/locations` | GET Get Locations |
+| GET | `/reports/order-mix` | GET Get Order Mix |
+| GET | `/reports/payment-methods` | GET Get Payment Methods |
+| GET | `/reports/payment-methods/disputes` | GET Get Payment Method Disputes |
+| GET | `/reports/payment-methods/methods` | GET Get Payment Method Types |
+| GET | `/reports/product-comparison` | GET Get Product Comparison |
+| GET | `/reports/product-comparison-launch` | GET Get Product Comparison Since Launch |
+| GET | `/reports/product-detail` | GET Get Product Detail |
+| GET | `/reports/product-sales` | GET Get Product Sales |
+| GET | `/reports/refunds-overview` | GET Get Refunds Overview |
+| POST | `/reports/retention-snapshots/step` | POST Retention Snapshot Step |
+| POST | `/reports/channel-rules` | POST Save Channel Rules |
+| GET | `/reports/source-channels` | GET Get Source Channels |
+| GET | `/reports/subscription-health` | GET Get Subscription Health |
+| GET | `/reports/subscription-rebuys` | GET Get Subscription Rebuys |
+| GET | `/reports/subscription-variations` | GET Get Subscription Variations |
+| GET | `/reports/subscriptions-overview` | GET Get Subscriptions Overview |
 
 ### Integrations
 
@@ -605,5 +615,79 @@ Request/response schemas for every endpoint below are in FluentCart's own develo
 | DELETE | `/saved-views/{id}` | DELETE Delete Saved View |
 | GET | `/saved-views` | GET List Saved Views |
 | PUT | `/saved-views/{id}` | PUT Update Saved View |
+
+## Not in the vendor docs
+
+From [fluentcart/supplement.json](./fluentcart/supplement.json): routes the plugin registers that FluentCart's docs do not list yet.
+
+| Method | Path | Summary | Source |
+|--------|------|---------|--------|
+| POST | `/orders/{order}/resend-receipt` | Resend Order Receipt | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/refund/{transaction_id}/resync` | Resync Refund Status From Gateway | FluentCart 2.3.5 source |
+| GET | `/orders/{order_id}/shipments` | List Order Shipments | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/shipments/quote` | Quote Shipment Rates | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/shipments` | Create Shipment | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/shipments/recheck-unconfirmed` | Recheck Unconfirmed Shipment | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/shipments/dismiss-unconfirmed` | Dismiss Unconfirmed Shipment | FluentCart 2.3.5 source |
+| PUT | `/orders/{order_id}/shipments/{shipment_id}` | Update Shipment Status | FluentCart 2.3.5 source |
+| DELETE | `/orders/{order_id}/shipments/{shipment_id}` | Delete Shipment | FluentCart 2.3.5 source |
+| POST | `/orders/{order_id}/shipments/{shipment_id}/refresh-tracking` | Refresh Shipment Tracking | FluentCart 2.3.5 source |
+| GET | `/orders/{order_id}/shipments/{shipment_id}/label` | Get Shipment Label | FluentCart 2.3.5 source |
+| POST | `/customers/{customerId}/mark-email-verified` | Mark Customer Email Verified | FluentCart 2.3.5 source |
+| POST | `/checkout-fields/save-field-order` | Save Checkout Field Order | FluentCart 2.3.5 source |
+| POST | `/settings/payment-methods/test-connection` | Test Payment Method Connection | FluentCart 2.3.5 source |
+| POST | `/settings/mcp/enable-hub` | Enable FluentHub MCP Server | FluentCart 2.3.5 source |
+| GET | `/settings/multi-currency` | Get Multi-Currency Settings | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/settings/multi-currency` | Save Multi-Currency Settings | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/settings/multi-currency/rates` | Get Currency Exchange Rates | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/settings/multi-currency/rates` | Save Currency Exchange Rates | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/settings/storage-drivers/s3-compatible` | Add S3-Compatible Storage Provider | live route index (FluentCart Pro; route-named, body not documented) |
+| DELETE | `/settings/storage-drivers/s3-compatible/{id}` | Delete S3-Compatible Storage Provider | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/shipping/carriers` | List Shipping Carriers | FluentCart 2.3.5 source |
+| PUT | `/shipping/carriers/{slug}/settings` | Update Shipping Carrier Settings | FluentCart 2.3.5 source |
+| POST | `/shipping/carriers/{slug}/actions/{carrier_action}` | Run Shipping Carrier Action | FluentCart 2.3.5 source |
+| GET | `/shipping/carrier-options` | Get Carrier Options For Shipments | FluentCart 2.3.5 source |
+| GET | `/reviews` | List Product Reviews | FluentCart 2.3.5 source |
+| POST | `/reviews` | Create Product Review | FluentCart 2.3.5 source |
+| GET | `/reviews/stats` | Get Review Stats | FluentCart 2.3.5 source |
+| GET | `/reviews/{id}` | Get Product Review | FluentCart 2.3.5 source |
+| PUT | `/reviews/{id}` | Update Product Review | FluentCart 2.3.5 source |
+| DELETE | `/reviews/{id}` | Delete Product Review | FluentCart 2.3.5 source |
+| POST | `/reviews/bulk-action` | Bulk Review Action | FluentCart 2.3.5 source |
+| POST | `/reviews/{id}/reply` | Reply To Product Review | FluentCart 2.3.5 source |
+| DELETE | `/reviews/{reviewId}/replies/{replyId}` | Delete Review Reply | FluentCart 2.3.5 source |
+| POST | `/reviews/bulk-reply` | Bulk Reply To Reviews | FluentCart 2.3.5 source |
+| GET | `/pricing_rules` | List Pricing Rules | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/pricing_rules` | Create Pricing Rule | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/pricing_rules/{id}` | Get Pricing Rule | live route index (FluentCart Pro; route-named, body not documented) |
+| PUT | `/pricing_rules/{id}` | Update Pricing Rule | live route index (FluentCart Pro; route-named, body not documented) |
+| DELETE | `/pricing_rules/{id}` | Delete Pricing Rule | live route index (FluentCart Pro; route-named, body not documented) |
+| PUT | `/pricing_rules/{id}/status` | Update Pricing Rule Status | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/public/reviews/{postId}` | List Published Reviews For A Product | FluentCart 2.3.5 source |
+| GET | `/public/reviews/{postId}/summary` | Get Product Rating Summary | FluentCart 2.3.5 source |
+| GET | `/public/reviews/all` | List Published Reviews Across Products | FluentCart 2.3.5 source |
+| GET | `/public/reviews/{postId}/{reviewId}/replies` | List Review Replies | FluentCart 2.3.5 source |
+| GET | `/public/reviews/{postId}/{reviewId}/modal` | Get Review Modal View | FluentCart 2.3.5 source |
+| POST | `/public/reviews/{postId}` | Submit A Review As The Current User | FluentCart 2.3.5 source |
+| PUT | `/public/reviews/{postId}/{reviewId}` | Update The Current User's Review | FluentCart 2.3.5 source |
+| POST | `/public/reviews/vote/{reviewId}` | Vote On A Review | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/public/reviews/{postId}/{reviewId}/reply` | Reply On A Review Thread | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/customer-profile/reviews` | List The Current Customer's Reviews | FluentCart 2.3.5 source |
+| GET | `/customer-profile/reviews/submission-form` | Get Review Submission Form | FluentCart 2.3.5 source |
+| GET | `/order_bump/settings` | Get Order Bump Settings | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/order_bump/settings` | Save Order Bump Settings | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/order_bump/templates` | Create Order Bump Template | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/order_bump/templates/{template_id}` | Get Order Bump Template | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/order_bump/templates/{template_id}` | Update Order Bump Template | live route index (FluentCart Pro; route-named, body not documented) |
+| DELETE | `/order_bump/templates/{template_id}` | Delete Order Bump Template | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/order_bump/templates/{template_id}/reset` | Reset Order Bump Template | live route index (FluentCart Pro; route-named, body not documented) |
+| PUT | `/order_bump/{id}/status` | Update Order Bump Status | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/inventory/variants` | List Inventory Variants | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/data-export/accounting/schema` | Get Accounting Export Schema | live route index (FluentCart Pro; route-named, body not documented) |
+| POST | `/data-export/accounting/batch` | Export Accounting Batch | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/reports/product-comparison-subscriptions` | Product Comparison: Subscriptions | live route index (FluentCart Pro; route-named, body not documented) |
+| GET | `/reports/product-comparison-overlap` | Product Comparison: Customer Overlap | live route index (FluentCart Pro; route-named, body not documented) |
+
+Left out (documented, but not registered by the plugin): `shipping/get-shipping-class-profile`.
 
 _Generated by `scripts/gen-api-docs.mjs` from the per-operation OpenAPI specs published at dev.fluentcart.com; endpoints marked (Pro) require the product's Pro version._

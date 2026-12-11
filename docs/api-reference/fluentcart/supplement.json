@@ -1,0 +1,538 @@
+{
+  "note": "Routes FluentCart registers that its REST docs (dev.fluentcart.com) do not list yet, and documented routes that no longer exist. scripts/gen-api-docs.mjs merges this into endpoints.json: excluded operations are dropped, supplement endpoints are appended (source kept on each), and an entry the vendor docs start listing is skipped with a notice so it can be removed here. Checked against FluentCart 2.3.5 (free source) and the live route index of a site with FluentCart Pro, 2026-12-11.",
+  "exclude": [
+    {
+      "op": "shipping/get-shipping-class-profile",
+      "reason": "GET /shipping/classes/{id}/profile is not registered by FluentCart 2.3.3-2.3.5 (free) nor on a live Pro site; the docs list it but the route returns 404."
+    }
+  ],
+  "notAdded": [
+    {
+      "method": "POST",
+      "path": "/public/reviews/{postId}/media/upload",
+      "reason": "multipart file upload from the storefront review form; this server sends JSON bodies"
+    }
+  ],
+  "endpoints": [
+    {
+      "group": "orders",
+      "slug": "resend-receipt",
+      "method": "POST",
+      "path": "/orders/{order}/resend-receipt",
+      "summary": "Resend Order Receipt",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "resync-refund",
+      "method": "POST",
+      "path": "/orders/{order_id}/refund/{transaction_id}/resync",
+      "summary": "Resync Refund Status From Gateway",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "list-shipments",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "List Order Shipments",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "quote-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/quote",
+      "summary": "Quote Shipment Rates",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "create-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "Create Shipment",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "recheck-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/recheck-unconfirmed",
+      "summary": "Recheck Unconfirmed Shipment",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "dismiss-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/dismiss-unconfirmed",
+      "summary": "Dismiss Unconfirmed Shipment",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "update-shipment",
+      "method": "PUT",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Update Shipment Status",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "delete-shipment",
+      "method": "DELETE",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Delete Shipment",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "refresh-shipment-tracking",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/refresh-tracking",
+      "summary": "Refresh Shipment Tracking",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "get-shipment-label",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/label",
+      "summary": "Get Shipment Label",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "customers",
+      "slug": "mark-email-verified",
+      "method": "POST",
+      "path": "/customers/{customerId}/mark-email-verified",
+      "summary": "Mark Customer Email Verified",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "save-checkout-field-order",
+      "method": "POST",
+      "path": "/checkout-fields/save-field-order",
+      "summary": "Save Checkout Field Order",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "test-payment-method-connection",
+      "method": "POST",
+      "path": "/settings/payment-methods/test-connection",
+      "summary": "Test Payment Method Connection",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "enable-mcp-hub",
+      "method": "POST",
+      "path": "/settings/mcp/enable-hub",
+      "summary": "Enable FluentHub MCP Server",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "get-multi-currency",
+      "method": "GET",
+      "path": "/settings/multi-currency",
+      "summary": "Get Multi-Currency Settings",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "save-multi-currency",
+      "method": "POST",
+      "path": "/settings/multi-currency",
+      "summary": "Save Multi-Currency Settings",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "get-currency-rates",
+      "method": "GET",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Get Currency Exchange Rates",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "save-currency-rates",
+      "method": "POST",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Save Currency Exchange Rates",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "add-s3-compatible-storage",
+      "method": "POST",
+      "path": "/settings/storage-drivers/s3-compatible",
+      "summary": "Add S3-Compatible Storage Provider",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "delete-s3-compatible-storage",
+      "method": "DELETE",
+      "path": "/settings/storage-drivers/s3-compatible/{id}",
+      "summary": "Delete S3-Compatible Storage Provider",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "shipping",
+      "slug": "list-carriers",
+      "method": "GET",
+      "path": "/shipping/carriers",
+      "summary": "List Shipping Carriers",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "update-carrier-settings",
+      "method": "PUT",
+      "path": "/shipping/carriers/{slug}/settings",
+      "summary": "Update Shipping Carrier Settings",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "run-carrier-action",
+      "method": "POST",
+      "path": "/shipping/carriers/{slug}/actions/{carrier_action}",
+      "summary": "Run Shipping Carrier Action",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "get-carrier-options",
+      "method": "GET",
+      "path": "/shipping/carrier-options",
+      "summary": "Get Carrier Options For Shipments",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "list-reviews",
+      "method": "GET",
+      "path": "/reviews",
+      "summary": "List Product Reviews",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "create-review",
+      "method": "POST",
+      "path": "/reviews",
+      "summary": "Create Product Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "get-review-stats",
+      "method": "GET",
+      "path": "/reviews/stats",
+      "summary": "Get Review Stats",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "get-review",
+      "method": "GET",
+      "path": "/reviews/{id}",
+      "summary": "Get Product Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "update-review",
+      "method": "PUT",
+      "path": "/reviews/{id}",
+      "summary": "Update Product Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "delete-review",
+      "method": "DELETE",
+      "path": "/reviews/{id}",
+      "summary": "Delete Product Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "bulk-review-action",
+      "method": "POST",
+      "path": "/reviews/bulk-action",
+      "summary": "Bulk Review Action",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "reply-to-review",
+      "method": "POST",
+      "path": "/reviews/{id}/reply",
+      "summary": "Reply To Product Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "delete-review-reply",
+      "method": "DELETE",
+      "path": "/reviews/{reviewId}/replies/{replyId}",
+      "summary": "Delete Review Reply",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "bulk-reply-to-reviews",
+      "method": "POST",
+      "path": "/reviews/bulk-reply",
+      "summary": "Bulk Reply To Reviews",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "coupons",
+      "slug": "list-pricing-rules",
+      "method": "GET",
+      "path": "/pricing_rules",
+      "summary": "List Pricing Rules",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "create-pricing-rule",
+      "method": "POST",
+      "path": "/pricing_rules",
+      "summary": "Create Pricing Rule",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "get-pricing-rule",
+      "method": "GET",
+      "path": "/pricing_rules/{id}",
+      "summary": "Get Pricing Rule",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "update-pricing-rule",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}",
+      "summary": "Update Pricing Rule",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "delete-pricing-rule",
+      "method": "DELETE",
+      "path": "/pricing_rules/{id}",
+      "summary": "Delete Pricing Rule",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "update-pricing-rule-status",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}/status",
+      "summary": "Update Pricing Rule Status",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/{postId}",
+      "summary": "List Published Reviews For A Product",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "get-product-rating-summary",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/summary",
+      "summary": "Get Product Rating Summary",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-all-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/all",
+      "summary": "List Published Reviews Across Products",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-review-replies",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/replies",
+      "summary": "List Review Replies",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "get-review-modal",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/modal",
+      "summary": "Get Review Modal View",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "submit-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}",
+      "summary": "Submit A Review As The Current User",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "update-own-review",
+      "method": "PUT",
+      "path": "/public/reviews/{postId}/{reviewId}",
+      "summary": "Update The Current User's Review",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "vote-review",
+      "method": "POST",
+      "path": "/public/reviews/vote/{reviewId}",
+      "summary": "Vote On A Review",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "public-shop",
+      "slug": "reply-to-own-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}/{reviewId}/reply",
+      "summary": "Reply On A Review Thread",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "customer-profile",
+      "slug": "list-my-reviews",
+      "method": "GET",
+      "path": "/customer-profile/reviews",
+      "summary": "List The Current Customer's Reviews",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "customer-profile",
+      "slug": "get-review-submission-form",
+      "method": "GET",
+      "path": "/customer-profile/reviews/submission-form",
+      "summary": "Get Review Submission Form",
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "get-order-bump-settings",
+      "method": "GET",
+      "path": "/order_bump/settings",
+      "summary": "Get Order Bump Settings",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "save-order-bump-settings",
+      "method": "POST",
+      "path": "/order_bump/settings",
+      "summary": "Save Order Bump Settings",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "create-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates",
+      "summary": "Create Order Bump Template",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "get-order-bump-template",
+      "method": "GET",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Get Order Bump Template",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "update-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Update Order Bump Template",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "delete-order-bump-template",
+      "method": "DELETE",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Delete Order Bump Template",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "reset-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}/reset",
+      "summary": "Reset Order Bump Template",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "update-order-bump-status",
+      "method": "PUT",
+      "path": "/order_bump/{id}/status",
+      "summary": "Update Order Bump Status",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "inventory",
+      "slug": "list-inventory-variants",
+      "method": "GET",
+      "path": "/inventory/variants",
+      "summary": "List Inventory Variants",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "data-export",
+      "slug": "get-accounting-export-schema",
+      "method": "GET",
+      "path": "/data-export/accounting/schema",
+      "summary": "Get Accounting Export Schema",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "data-export",
+      "slug": "export-accounting-batch",
+      "method": "POST",
+      "path": "/data-export/accounting/batch",
+      "summary": "Export Accounting Batch",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison-subscriptions",
+      "method": "GET",
+      "path": "/reports/product-comparison-subscriptions",
+      "summary": "Product Comparison: Subscriptions",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison-overlap",
+      "method": "GET",
+      "path": "/reports/product-comparison-overlap",
+      "summary": "Product Comparison: Customer Overlap",
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    }
+  ]
+}

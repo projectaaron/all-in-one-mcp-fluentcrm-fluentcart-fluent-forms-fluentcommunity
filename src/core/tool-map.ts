@@ -42,7 +42,7 @@ export interface MapArea {
   tools: MapTool[];
 }
 
-export type ToolMode = 'individual' | 'grouped';
+export type ToolMode = 'individual' | 'grouped' | 'lean';
 
 /** Memoized per module and (mode, enabled) — the Cloudflare worker rebuilds
  *  the server per request, but the map data is config-static. */
@@ -66,7 +66,7 @@ export function mapAreasOf(module: ProductModule, mode: ToolMode, enabled: boole
   if (hit) return hit;
 
   const areas: MapArea[] = module.tools.map((spec) => {
-    const names = mode === 'individual' ? individualNamesFor(spec) : undefined;
+    const names = mode !== 'grouped' ? individualNamesFor(spec) : undefined;
     return {
       area: spec.name,
       product: module.title,
@@ -247,9 +247,11 @@ export function buildInstructions(areas: MapArea[], mode: ToolMode): string {
   const naming =
     mode === 'individual'
       ? 'Every tool does exactly one thing and is named <area>_<operation>: crm_contacts_list, crm_contacts_create, cart_orders_refund, …'
-      : 'Tools are grouped per area; pass an `action` argument to pick the operation.';
+      : mode === 'lean'
+        ? 'Lean mode: every operation is named <area>_<operation> (crm_contacts_list, cart_orders_refund, …) and is run through a runner, not called directly: find it with tool_map, read its arguments with describe_tool {"tool": "<name>"}, then call run_read, run_write or run_destructive {"tool": "<name>", "args": {…}} (describe_tool names the runner).'
+        : 'Tools are grouped per area; pass an `action` argument to pick the operation.';
   return [
-    `All-In-One MCP for Fluent Suite: ${toolCount} tools for the WordPress site's Fluent products (${productStatuses(areas, ', ', true)}).`,
+    `All-In-One MCP for Fluent Suite: ${toolCount} ${mode === 'lean' ? 'operations' : 'tools'} for the WordPress site's Fluent products (${productStatuses(areas, ', ', true)}).`,
     naming,
     'Fast map: call tool_map (no args) for a one-line overview of every area; tool_map {"area": "..."} or {"search": "..."} to find the exact tool.',
     MAP_CONVENTIONS,

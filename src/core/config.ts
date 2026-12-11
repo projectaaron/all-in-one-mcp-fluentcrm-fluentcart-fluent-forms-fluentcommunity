@@ -16,8 +16,10 @@ export interface ServerConfig {
   credentials: Record<string, ProductCredentials | undefined>;
   /** `individual` (default): one tool per operation. `grouped`: the legacy
    *  one-tool-per-area surface with an `action` parameter — for clients that
-   *  can't handle a large tool list. Set via FLUENT_TOOL_MODE. */
-  toolMode: 'individual' | 'grouped';
+   *  can't handle a large tool list. `lean`: the same operations behind
+   *  tool_map, describe_tool and three runners split by class (src/core/lean.ts)
+   *  — a few tools instead of ~2,000. Set via FLUENT_TOOL_MODE. */
+  toolMode: 'individual' | 'grouped' | 'lean';
   /** Tools that refuse unconditionally — confirm:true cannot override.
    *  Canonical individual tool names; enforced in both modes. */
   lockedTools: Set<string>;
@@ -66,6 +68,8 @@ export const DEFAULT_LOCKED_TOOLS = [
   'affiliate_admin_wipe_data',
   // Mints a connected-site token (a credential) for a new site.
   'affiliate_admin_issue_connected_site',
+  // FluentPlayer: installs and activates the MCP Adapter plugin (plugin code).
+  'player_admin_install_mcp_adapter',
   // Mints a standing REST API key — a persistent credential a compromised
   // session could hand to someone else. Create keys in wp-admin instead.
   'crm_settings_create_rest_key',
@@ -125,6 +129,11 @@ export function normalizeSiteUrl(raw: string | undefined): string | undefined {
 }
 
 /** Read configuration for the given env prefixes (one per product). */
+function parseToolMode(raw: string | undefined): ServerConfig['toolMode'] {
+  const v = raw?.trim().toLowerCase();
+  return v === 'grouped' || v === 'lean' ? v : 'individual';
+}
+
 export function loadConfig(envPrefixes: string[], env: NodeJS.ProcessEnv = process.env): ServerConfig {
   const shared = pair(env, 'FLUENT');
   const credentials: Record<string, ProductCredentials | undefined> = {};
@@ -136,7 +145,7 @@ export function loadConfig(envPrefixes: string[], env: NodeJS.ProcessEnv = proce
     timeoutMs: int(env.FLUENT_HTTP_TIMEOUT_MS, 30000),
     maxRetries: int(env.FLUENT_HTTP_MAX_RETRIES, 3, 0), // 0 disables retries
     credentials,
-    toolMode: env.FLUENT_TOOL_MODE?.trim().toLowerCase() === 'grouped' ? 'grouped' : 'individual',
+    toolMode: parseToolMode(env.FLUENT_TOOL_MODE),
     lockedTools: parseLockedTools(env.FLUENT_LOCKED_TOOLS),
     updateCheck: !['off', 'false', '0', 'no'].includes(env.FLUENT_UPDATE_CHECK?.trim().toLowerCase() ?? ''),
     ...(env.FLUENT_SUSPICIOUS_IP_PREFIXES?.trim()

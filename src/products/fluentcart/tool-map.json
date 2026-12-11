@@ -262,6 +262,12 @@
     "reports/retention-snapshots-status": {
       "tool": "cart_utilities"
     },
+    "reports/retention-snapshots-step": {
+      "tool": "cart_utilities"
+    },
+    "reports/save-channel-rules": {
+      "tool": "cart_utilities"
+    },
     "settings/install-plugin-addon": {
       "destructive": true,
       "bodyNote": "Privilege/code change: Installs new plugin code on the site. Requires confirm:true."
@@ -381,6 +387,216 @@
     "roles-permissions/update-role": {
       "destructive": true,
       "bodyNote": "Privilege change: grants or changes a store manager role. Requires confirm:true."
+    },
+    "orders/resend-receipt": {
+      "destructive": true,
+      "bodyNote": "Emails the order receipt to the customer again. Requires confirm:true."
+    },
+    "orders/resync-refund": {
+      "destructive": true,
+      "bodyNote": "Asks the payment gateway for the refund's current state and updates the transaction and order to match. Requires confirm:true."
+    },
+    "orders/quote-shipment": {
+      "destructive": true,
+      "requiredBody": [
+        "items"
+      ],
+      "bodyNote": "items: [{order_item_id, qty}]; optional carrier_slug. Writes nothing, but each quote spends the carrier account's API quota. Requires confirm:true."
+    },
+    "orders/create-shipment": {
+      "destructive": true,
+      "requiredBody": [
+        "items"
+      ],
+      "bodyNote": "items: [{order_item_id, qty}] (whole numbers); optional carrier_slug, carrier_name, tracking_number, tracking_url, notes, notify_customer, shipped_at, cost, cost_currency, selected_rate_id (from quote_shipment — buys that label with the carrier). Can email the customer. Requires confirm:true."
+    },
+    "orders/recheck-unconfirmed-shipment": {
+      "destructive": true,
+      "requiredBody": [
+        "unconfirmed_id"
+      ],
+      "bodyNote": "Re-asks the carrier whether an unconfirmed label purchase went through (spends carrier quota). Requires confirm:true."
+    },
+    "orders/dismiss-unconfirmed-shipment": {
+      "destructive": true,
+      "requiredBody": [
+        "unconfirmed_id"
+      ],
+      "bodyNote": "Drops the record of an unconfirmed label purchase; if the carrier did charge for it, the label is no longer tracked here. Requires confirm:true."
+    },
+    "orders/update-shipment": {
+      "destructive": true,
+      "requiredBody": [
+        "status"
+      ],
+      "bodyNote": "status: a FluentCart shipment status; changes the order's shipping status and can notify the customer. Requires confirm:true."
+    },
+    "orders/refresh-shipment-tracking": {
+      "destructive": true,
+      "bodyNote": "Pulls tracking from the carrier and re-derives the order's shipping status (spends carrier quota). Requires confirm:true."
+    },
+    "customers/mark-email-verified": {
+      "destructive": true,
+      "bodyNote": "Marks the customer's pending email change as verified without the customer confirming it (and can merge linked duplicate customers). Requires confirm:true."
+    },
+    "settings/save-checkout-field-order": {
+      "requiredBody": [
+        "section",
+        "order"
+      ],
+      "bodyNote": "section: the address section key (e.g. billing, shipping); order: the field keys in display order."
+    },
+    "settings/test-payment-method-connection": {
+      "destructive": true,
+      "requiredBody": [
+        "method",
+        "mode"
+      ],
+      "bodyNote": "method: payment method key (e.g. stripe); mode: test or live. Calls the gateway with the stored credentials. Requires confirm:true."
+    },
+    "settings/enable-mcp-hub": {
+      "destructive": true,
+      "bodyNote": "Privilege change: turns on the FluentHub MCP server (a second AI control surface); optional target (default hub). Needs manage_options. Requires confirm:true."
+    },
+    "settings/get-multi-currency": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "settings/save-multi-currency": {
+      "destructive": true,
+      "bodyNote": "Changes which currencies shoppers see and pay in. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "settings/get-currency-rates": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "settings/save-currency-rates": {
+      "destructive": true,
+      "bodyNote": "Changes the exchange rates used to price orders in other currencies. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "settings/add-s3-compatible-storage": {
+      "destructive": true,
+      "bodyNote": "Stores credentials for an S3-compatible bucket (DigitalOcean Spaces, Wasabi, Backblaze B2, MinIO) used for downloadable files. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "shipping/list-carriers": {
+      "bodyNote": "Returns each carrier's settings blob, which can include API credentials — do not repeat them back."
+    },
+    "shipping/update-carrier-settings": {
+      "destructive": true,
+      "bodyNote": "Saves a carrier's settings (API credentials, accounts, defaults); send the carrier's settings object from list_carriers. Requires confirm:true."
+    },
+    "shipping/run-carrier-action": {
+      "destructive": true,
+      "bodyNote": "Runs a carrier-defined action (for example connect or test); what it does depends on the carrier. Requires confirm:true."
+    },
+    "products/create-review": {
+      "requiredBody": [
+        "post_id",
+        "content",
+        "reviewer_name"
+      ],
+      "bodyNote": "Admin-authored review: post_id (product), content, reviewer_name; optional reviewer_email, title, rating (0-5), status, is_verified (0/1), item_id."
+    },
+    "products/update-review": {
+      "bodyNote": "Any of rating, title, content, status, is_verified; omitted keys stay."
+    },
+    "products/bulk-review-action": {
+      "destructive": true,
+      "requiredBody": [
+        "action_type",
+        "review_ids"
+      ],
+      "bodyNote": "action_type (e.g. approve, unapprove, spam, trash, delete); review_ids: [ids]. Requires confirm:true."
+    },
+    "products/reply-to-review": {
+      "requiredBody": [
+        "content"
+      ],
+      "bodyNote": "Publishes a store reply under the review."
+    },
+    "products/bulk-reply-to-reviews": {
+      "destructive": true,
+      "requiredBody": [
+        "review_ids",
+        "content"
+      ],
+      "bodyNote": "Publishes the same reply under every listed review. Requires confirm:true."
+    },
+    "coupons/list-pricing-rules": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "coupons/get-pricing-rule": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "coupons/create-pricing-rule": {
+      "destructive": true,
+      "bodyNote": "Creates an automatic price/discount rule applied at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "coupons/update-pricing-rule": {
+      "destructive": true,
+      "bodyNote": "Changes an automatic price/discount rule. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "coupons/update-pricing-rule-status": {
+      "destructive": true,
+      "bodyNote": "Turns an automatic price/discount rule on or off. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "public-shop/submit-review": {
+      "destructive": true,
+      "requiredBody": [
+        "content"
+      ],
+      "bodyNote": "Storefront route: posts a review as the authenticated user (needs a qualifying order unless guests may review); optional title, rating, item_id, order_hash. Requires confirm:true."
+    },
+    "public-shop/update-own-review": {
+      "bodyNote": "Storefront route: edits a review the authenticated user wrote."
+    },
+    "public-shop/vote-review": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "public-shop/reply-to-own-review": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "order-bumps/get-order-bump-settings": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "order-bumps/save-order-bump-settings": {
+      "destructive": true,
+      "bodyNote": "Changes how order bumps show at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "order-bumps/create-order-bump-template": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "order-bumps/get-order-bump-template": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "order-bumps/update-order-bump-template": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "order-bumps/update-order-bump-status": {
+      "destructive": true,
+      "bodyNote": "Turns an order bump on or off at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "inventory/list-inventory-variants": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "data-export/get-accounting-export-schema": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "data-export/export-accounting-batch": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "reports/product-comparison-subscriptions": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "reports/product-comparison-overlap": {
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "integration/get-global-settings": {
+      "bodyNote": "Pass query: {\"settings_key\": \"<integration slug>\"} (from cart_integrations_list_addons). Without a registered key FluentCart answers 422."
+    },
+    "customer-profile/get-review-submission-form": {
+      "bodyNote": "Pass query: {\"post_id\": <published product id>}. Answers 404 when reviews are disabled in FluentCart settings or the product is not published."
+    },
+    "products/suggest-sku": {
+      "bodyNote": "Pass query: {\"title\": \"<product title>\"}, optional \"variant_title\" and \"exclude_id\". Without title FluentCart answers 422."
     }
   }
 }

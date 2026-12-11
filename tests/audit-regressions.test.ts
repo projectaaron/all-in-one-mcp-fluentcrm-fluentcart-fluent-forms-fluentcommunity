@@ -67,6 +67,12 @@ describe('path values cannot steer a call to another endpoint', () => {
     const res = await call('cart_orders_update', { order_id: 'do-bulk-action', body: { action: 'delete_orders', order_ids: [1] } });
     expect(res.isError).toBe(true);
     expect(res.content[0].text).toContain('cart_orders_bulk_actions');
+    // WordPress matches routes case-insensitively: other spellings are refused too.
+    for (const order_id of ['Do-Bulk-Action', 'DO-BULK-ACTION']) {
+      const r = await call('cart_orders_update', { order_id, body: { action: 'delete_orders', order_ids: [1] } });
+      expect(r.isError).toBe(true);
+      expect(r.content[0].text).toContain('cart_orders_bulk_actions');
+    }
     expect(fetchSpy).not.toHaveBeenCalled();
     // An ordinary id still goes through.
     const ok = await call('cart_orders_update', { order_id: 42, body: { note: 'x' } });

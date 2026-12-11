@@ -6,7 +6,7 @@ Support: https://upfluent.io/support/  (or email support@upfluent.io)
 Source and issues: https://github.com/projectaaron/all-in-one-mcp-fluentcrm-fluentcart-fluent-forms-fluentcommunity
 
 Connect Claude to FluentCRM, FluentCart, Fluent Forms, FluentCommunity,
-Fluent Support, FluentBooking, FluentAffiliate and WP Social Ninja on your WordPress site: every documented REST endpoint as an
+Fluent Support, FluentBooking, FluentAffiliate, FluentPlayer and WP Social Ninja on your WordPress site: every documented REST endpoint as an
 individual tool, with confirm gates on every destructive operation.
 
 FREE FOR A LIMITED TIME. This build is being given away during the

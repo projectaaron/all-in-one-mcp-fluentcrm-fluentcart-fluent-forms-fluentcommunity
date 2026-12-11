@@ -90,9 +90,9 @@ reference and the docs site, and self-describing tool calls in client logs.
 Fully modeling 700 request bodies in Zod would be huge and drift-prone, and
 WordPress validates server-side anyway. Zod validates the envelope (action
 enum, param types, pagination bounds, confirm), tool descriptions link to the
-generated per-endpoint schemas, and `outputSchema` keeps `data` open-shaped
-for the same reason. structuredContent is validated by the SDK against the
-declared shape on every call.
+generated per-endpoint schemas, and `outputSchema` kept `data` open-shaped
+for the same reason (the per-tool `outputSchema` was dropped in 1.9.0; see
+2026-12-11 (later)).
 
 ## 2026-07-16 — Destructive gating: what counts
 
@@ -1002,3 +1002,15 @@ The vendor's `fluent-affiliate-developer-docs` repo (generated from the plugin s
 ## 2026-12-07 — FluentAffiliate Pro bodies read from the plugin source (1.8.2)
 
 The vendor docs have no request-body schemas, so the owner asked to verify the Pro write bodies. Writing to the production site to find out was rejected (managers, license and connected sites are privilege and credential changes); instead the installed Pro 1.8.0 controllers on the owner's site were read (read-only, through WP-CLI) for their `getSafe`/`validate` calls, via a temporary file in uploads that was deleted afterwards. Result: nine operations now state their exact body and require its key fields. Not verified by a live write; shapes come from source.
+
+## 2026-12-11 — FluentPlayer, lean mode, and a WordPress plugin edition
+
+Owner asked for FluentPlayer, a lighter tool surface with the same functionality, a WordPress.org-submittable plugin, and to keep the hosted version. FluentPlayer has no REST reference, so the inventory is the live route index of the owner's site (161 operations) with names from the free plugin's route file, like FluentAffiliate. Lean mode is opt-in (`FLUENT_TOOL_MODE=lean`, `/mcp/<token>/lean`): the default stays `individual` so existing connectors do not change. The runner is split by class (read/write/destructive) rather than one `run` tool, so MCP annotations stay truthful and clients still prompt before destructive calls. Dropping the per-tool `outputSchema` (53% of the individual `tools/list`) was considered and left to the owner. The WordPress plugin (`plugins/all-in-one-mcp-for-fluent-suite`) is not a port of this server: it registers six WordPress abilities served by the official MCP Adapter plugin and runs each operation in-process with `rest_do_request()` as the connected user; its operation list is generated from this server's maps (`bin/gen-catalog.mjs`, checked in `mcp-ci.yml`). It leaves out merge-mode updates, read-backs, the CRM helper tools and the site-root FluentCart licensing routes.
+
+## 2026-12-11 (later) — No per-tool outputSchema; hosted connector on lean
+
+Owner: drop the per-tool `outputSchema` and switch the hosted connector to lean. The shared output shape was 53% of the individual `tools/list` (6.8 MB → 3.2 MB without it) and told the model nothing the one-line summary and the JSON in the text block do not; `structuredContent` is still returned, and the text block still carries the same JSON (several clients read only `content`). The small helper tools (`verify_setup`, `support_report`, CRM sequence helpers) keep theirs. Lean stays opt-in for everyone else: the owner's Worker gets `FLUENT_TOOL_MODE=lean` as a dashboard variable (`keep_vars` keeps it across deploys), not in `wrangler.jsonc`, so self-deployers keep `individual`.
+
+## 2026-12-11 (later) — FluentCart routes the docs do not list: a committed supplement
+
+FluentCart 2.3.5 (released 2026-12-11) and its Pro add-on register routes dev.fluentcart.com does not document (shipments, carriers, reviews, pricing rules, multi-currency, order bump templates, …), and the docs list one route no version registers (`GET /shipping/classes/{id}/profile`, 404 on 2.3.3-2.3.5 and on a live Pro site). Hand-editing `endpoints.json` would be undone by the weekly refresh, so `docs/api-reference/fluentcart/supplement.json` holds both: `endpoints` (appended, each with its `source`) and `exclude` (dropped). `gen-api-docs.mjs` merges it on every run and prints a notice when the vendor docs start listing a supplement entry, so it can be removed. The new operations go into existing areas (reviews in `cart_products`/`cart_storefront`/`cart_customer_portal`, shipments in `cart_orders`, pricing rules in `cart_coupons`) because FluentCart is at the 25-area cap. Free-plugin bodies come from the 2.3.5 source; Pro routes are route-named only (no public source) and say so. Gated: anything that spends carrier quota, emails customers, changes money or prices, stores credentials, or turns on another AI surface.

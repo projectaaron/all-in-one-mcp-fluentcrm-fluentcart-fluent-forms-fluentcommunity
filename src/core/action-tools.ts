@@ -13,8 +13,6 @@ import {
   isListAction,
   lockedRefusal,
   placeholdersOf,
-  OUTPUT_SHAPE,
-  LIST_OUTPUT_SHAPE,
   isCollectionRead,
   GROUP_BY_FIELD,
   COUNT_ONLY_FIELD,
@@ -311,7 +309,6 @@ export function registerActionTools(
           actionDescription(spec, def, ctx, paired) +
           (locked ? ' 🔒 LOCKED on this server — calls always refuse; admin-controlled via FLUENT_LOCKED_TOOLS.' : ''),
         inputSchema: buildActionInputShape(action, def, paired),
-        outputSchema: isCollectionRead(def) ? LIST_OUTPUT_SHAPE : OUTPUT_SHAPE,
         annotations: actionAnnotations(spec, def),
       },
       makeActionHandler(spec, action, runtime, name) as Parameters<typeof server.registerTool>[2]

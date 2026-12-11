@@ -71,13 +71,13 @@ export function pathToken(segment: string | undefined): string | undefined {
  *  URL-only clients (ChatGPT, Cursor's remote config) that cannot set
  *  FLUENT_TOOL_MODE. A token is ≥16 chars, so the literal words can never be
  *  mistaken for one. */
-export const MCP_PATH_RE = /^\/mcp(?:\/([^/]+))?(?:\/(grouped|individual))?\/?$/;
+export const MCP_PATH_RE = /^\/mcp(?:\/([^/]+))?(?:\/(grouped|individual|lean))?\/?$/;
 
 export interface McpRoute {
   /** Raw token path segment (undefined when auth must come from the header). */
   tokenSegment?: string;
   /** Tool-mode override requested in the URL, if any. */
-  toolMode?: 'grouped' | 'individual';
+  toolMode?: 'grouped' | 'individual' | 'lean';
 }
 
 export function parseMcpPath(pathname: string): McpRoute | undefined {
@@ -85,7 +85,7 @@ export function parseMcpPath(pathname: string): McpRoute | undefined {
   if (!m) return undefined;
   const [, first, second] = m;
   if (second) return { tokenSegment: first, toolMode: second as McpRoute['toolMode'] };
-  if (first === 'grouped' || first === 'individual') return { toolMode: first };
+  if (first === 'grouped' || first === 'individual' || first === 'lean') return { toolMode: first };
   return { tokenSegment: first };
 }
 

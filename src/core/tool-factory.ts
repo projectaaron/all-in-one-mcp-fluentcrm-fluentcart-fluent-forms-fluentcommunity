@@ -57,52 +57,6 @@ export function annotationsFor(spec: ToolSpec) {
   };
 }
 
-export const OUTPUT_SHAPE = {
-  ok: z.boolean().describe('True when the API call succeeded'),
-  status: z.number().describe('HTTP status code from the WordPress REST API'),
-  action: z.string().describe('The action that was executed'),
-  data: z.unknown().optional().describe('Response payload (summary-projected unless detail:"full")'),
-  pagination: z
-    .object({
-      page: z.number().optional(),
-      per_page: z.number().optional(),
-      total: z.number().optional(),
-      total_pages: z.number().optional(),
-    })
-    .optional()
-    .describe('Present on paginated list responses'),
-  note: z.string().optional().describe('Server-side remark, e.g. that results were summarized'),
-  mode: z
-    .enum(['merge', 'replace'])
-    .optional()
-    .describe('How the write body was applied: "merge" (partial body deep-merged onto the current record) or "replace"'),
-  dry_run: z.boolean().optional().describe('True when nothing was written — the response describes what would happen'),
-  would_send: z.unknown().optional().describe('Dry run only: the exact request that would be sent'),
-  changed: z
-    .record(z.object({ from: z.unknown(), to: z.unknown() }))
-    .optional()
-    .describe('Post-write verification: fields that differ between the record before and after the write, by dotted path'),
-  warnings: z
-    .array(z.string())
-    .optional()
-    .describe('Unintended-looking effects: fields that changed without being in your request body, or supplied fields that did not take effect'),
-  stored: z
-    .unknown()
-    .optional()
-    .describe('Read-back of the record as the plugin itself lists it after the write — proof the write landed where the plugin reads it'),
-};
-
-/** Output shape for collection reads — adds the count_only/group_by result.
- *  Declared loosely on purpose: a detailed sub-schema here would ride on
- *  every collection tool's output schema. */
-export const LIST_OUTPUT_SHAPE = {
-  ...OUTPUT_SHAPE,
-  aggregation: z
-    .record(z.unknown())
-    .optional()
-    .describe('count_only/group_by result: {total, groups?, pages_read, truncated?}'),
-};
-
 /** A GET whose path ends in a literal segment reads a collection
  *  (/subscribers, /funnels/{id}/subscribers); one ending in a placeholder
  *  (/funnels/{id}) reads a single record — nothing to count. */
@@ -686,7 +640,6 @@ export function registerToolSpec(server: McpServer, spec: ToolSpec, runtime: Too
     {
       description,
       inputSchema: buildInputShape(spec),
-      outputSchema: Object.values(spec.actions).some(isCollectionRead) ? LIST_OUTPUT_SHAPE : OUTPUT_SHAPE,
       annotations: annotationsFor(spec),
     },
     makeHandler(spec, runtime) as Parameters<typeof server.registerTool>[2]

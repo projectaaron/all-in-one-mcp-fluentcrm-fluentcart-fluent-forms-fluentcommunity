@@ -67,7 +67,9 @@ export function siblingRouteFor(
     let valueHitsLiteral = false;
     for (let i = 0; i < other.length; i++) {
       const otherIsParam = PLACEHOLDER_SEGMENT.test(other[i]);
-      if (!otherIsParam && other[i] !== concrete[i]) {
+      // WordPress matches routes case-insensitively (preg_match '@^…$@i'), so
+      // "Do-Bulk-Action" reaches /orders/do-bulk-action just as well.
+      if (!otherIsParam && other[i].toLowerCase() !== safeDecode(concrete[i]).toLowerCase()) {
         matches = false;
         break;
       }
@@ -76,6 +78,14 @@ export function siblingRouteFor(
     if (matches && valueHitsLiteral) return route;
   }
   return undefined;
+}
+
+function safeDecode(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
 }
 
 /** The query key that would override the HTTP method, if any. PHP turns

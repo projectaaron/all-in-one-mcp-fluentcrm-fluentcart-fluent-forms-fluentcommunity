@@ -48,13 +48,13 @@ const isMalformed = (m: unknown): boolean =>
 /** `/mcp`, `/mcp/<token>`, optionally followed by `/grouped` or `/individual`
  *  (a tool-mode override for URL-only clients). Mirrors remote-server.ts;
  *  duplicated so the Worker bundle stays free of Node's http module. */
-const MCP_PATH_RE = /^\/mcp(?:\/([^/]+))?(?:\/(grouped|individual))?\/?$/;
-function parseMcpPath(pathname: string): { tokenSegment?: string; toolMode?: 'grouped' | 'individual' } | undefined {
+const MCP_PATH_RE = /^\/mcp(?:\/([^/]+))?(?:\/(grouped|individual|lean))?\/?$/;
+function parseMcpPath(pathname: string): { tokenSegment?: string; toolMode?: 'grouped' | 'individual' | 'lean' } | undefined {
   const m = MCP_PATH_RE.exec(pathname);
   if (!m) return undefined;
   const [, first, second] = m;
-  if (second) return { tokenSegment: first, toolMode: second as 'grouped' | 'individual' };
-  if (first === 'grouped' || first === 'individual') return { toolMode: first };
+  if (second) return { tokenSegment: first, toolMode: second as 'grouped' | 'individual' | 'lean' };
+  if (first === 'grouped' || first === 'individual' || first === 'lean') return { toolMode: first };
   return { tokenSegment: first };
 }
 

@@ -1,10 +1,10 @@
 {
   "product": "fluentcart",
   "source": "https://dev.fluentcart.com/restapi/",
-  "scraped": "2026-11-02",
+  "scraped": "2026-12-11",
   "baseUrl": "https://{website}/wp-json/fluent-cart/v2",
   "namespace": "fluent-cart/v2",
-  "count": 438,
+  "count": 513,
   "endpoints": [
     {
       "group": "orders",
@@ -2264,18 +2264,6 @@
     },
     {
       "group": "shipping",
-      "slug": "get-shipping-class-profile",
-      "operationId": "getProfile",
-      "method": "GET",
-      "path": "/shipping/classes/{id}/profile",
-      "summary": "GET Get Shipping Class Profile",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "shipping",
       "slug": "get-shipping-packages",
       "operationId": "getPackages",
       "method": "GET",
@@ -2972,30 +2960,6 @@
     },
     {
       "group": "reports",
-      "slug": "customer-report",
-      "operationId": "getCustomerReport",
-      "method": "GET",
-      "path": "/reports/customer-report",
-      "summary": "GET Get Customer Report",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "daily-signups",
-      "operationId": "getDailySignups",
-      "method": "GET",
-      "path": "/reports/daily-signups",
-      "summary": "GET Get Daily Signups",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
       "slug": "dashboard-stats",
       "operationId": "getDashboardStats",
       "method": "GET",
@@ -3013,18 +2977,6 @@
       "method": "GET",
       "path": "/reports/fetch-new-vs-returning-customer",
       "summary": "GET Get New vs Returning Customers",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "fetch-order-by-group",
-      "operationId": "getOrderByGroup",
-      "method": "GET",
-      "path": "/reports/fetch-order-by-group",
-      "summary": "GET Get Orders by Group",
       "security": [
         "ApplicationPasswords"
       ],
@@ -3068,18 +3020,6 @@
     },
     {
       "group": "reports",
-      "slug": "fetch-top-sold-variants",
-      "operationId": "getTopSoldVariants",
-      "method": "GET",
-      "path": "/reports/fetch-top-sold-variants",
-      "summary": "GET Get Top Sold Variants",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
       "slug": "future-renewals",
       "operationId": "getFutureRenewals",
       "method": "GET",
@@ -3104,23 +3044,11 @@
     },
     {
       "group": "reports",
-      "slug": "get-dashboard-summary",
-      "operationId": "getDashboardSummary",
-      "method": "GET",
-      "path": "/reports/get-dashboard-summary",
-      "summary": "GET Get Dashboard Summary",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
       "slug": "get-overview",
       "operationId": "getReportsOverview",
       "method": "GET",
       "path": "/reports/overview",
-      "summary": "GET Get Revenue Overview",
+      "summary": "GET Get Reports Overview",
       "security": [
         "ApplicationPasswords"
       ],
@@ -3180,7 +3108,7 @@
       "operationId": "getLicenseChart",
       "method": "GET",
       "path": "/reports/license-chart",
-      "summary": "GET Get License Line Chart",
+      "summary": "GET Get License Chart",
       "security": [
         "ApplicationPasswords"
       ],
@@ -3248,126 +3176,6 @@
     },
     {
       "group": "reports",
-      "slug": "product-performance",
-      "operationId": "getProductPerformance",
-      "method": "GET",
-      "path": "/reports/product-performance",
-      "summary": "GET Get Product Performance",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "product-report",
-      "operationId": "getProductReport",
-      "method": "GET",
-      "path": "/reports/product-report",
-      "summary": "GET Get Product Report",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "quick-order-stats",
-      "operationId": "getQuickOrderStats",
-      "method": "GET",
-      "path": "/reports/quick-order-stats",
-      "summary": "GET Get Quick Order Stats",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "refund-chart",
-      "operationId": "getRefundChart",
-      "method": "GET",
-      "path": "/reports/refund-chart",
-      "summary": "GET Get Refund Chart",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "refund-data-by-group",
-      "operationId": "getRefundDataByGroup",
-      "method": "GET",
-      "path": "/reports/refund-data-by-group",
-      "summary": "GET Get Refund Data by Group",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "report-overview",
-      "operationId": "getReportOverview",
-      "method": "GET",
-      "path": "/reports/report-overview",
-      "summary": "GET Get Report Overview",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "retention-chart",
-      "operationId": "getRetentionChart",
-      "method": "GET",
-      "path": "/reports/retention-chart",
-      "summary": "GET Get Retention Chart",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "retention-snapshots-status",
-      "operationId": "getRetentionSnapshotStatus",
-      "method": "GET",
-      "path": "/reports/retention-snapshots/status",
-      "summary": "GET Check Retention Snapshot Status",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "revenue-by-group",
-      "operationId": "getRevenueByGroup",
-      "method": "GET",
-      "path": "/reports/revenue-by-group",
-      "summary": "GET Get Revenue by Group",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "sales-growth",
-      "operationId": "getSalesGrowth",
-      "method": "GET",
-      "path": "/reports/sales-growth",
-      "summary": "GET Get Sales Growth",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
       "slug": "sales-growth-chart",
       "operationId": "getSalesGrowthChart",
       "method": "GET",
@@ -3380,47 +3188,11 @@
     },
     {
       "group": "reports",
-      "slug": "sales-report",
-      "operationId": "getSalesReport",
-      "method": "GET",
-      "path": "/reports/sales-report",
-      "summary": "GET Get Sales Report",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "search-repeat-customer",
-      "operationId": "searchRepeatCustomer",
-      "method": "GET",
-      "path": "/reports/search-repeat-customer",
-      "summary": "GET Search Repeat Customers",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
       "slug": "sources",
       "operationId": "getSourceReport",
       "method": "GET",
       "path": "/reports/sources",
       "summary": "GET Get Source Report",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": false
-    },
-    {
-      "group": "reports",
-      "slug": "subscription-chart",
-      "operationId": "getSubscriptionChart",
-      "method": "GET",
-      "path": "/reports/subscription-chart",
-      "summary": "GET Get Subscription Chart",
       "security": [
         "ApplicationPasswords"
       ],
@@ -3452,23 +3224,371 @@
     },
     {
       "group": "reports",
-      "slug": "top-products-sold",
-      "operationId": "getTopProductsSold",
-      "method": "GET",
-      "path": "/reports/top-products-sold",
-      "summary": "GET Get Top Products Sold",
-      "security": [
-        "ApplicationPasswords"
-      ],
-      "deprecated": true
-    },
-    {
-      "group": "reports",
       "slug": "weeks-between-refund",
       "operationId": "getWeeksBetweenRefund",
       "method": "GET",
       "path": "/reports/weeks-between-refund",
       "summary": "GET Get Weeks Between Refund",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "channel-rules",
+      "operationId": "getChannelRules",
+      "method": "GET",
+      "path": "/reports/channel-rules",
+      "summary": "GET Get Channel Rules",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "coupon-overview",
+      "operationId": "getCouponOverview",
+      "method": "GET",
+      "path": "/reports/coupon-overview",
+      "summary": "GET Get Coupon Overview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "coupons",
+      "operationId": "getCoupons",
+      "method": "GET",
+      "path": "/reports/coupons",
+      "summary": "GET Get Coupons",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-insights",
+      "operationId": "getCustomerInsights",
+      "method": "GET",
+      "path": "/reports/customer-insights",
+      "summary": "GET Get Customer Insights",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-overview",
+      "operationId": "getCustomerOverview",
+      "method": "GET",
+      "path": "/reports/customer-overview",
+      "summary": "GET Get Customer Overview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-repeat",
+      "operationId": "getCustomerRepeat",
+      "method": "GET",
+      "path": "/reports/customer-repeat",
+      "summary": "GET Get Customer Repeat Purchases",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-segment-customers",
+      "operationId": "getCustomerSegmentCustomers",
+      "method": "GET",
+      "path": "/reports/customer-segment-customers",
+      "summary": "GET Get Customer Segment Customers",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-segments",
+      "operationId": "getCustomerSegments",
+      "method": "GET",
+      "path": "/reports/customer-segments",
+      "summary": "GET Get Customer Segments",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "customer-value",
+      "operationId": "getCustomerValue",
+      "method": "GET",
+      "path": "/reports/customer-value",
+      "summary": "GET Get Customer Value",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "failed-orders",
+      "operationId": "getFailedOrders",
+      "method": "GET",
+      "path": "/reports/failed-orders",
+      "summary": "GET Get Failed Orders",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "installments",
+      "operationId": "getInstallments",
+      "method": "GET",
+      "path": "/reports/installments",
+      "summary": "GET Get Installments",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "installments-at-risk",
+      "operationId": "getInstallmentsAtRisk",
+      "method": "GET",
+      "path": "/reports/installments/at-risk",
+      "summary": "GET Get Installments at Risk",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "installments-variations",
+      "operationId": "getInstallmentsVariations",
+      "method": "GET",
+      "path": "/reports/installments/variations",
+      "summary": "GET Get Installments by Variation",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "locations",
+      "operationId": "getLocations",
+      "method": "GET",
+      "path": "/reports/locations",
+      "summary": "GET Get Locations",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "order-mix",
+      "operationId": "getOrderMix",
+      "method": "GET",
+      "path": "/reports/order-mix",
+      "summary": "GET Get Order Mix",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "payment-methods",
+      "operationId": "getPaymentMethods",
+      "method": "GET",
+      "path": "/reports/payment-methods",
+      "summary": "GET Get Payment Methods",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "payment-methods-disputes",
+      "operationId": "getPaymentMethodsDisputes",
+      "method": "GET",
+      "path": "/reports/payment-methods/disputes",
+      "summary": "GET Get Payment Method Disputes",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "payment-methods-methods",
+      "operationId": "getPaymentMethodsMethods",
+      "method": "GET",
+      "path": "/reports/payment-methods/methods",
+      "summary": "GET Get Payment Method Types",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison",
+      "operationId": "getProductComparison",
+      "method": "GET",
+      "path": "/reports/product-comparison",
+      "summary": "GET Get Product Comparison",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison-launch",
+      "operationId": "getProductComparisonLaunch",
+      "method": "GET",
+      "path": "/reports/product-comparison-launch",
+      "summary": "GET Get Product Comparison Since Launch",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "product-detail",
+      "operationId": "getProductDetail",
+      "method": "GET",
+      "path": "/reports/product-detail",
+      "summary": "GET Get Product Detail",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "product-sales",
+      "operationId": "getProductSales",
+      "method": "GET",
+      "path": "/reports/product-sales",
+      "summary": "GET Get Product Sales",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "refunds-overview",
+      "operationId": "getRefundsOverview",
+      "method": "GET",
+      "path": "/reports/refunds-overview",
+      "summary": "GET Get Refunds Overview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "retention-snapshots-step",
+      "operationId": "retentionSnapshotStep",
+      "method": "POST",
+      "path": "/reports/retention-snapshots/step",
+      "summary": "POST Retention Snapshot Step",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "save-channel-rules",
+      "operationId": "saveChannelRules",
+      "method": "POST",
+      "path": "/reports/channel-rules",
+      "summary": "POST Save Channel Rules",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "source-channels",
+      "operationId": "getSourceChannels",
+      "method": "GET",
+      "path": "/reports/source-channels",
+      "summary": "GET Get Source Channels",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "subscription-health",
+      "operationId": "getSubscriptionHealth",
+      "method": "GET",
+      "path": "/reports/subscription-health",
+      "summary": "GET Get Subscription Health",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "subscription-rebuys",
+      "operationId": "getSubscriptionRebuys",
+      "method": "GET",
+      "path": "/reports/subscription-rebuys",
+      "summary": "GET Get Subscription Rebuys",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "subscription-variations",
+      "operationId": "getSubscriptionVariations",
+      "method": "GET",
+      "path": "/reports/subscription-variations",
+      "summary": "GET Get Subscription Variations",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "reports",
+      "slug": "subscriptions-overview",
+      "operationId": "getSubscriptionsOverview",
+      "method": "GET",
+      "path": "/reports/subscriptions-overview",
+      "summary": "GET Get Subscriptions Overview",
       "security": [
         "ApplicationPasswords"
       ],
@@ -5251,6 +5371,851 @@
         "ApplicationPasswords"
       ],
       "deprecated": false
+    },
+    {
+      "group": "orders",
+      "slug": "resend-receipt",
+      "operationId": "resend-receipt",
+      "method": "POST",
+      "path": "/orders/{order}/resend-receipt",
+      "summary": "Resend Order Receipt",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "resync-refund",
+      "operationId": "resync-refund",
+      "method": "POST",
+      "path": "/orders/{order_id}/refund/{transaction_id}/resync",
+      "summary": "Resync Refund Status From Gateway",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "list-shipments",
+      "operationId": "list-shipments",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "List Order Shipments",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "quote-shipment",
+      "operationId": "quote-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/quote",
+      "summary": "Quote Shipment Rates",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "create-shipment",
+      "operationId": "create-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "Create Shipment",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "recheck-unconfirmed-shipment",
+      "operationId": "recheck-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/recheck-unconfirmed",
+      "summary": "Recheck Unconfirmed Shipment",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "dismiss-unconfirmed-shipment",
+      "operationId": "dismiss-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/dismiss-unconfirmed",
+      "summary": "Dismiss Unconfirmed Shipment",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "update-shipment",
+      "operationId": "update-shipment",
+      "method": "PUT",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Update Shipment Status",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "delete-shipment",
+      "operationId": "delete-shipment",
+      "method": "DELETE",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Delete Shipment",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "refresh-shipment-tracking",
+      "operationId": "refresh-shipment-tracking",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/refresh-tracking",
+      "summary": "Refresh Shipment Tracking",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "orders",
+      "slug": "get-shipment-label",
+      "operationId": "get-shipment-label",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/label",
+      "summary": "Get Shipment Label",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "customers",
+      "slug": "mark-email-verified",
+      "operationId": "mark-email-verified",
+      "method": "POST",
+      "path": "/customers/{customerId}/mark-email-verified",
+      "summary": "Mark Customer Email Verified",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "save-checkout-field-order",
+      "operationId": "save-checkout-field-order",
+      "method": "POST",
+      "path": "/checkout-fields/save-field-order",
+      "summary": "Save Checkout Field Order",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "test-payment-method-connection",
+      "operationId": "test-payment-method-connection",
+      "method": "POST",
+      "path": "/settings/payment-methods/test-connection",
+      "summary": "Test Payment Method Connection",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "enable-mcp-hub",
+      "operationId": "enable-mcp-hub",
+      "method": "POST",
+      "path": "/settings/mcp/enable-hub",
+      "summary": "Enable FluentHub MCP Server",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "settings",
+      "slug": "get-multi-currency",
+      "operationId": "get-multi-currency",
+      "method": "GET",
+      "path": "/settings/multi-currency",
+      "summary": "Get Multi-Currency Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "save-multi-currency",
+      "operationId": "save-multi-currency",
+      "method": "POST",
+      "path": "/settings/multi-currency",
+      "summary": "Save Multi-Currency Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "get-currency-rates",
+      "operationId": "get-currency-rates",
+      "method": "GET",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Get Currency Exchange Rates",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "save-currency-rates",
+      "operationId": "save-currency-rates",
+      "method": "POST",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Save Currency Exchange Rates",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "add-s3-compatible-storage",
+      "operationId": "add-s3-compatible-storage",
+      "method": "POST",
+      "path": "/settings/storage-drivers/s3-compatible",
+      "summary": "Add S3-Compatible Storage Provider",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "settings",
+      "slug": "delete-s3-compatible-storage",
+      "operationId": "delete-s3-compatible-storage",
+      "method": "DELETE",
+      "path": "/settings/storage-drivers/s3-compatible/{id}",
+      "summary": "Delete S3-Compatible Storage Provider",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "shipping",
+      "slug": "list-carriers",
+      "operationId": "list-carriers",
+      "method": "GET",
+      "path": "/shipping/carriers",
+      "summary": "List Shipping Carriers",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "update-carrier-settings",
+      "operationId": "update-carrier-settings",
+      "method": "PUT",
+      "path": "/shipping/carriers/{slug}/settings",
+      "summary": "Update Shipping Carrier Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "run-carrier-action",
+      "operationId": "run-carrier-action",
+      "method": "POST",
+      "path": "/shipping/carriers/{slug}/actions/{carrier_action}",
+      "summary": "Run Shipping Carrier Action",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "shipping",
+      "slug": "get-carrier-options",
+      "operationId": "get-carrier-options",
+      "method": "GET",
+      "path": "/shipping/carrier-options",
+      "summary": "Get Carrier Options For Shipments",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "list-reviews",
+      "operationId": "list-reviews",
+      "method": "GET",
+      "path": "/reviews",
+      "summary": "List Product Reviews",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "create-review",
+      "operationId": "create-review",
+      "method": "POST",
+      "path": "/reviews",
+      "summary": "Create Product Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "get-review-stats",
+      "operationId": "get-review-stats",
+      "method": "GET",
+      "path": "/reviews/stats",
+      "summary": "Get Review Stats",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "get-review",
+      "operationId": "get-review",
+      "method": "GET",
+      "path": "/reviews/{id}",
+      "summary": "Get Product Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "update-review",
+      "operationId": "update-review",
+      "method": "PUT",
+      "path": "/reviews/{id}",
+      "summary": "Update Product Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "delete-review",
+      "operationId": "delete-review",
+      "method": "DELETE",
+      "path": "/reviews/{id}",
+      "summary": "Delete Product Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "bulk-review-action",
+      "operationId": "bulk-review-action",
+      "method": "POST",
+      "path": "/reviews/bulk-action",
+      "summary": "Bulk Review Action",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "reply-to-review",
+      "operationId": "reply-to-review",
+      "method": "POST",
+      "path": "/reviews/{id}/reply",
+      "summary": "Reply To Product Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "delete-review-reply",
+      "operationId": "delete-review-reply",
+      "method": "DELETE",
+      "path": "/reviews/{reviewId}/replies/{replyId}",
+      "summary": "Delete Review Reply",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "products",
+      "slug": "bulk-reply-to-reviews",
+      "operationId": "bulk-reply-to-reviews",
+      "method": "POST",
+      "path": "/reviews/bulk-reply",
+      "summary": "Bulk Reply To Reviews",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "coupons",
+      "slug": "list-pricing-rules",
+      "operationId": "list-pricing-rules",
+      "method": "GET",
+      "path": "/pricing_rules",
+      "summary": "List Pricing Rules",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "create-pricing-rule",
+      "operationId": "create-pricing-rule",
+      "method": "POST",
+      "path": "/pricing_rules",
+      "summary": "Create Pricing Rule",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "get-pricing-rule",
+      "operationId": "get-pricing-rule",
+      "method": "GET",
+      "path": "/pricing_rules/{id}",
+      "summary": "Get Pricing Rule",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "update-pricing-rule",
+      "operationId": "update-pricing-rule",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}",
+      "summary": "Update Pricing Rule",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "delete-pricing-rule",
+      "operationId": "delete-pricing-rule",
+      "method": "DELETE",
+      "path": "/pricing_rules/{id}",
+      "summary": "Delete Pricing Rule",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "coupons",
+      "slug": "update-pricing-rule-status",
+      "operationId": "update-pricing-rule-status",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}/status",
+      "summary": "Update Pricing Rule Status",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-product-reviews",
+      "operationId": "list-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/{postId}",
+      "summary": "List Published Reviews For A Product",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "get-product-rating-summary",
+      "operationId": "get-product-rating-summary",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/summary",
+      "summary": "Get Product Rating Summary",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-all-product-reviews",
+      "operationId": "list-all-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/all",
+      "summary": "List Published Reviews Across Products",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "list-review-replies",
+      "operationId": "list-review-replies",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/replies",
+      "summary": "List Review Replies",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "get-review-modal",
+      "operationId": "get-review-modal",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/modal",
+      "summary": "Get Review Modal View",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "submit-review",
+      "operationId": "submit-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}",
+      "summary": "Submit A Review As The Current User",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "update-own-review",
+      "operationId": "update-own-review",
+      "method": "PUT",
+      "path": "/public/reviews/{postId}/{reviewId}",
+      "summary": "Update The Current User's Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "public-shop",
+      "slug": "vote-review",
+      "operationId": "vote-review",
+      "method": "POST",
+      "path": "/public/reviews/vote/{reviewId}",
+      "summary": "Vote On A Review",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "public-shop",
+      "slug": "reply-to-own-review",
+      "operationId": "reply-to-own-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}/{reviewId}/reply",
+      "summary": "Reply On A Review Thread",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "customer-profile",
+      "slug": "list-my-reviews",
+      "operationId": "list-my-reviews",
+      "method": "GET",
+      "path": "/customer-profile/reviews",
+      "summary": "List The Current Customer's Reviews",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "customer-profile",
+      "slug": "get-review-submission-form",
+      "operationId": "get-review-submission-form",
+      "method": "GET",
+      "path": "/customer-profile/reviews/submission-form",
+      "summary": "Get Review Submission Form",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "FluentCart 2.3.5 source"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "get-order-bump-settings",
+      "operationId": "get-order-bump-settings",
+      "method": "GET",
+      "path": "/order_bump/settings",
+      "summary": "Get Order Bump Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "save-order-bump-settings",
+      "operationId": "save-order-bump-settings",
+      "method": "POST",
+      "path": "/order_bump/settings",
+      "summary": "Save Order Bump Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "create-order-bump-template",
+      "operationId": "create-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates",
+      "summary": "Create Order Bump Template",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "get-order-bump-template",
+      "operationId": "get-order-bump-template",
+      "method": "GET",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Get Order Bump Template",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "update-order-bump-template",
+      "operationId": "update-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Update Order Bump Template",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "delete-order-bump-template",
+      "operationId": "delete-order-bump-template",
+      "method": "DELETE",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Delete Order Bump Template",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "reset-order-bump-template",
+      "operationId": "reset-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}/reset",
+      "summary": "Reset Order Bump Template",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "order-bumps",
+      "slug": "update-order-bump-status",
+      "operationId": "update-order-bump-status",
+      "method": "PUT",
+      "path": "/order_bump/{id}/status",
+      "summary": "Update Order Bump Status",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "inventory",
+      "slug": "list-inventory-variants",
+      "operationId": "list-inventory-variants",
+      "method": "GET",
+      "path": "/inventory/variants",
+      "summary": "List Inventory Variants",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "data-export",
+      "slug": "get-accounting-export-schema",
+      "operationId": "get-accounting-export-schema",
+      "method": "GET",
+      "path": "/data-export/accounting/schema",
+      "summary": "Get Accounting Export Schema",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "data-export",
+      "slug": "export-accounting-batch",
+      "operationId": "export-accounting-batch",
+      "method": "POST",
+      "path": "/data-export/accounting/batch",
+      "summary": "Export Accounting Batch",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison-subscriptions",
+      "operationId": "product-comparison-subscriptions",
+      "method": "GET",
+      "path": "/reports/product-comparison-subscriptions",
+      "summary": "Product Comparison: Subscriptions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
+    },
+    {
+      "group": "reports",
+      "slug": "product-comparison-overlap",
+      "operationId": "product-comparison-overlap",
+      "method": "GET",
+      "path": "/reports/product-comparison-overlap",
+      "summary": "Product Comparison: Customer Overlap",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false,
+      "source": "live route index (FluentCart Pro; route-named, body not documented)"
     }
   ]
 }

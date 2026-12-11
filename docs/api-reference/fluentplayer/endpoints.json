@@ -1,0 +1,1942 @@
+{
+  "product": "fluentplayer",
+  "source": "live REST route index (GET /wp-json/fluent-affiliate/v2, free + Pro), named from the free plugin route file (FluentPlayer 1.5.0); FluentPlayer publishes no REST reference",
+  "scraped": "2026-12-11",
+  "baseUrl": "https://{website}/wp-json/fluent-player/v2",
+  "namespace": "fluent-player/v2",
+  "count": 161,
+  "endpoints": [
+    {
+      "group": "media",
+      "slug": "list-media",
+      "operationId": "listMedia",
+      "method": "GET",
+      "path": "/media",
+      "summary": "GET List Media",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "create-media",
+      "operationId": "createMedia",
+      "method": "POST",
+      "path": "/media",
+      "summary": "POST Create Media (a video or audio item from a URL or provider)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "get-media-metadata",
+      "operationId": "getMediaMetadata",
+      "method": "GET",
+      "path": "/media/metadata",
+      "summary": "GET Get Media Metadata (provider details for a URL)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "get-media-page-builder-preview",
+      "operationId": "getMediaPageBuilderPreview",
+      "method": "GET",
+      "path": "/media/page-builder-preview",
+      "summary": "GET Get Media Page-Builder Preview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "get-playlist-page-builder-preview",
+      "operationId": "getPlaylistPageBuilderPreview",
+      "method": "GET",
+      "path": "/media/playlist-page-builder-preview",
+      "summary": "GET Get Playlist Page-Builder Preview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "search-media",
+      "operationId": "searchMedia",
+      "method": "GET",
+      "path": "/media/search",
+      "summary": "GET Search Media",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "bulk-action-media",
+      "operationId": "bulkActionMedia",
+      "method": "POST",
+      "path": "/media/do-bulk-action",
+      "summary": "POST Bulk Action on Media (trash, restore, delete, tag)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "list-media-tags",
+      "operationId": "listMediaTags",
+      "method": "GET",
+      "path": "/media/tags",
+      "summary": "GET List Media Tags",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "create-media-tag",
+      "operationId": "createMediaTag",
+      "method": "POST",
+      "path": "/media/tags",
+      "summary": "POST Create Media Tag",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "rename-media-tag",
+      "operationId": "renameMediaTag",
+      "method": "PUT",
+      "path": "/media/tags",
+      "summary": "PUT Rename Media Tag",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "delete-media-tag",
+      "operationId": "deleteMediaTag",
+      "method": "DELETE",
+      "path": "/media/tags",
+      "summary": "DELETE Delete Media Tag",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "get-media",
+      "operationId": "getMedia",
+      "method": "GET",
+      "path": "/media/{id}",
+      "summary": "GET Get Media",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "update-media",
+      "operationId": "updateMedia",
+      "method": "PUT",
+      "path": "/media/{id}",
+      "summary": "PUT Update Media (title, source, player settings, layers)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "delete-media",
+      "operationId": "deleteMedia",
+      "method": "DELETE",
+      "path": "/media/{id}",
+      "summary": "DELETE Move Media to Trash",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "restore-media",
+      "operationId": "restoreMedia",
+      "method": "PUT",
+      "path": "/media/{id}/restore",
+      "summary": "PUT Restore Media from Trash",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "force-delete-media",
+      "operationId": "forceDeleteMedia",
+      "method": "DELETE",
+      "path": "/media/{id}/force",
+      "summary": "DELETE Permanently Delete Media",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "upload-media-subtitle",
+      "operationId": "uploadMediaSubtitle",
+      "method": "POST",
+      "path": "/media/{id}/subtitles",
+      "summary": "POST Add a Subtitle Track to Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "delete-media-subtitle",
+      "operationId": "deleteMediaSubtitle",
+      "method": "DELETE",
+      "path": "/media/{id}/subtitles/{subtitleId}",
+      "summary": "DELETE Delete a Subtitle Track (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "list-youtube-captions",
+      "operationId": "listYoutubeCaptions",
+      "method": "GET",
+      "path": "/media/{id}/youtube-captions",
+      "summary": "GET List YouTube Captions for Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "import-youtube-captions",
+      "operationId": "importYoutubeCaptions",
+      "method": "POST",
+      "path": "/media/{id}/youtube-captions",
+      "summary": "POST Import YouTube Captions into Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "list-vimeo-captions",
+      "operationId": "listVimeoCaptions",
+      "method": "GET",
+      "path": "/media/{id}/vimeo-captions",
+      "summary": "GET List Vimeo Captions for Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "import-vimeo-captions",
+      "operationId": "importVimeoCaptions",
+      "method": "POST",
+      "path": "/media/{id}/vimeo-captions",
+      "summary": "POST Import Vimeo Captions into Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "generate-youtube-storyboard",
+      "operationId": "generateYoutubeStoryboard",
+      "method": "POST",
+      "path": "/media/{id}/youtube-storyboard",
+      "summary": "POST Generate YouTube Storyboard Thumbnails for Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "update-media-timed-content",
+      "operationId": "updateMediaTimedContent",
+      "method": "PUT",
+      "path": "/media/{id}/timed-content",
+      "summary": "PUT Update Media Timed Content (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "media",
+      "slug": "duplicate-media",
+      "operationId": "duplicateMedia",
+      "method": "POST",
+      "path": "/media/{id}/duplicate",
+      "summary": "POST Duplicate Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "list-playlists",
+      "operationId": "listPlaylists",
+      "method": "GET",
+      "path": "/playlist",
+      "summary": "GET List Playlists (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "create-playlist",
+      "operationId": "createPlaylist",
+      "method": "POST",
+      "path": "/playlist",
+      "summary": "POST Create Playlist (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "bulk-action-playlists",
+      "operationId": "bulkActionPlaylists",
+      "method": "POST",
+      "path": "/playlist/do-bulk-action",
+      "summary": "POST Bulk Action on Playlists (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "get-playlist",
+      "operationId": "getPlaylist",
+      "method": "GET",
+      "path": "/playlist/{id}",
+      "summary": "GET Get Playlist (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "update-playlist",
+      "operationId": "updatePlaylist",
+      "method": "PUT",
+      "path": "/playlist/{id}",
+      "summary": "PUT Update Playlist (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "delete-playlist",
+      "operationId": "deletePlaylist",
+      "method": "DELETE",
+      "path": "/playlist/{id}",
+      "summary": "DELETE Move Playlist to Trash (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "duplicate-playlist",
+      "operationId": "duplicatePlaylist",
+      "method": "POST",
+      "path": "/playlist/{id}/duplicate",
+      "summary": "POST Duplicate Playlist (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "restore-playlist",
+      "operationId": "restorePlaylist",
+      "method": "PUT",
+      "path": "/playlist/{id}/restore",
+      "summary": "PUT Restore Playlist from Trash (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "playlists",
+      "slug": "force-delete-playlist",
+      "operationId": "forceDeletePlaylist",
+      "method": "DELETE",
+      "path": "/playlist/{id}/force",
+      "summary": "DELETE Permanently Delete Playlist (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "presets",
+      "slug": "list-presets",
+      "operationId": "listPresets",
+      "method": "GET",
+      "path": "/presets",
+      "summary": "GET List Player Presets",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "presets",
+      "slug": "create-preset",
+      "operationId": "createPreset",
+      "method": "POST",
+      "path": "/presets",
+      "summary": "POST Create Player Preset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "presets",
+      "slug": "get-preset",
+      "operationId": "getPreset",
+      "method": "GET",
+      "path": "/presets/{slug}",
+      "summary": "GET Get Player Preset",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "presets",
+      "slug": "update-preset",
+      "operationId": "updatePreset",
+      "method": "PUT",
+      "path": "/presets/{slug}",
+      "summary": "PUT Update Player Preset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "presets",
+      "slug": "delete-preset",
+      "operationId": "deletePreset",
+      "method": "DELETE",
+      "path": "/presets/{slug}",
+      "summary": "DELETE Delete Player Preset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-stats",
+      "operationId": "getStats",
+      "method": "GET",
+      "path": "/analytics/stats",
+      "summary": "GET Get Overall Viewing Stats (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-top-videos",
+      "operationId": "getTopVideos",
+      "method": "GET",
+      "path": "/analytics/top-videos",
+      "summary": "GET Get Top Videos (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-top-users",
+      "operationId": "getTopUsers",
+      "method": "GET",
+      "path": "/analytics/top-users",
+      "summary": "GET Get Top Viewers (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-location-breakdown",
+      "operationId": "getLocationBreakdown",
+      "method": "GET",
+      "path": "/analytics/location-breakdown",
+      "summary": "GET Get Viewer Location Breakdown (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-new-returning-viewers",
+      "operationId": "getNewReturningViewers",
+      "method": "GET",
+      "path": "/analytics/new-returning-viewers",
+      "summary": "GET Get New vs Returning Viewers (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-performance-over-time",
+      "operationId": "getPerformanceOverTime",
+      "method": "GET",
+      "path": "/analytics/performance-over-time",
+      "summary": "GET Get Performance Over Time, All Media (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-scoped-performance-over-time",
+      "operationId": "getScopedPerformanceOverTime",
+      "method": "GET",
+      "path": "/analytics/performance-over-time/{scope}",
+      "summary": "GET Get Performance Over Time for a Scope (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-item-performance-over-time",
+      "operationId": "getItemPerformanceOverTime",
+      "method": "GET",
+      "path": "/analytics/performance-over-time/{scope}/{id}",
+      "summary": "GET Get Performance Over Time for One Video or User (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-retention",
+      "operationId": "getRetention",
+      "method": "GET",
+      "path": "/analytics/retention",
+      "summary": "GET Get Audience Retention (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-devices",
+      "operationId": "getDevices",
+      "method": "GET",
+      "path": "/analytics/devices",
+      "summary": "GET Get Device Breakdown (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-video-stats",
+      "operationId": "getVideoStats",
+      "method": "GET",
+      "path": "/analytics/video/{id}/stats",
+      "summary": "GET Get One Video's Stats (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-video-retention",
+      "operationId": "getVideoRetention",
+      "method": "GET",
+      "path": "/analytics/video/{id}/retention",
+      "summary": "GET Get One Video's Retention (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-video-devices",
+      "operationId": "getVideoDevices",
+      "method": "GET",
+      "path": "/analytics/video/{id}/devices",
+      "summary": "GET Get One Video's Devices (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-video-location-breakdown",
+      "operationId": "getVideoLocationBreakdown",
+      "method": "GET",
+      "path": "/analytics/video/{id}/location-breakdown",
+      "summary": "GET Get One Video's Viewer Locations (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-video-top-users",
+      "operationId": "getVideoTopUsers",
+      "method": "GET",
+      "path": "/analytics/video/{id}/top-users",
+      "summary": "GET Get One Video's Top Viewers (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-user",
+      "operationId": "getUser",
+      "method": "GET",
+      "path": "/analytics/user/{id}",
+      "summary": "GET Get One Viewer (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-user-stats",
+      "operationId": "getUserStats",
+      "method": "GET",
+      "path": "/analytics/user/{id}/stats",
+      "summary": "GET Get One Viewer's Stats (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-user-top-videos",
+      "operationId": "getUserTopVideos",
+      "method": "GET",
+      "path": "/analytics/user/{id}/top-videos",
+      "summary": "GET Get One Viewer's Top Videos (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "analytics",
+      "slug": "get-user-retention",
+      "operationId": "getUserRetention",
+      "method": "GET",
+      "path": "/analytics/user/{id}/retention",
+      "summary": "GET Get One Viewer's Retention (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "get-settings",
+      "operationId": "getSettings",
+      "method": "GET",
+      "path": "/settings",
+      "summary": "GET Get Player Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "update-settings",
+      "operationId": "updateSettings",
+      "method": "PUT",
+      "path": "/settings",
+      "summary": "PUT Update Player Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "reset-settings",
+      "operationId": "resetSettings",
+      "method": "POST",
+      "path": "/settings/reset",
+      "summary": "POST Reset Player Settings to Defaults",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "list-smartcodes",
+      "operationId": "listSmartcodes",
+      "method": "GET",
+      "path": "/smartcodes",
+      "summary": "GET List Smartcodes",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "get-youtube-channel-info",
+      "operationId": "getYoutubeChannelInfo",
+      "method": "GET",
+      "path": "/youtube/channel-info",
+      "summary": "GET Get Connected YouTube Channel Info",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "list-integrations",
+      "operationId": "listIntegrations",
+      "method": "GET",
+      "path": "/integrations",
+      "summary": "GET List Integrations",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "get-integration-fields",
+      "operationId": "getIntegrationFields",
+      "method": "GET",
+      "path": "/integrations/fields",
+      "summary": "GET Get Integration Settings Fields",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "save-integration-settings",
+      "operationId": "saveIntegrationSettings",
+      "method": "POST",
+      "path": "/integrations/{integration}",
+      "summary": "POST Save Integration Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "test-integration-connection",
+      "operationId": "testIntegrationConnection",
+      "method": "POST",
+      "path": "/integrations/{integration}/test-connection",
+      "summary": "POST Test an Integration Connection",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "get-email-providers",
+      "operationId": "getEmailProviders",
+      "method": "GET",
+      "path": "/email-providers",
+      "summary": "GET Get Email Provider Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "save-email-provider",
+      "operationId": "saveEmailProvider",
+      "method": "POST",
+      "path": "/email-providers",
+      "summary": "POST Save Email Provider Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "export-emails",
+      "operationId": "exportEmails",
+      "method": "GET",
+      "path": "/email-providers/export-emails",
+      "summary": "GET Export Captured Emails",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "get-email-provider-resource",
+      "operationId": "getEmailProviderResource",
+      "method": "GET",
+      "path": "/email-providers/{provider}/{resource}",
+      "summary": "GET Get an Email Provider Resource (lists, tags, …)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "integrations",
+      "slug": "validate-email-provider-field",
+      "operationId": "validateEmailProviderField",
+      "method": "POST",
+      "path": "/email-providers/{provider}/validate-field/{field}",
+      "summary": "POST Validate an Email Provider Field",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "list-layer-forms",
+      "operationId": "listLayerForms",
+      "method": "GET",
+      "path": "/layer/forms/{type}",
+      "summary": "GET List Forms Available for a Layer",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "get-layer-form-preview",
+      "operationId": "getLayerFormPreview",
+      "method": "GET",
+      "path": "/layer/form-preview",
+      "summary": "GET Get Layer Form Preview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "get-layer-shortcode-preview",
+      "operationId": "getLayerShortcodePreview",
+      "method": "GET",
+      "path": "/layer/shortcode-preview",
+      "summary": "GET Get Layer Shortcode Preview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "list-layer-fluentcart-products",
+      "operationId": "listLayerFluentcartProducts",
+      "method": "GET",
+      "path": "/layer/fluentcart/products",
+      "summary": "GET List FluentCart Products for a Layer",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "list-layer-fluentcart-coupons",
+      "operationId": "listLayerFluentcartCoupons",
+      "method": "GET",
+      "path": "/layer/fluentcart/coupons",
+      "summary": "GET List FluentCart Coupons for a Layer",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "layers",
+      "slug": "get-layer-fluentcart-preview",
+      "operationId": "getLayerFluentcartPreview",
+      "method": "GET",
+      "path": "/layer/fluentcart/preview",
+      "summary": "GET Get FluentCart Layer Preview",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "get-mcp-status",
+      "operationId": "getMcpStatus",
+      "method": "GET",
+      "path": "/mcp/status",
+      "summary": "GET Get the Plugin's Own MCP Status",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "toggle-mcp",
+      "operationId": "toggleMcp",
+      "method": "POST",
+      "path": "/mcp/toggle",
+      "summary": "POST Turn the Plugin's Own MCP Server On or Off",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "install-mcp-adapter",
+      "operationId": "installMcpAdapter",
+      "method": "POST",
+      "path": "/mcp/install-adapter",
+      "summary": "POST Install the MCP Adapter Plugin",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "get-mcp-config-snippets",
+      "operationId": "getMcpConfigSnippets",
+      "method": "GET",
+      "path": "/mcp/config-snippets",
+      "summary": "GET Get MCP Client Config Snippets",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "get-mcp-activity",
+      "operationId": "getMcpActivity",
+      "method": "GET",
+      "path": "/mcp/activity",
+      "summary": "GET Get the Plugin's MCP Activity Log",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "get-license",
+      "operationId": "getLicense",
+      "method": "GET",
+      "path": "/settings/license",
+      "summary": "GET Get License Status (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "save-license",
+      "operationId": "saveLicense",
+      "method": "POST",
+      "path": "/settings/license",
+      "summary": "POST Activate a License Key (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "admin",
+      "slug": "deactivate-license",
+      "operationId": "deactivateLicense",
+      "method": "DELETE",
+      "path": "/settings/license",
+      "summary": "DELETE Deactivate the License (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "list-sources",
+      "operationId": "listSources",
+      "method": "GET",
+      "path": "/migration/sources",
+      "summary": "GET List Migration Sources",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "detect-sources",
+      "operationId": "detectSources",
+      "method": "GET",
+      "path": "/migration/detect",
+      "summary": "GET Detect Installed Video Players to Migrate From",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "scan-source",
+      "operationId": "scanSource",
+      "method": "GET",
+      "path": "/migration/scan",
+      "summary": "GET Scan a Source for Items to Migrate",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-presets",
+      "operationId": "migratePresets",
+      "method": "POST",
+      "path": "/migration/presets",
+      "summary": "POST Migrate Presets",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-settings",
+      "operationId": "migrateSettings",
+      "method": "POST",
+      "path": "/migration/settings",
+      "summary": "POST Migrate Settings",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-media",
+      "operationId": "migrateMedia",
+      "method": "POST",
+      "path": "/migration/media",
+      "summary": "POST Migrate Media",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-playlists",
+      "operationId": "migratePlaylists",
+      "method": "POST",
+      "path": "/migration/playlists",
+      "summary": "POST Migrate Playlists",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-visits",
+      "operationId": "migrateVisits",
+      "method": "POST",
+      "path": "/migration/visits",
+      "summary": "POST Migrate Visits",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "migrate-email-submissions",
+      "operationId": "migrateEmailSubmissions",
+      "method": "POST",
+      "path": "/migration/email-submissions",
+      "summary": "POST Migrate Email Submissions",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "rewrite-content",
+      "operationId": "rewriteContent",
+      "method": "POST",
+      "path": "/migration/content-rewrite",
+      "summary": "POST Rewrite Post Content to FluentPlayer Shortcodes and Blocks",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "migration",
+      "slug": "reset-migration",
+      "operationId": "resetMigration",
+      "method": "POST",
+      "path": "/migration/reset",
+      "summary": "POST Reset Migration (remove migrated items)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "list-bunny-stream-libraries",
+      "operationId": "listBunnyStreamLibraries",
+      "method": "GET",
+      "path": "/bunny/stream/libraries",
+      "summary": "GET List Bunny Stream Libraries (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "list-bunny-stream-videos",
+      "operationId": "listBunnyStreamVideos",
+      "method": "GET",
+      "path": "/bunny/stream/videos",
+      "summary": "GET List Bunny Stream Videos (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "create-bunny-stream-video",
+      "operationId": "createBunnyStreamVideo",
+      "method": "POST",
+      "path": "/bunny/stream/videos",
+      "summary": "POST Create Bunny Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "upload-bunny-stream-video",
+      "operationId": "uploadBunnyStreamVideo",
+      "method": "POST",
+      "path": "/bunny/stream/videos/upload",
+      "summary": "POST Upload Bunny Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "list-bunny-stream-collections",
+      "operationId": "listBunnyStreamCollections",
+      "method": "GET",
+      "path": "/bunny/stream/collections",
+      "summary": "GET List Bunny Stream Collections (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "create-bunny-stream-collection",
+      "operationId": "createBunnyStreamCollection",
+      "method": "POST",
+      "path": "/bunny/stream/collections",
+      "summary": "POST Create Bunny Stream Collection (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "update-bunny-stream-video",
+      "operationId": "updateBunnyStreamVideo",
+      "method": "PUT",
+      "path": "/bunny/stream/videos/{id}",
+      "summary": "PUT Update Bunny Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "delete-bunny-stream-video",
+      "operationId": "deleteBunnyStreamVideo",
+      "method": "DELETE",
+      "path": "/bunny/stream/videos/{id}",
+      "summary": "DELETE Delete Bunny Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "update-bunny-stream-collection",
+      "operationId": "updateBunnyStreamCollection",
+      "method": "PUT",
+      "path": "/bunny/stream/collections/{id}",
+      "summary": "PUT Update Bunny Stream Collection (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "delete-bunny-stream-collection",
+      "operationId": "deleteBunnyStreamCollection",
+      "method": "DELETE",
+      "path": "/bunny/stream/collections/{id}",
+      "summary": "DELETE Delete Bunny Stream Collection (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "list-bunny-storage-zones",
+      "operationId": "listBunnyStorageZones",
+      "method": "GET",
+      "path": "/bunny/storage/zones",
+      "summary": "GET List Bunny Storage Zones (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "list-bunny-storage-videos",
+      "operationId": "listBunnyStorageVideos",
+      "method": "GET",
+      "path": "/bunny/storage/videos",
+      "summary": "GET List Bunny Storage Videos (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "upload-bunny-storage-video",
+      "operationId": "uploadBunnyStorageVideo",
+      "method": "POST",
+      "path": "/bunny/storage/videos/upload",
+      "summary": "POST Upload Video to Bunny Storage (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "get-bunny-storage-video",
+      "operationId": "getBunnyStorageVideo",
+      "method": "GET",
+      "path": "/bunny/storage/video",
+      "summary": "GET Get Bunny Storage Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "create-bunny-storage-directory",
+      "operationId": "createBunnyStorageDirectory",
+      "method": "POST",
+      "path": "/bunny/storage/directories",
+      "summary": "POST Create Bunny Storage Directory (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "delete-bunny-storage-video",
+      "operationId": "deleteBunnyStorageVideo",
+      "method": "DELETE",
+      "path": "/bunny/storage/videos/delete",
+      "summary": "DELETE Delete Bunny Storage Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "bunny",
+      "slug": "get-bunny-storage-stream",
+      "operationId": "getBunnyStorageStream",
+      "method": "GET",
+      "path": "/bunny/storage/stream",
+      "summary": "GET Get Bunny Storage Stream URL (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "upload-r2-object",
+      "operationId": "uploadR2Object",
+      "method": "POST",
+      "path": "/r2/upload",
+      "summary": "POST Upload to Cloudflare R2 (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "list-r2-objects",
+      "operationId": "listR2Objects",
+      "method": "GET",
+      "path": "/r2/objects",
+      "summary": "GET List Cloudflare R2 Objects (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "create-r2-folder",
+      "operationId": "createR2Folder",
+      "method": "POST",
+      "path": "/r2/folder",
+      "summary": "POST Create Cloudflare R2 Folder (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "delete-r2-folder",
+      "operationId": "deleteR2Folder",
+      "method": "DELETE",
+      "path": "/r2/folder",
+      "summary": "DELETE Delete Cloudflare R2 Folder (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "rename-r2-folder",
+      "operationId": "renameR2Folder",
+      "method": "POST",
+      "path": "/r2/folder/rename",
+      "summary": "POST Rename Cloudflare R2 Folder (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "r2",
+      "slug": "delete-r2-object",
+      "operationId": "deleteR2Object",
+      "method": "DELETE",
+      "path": "/r2/object",
+      "summary": "DELETE Delete Cloudflare R2 Object (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "create-cloudflare-stream-upload-url",
+      "operationId": "createCloudflareStreamUploadUrl",
+      "method": "POST",
+      "path": "/cloudflare-stream/uploads",
+      "summary": "POST Create a Cloudflare Stream Direct-Upload URL (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "upload-cloudflare-stream-video",
+      "operationId": "uploadCloudflareStreamVideo",
+      "method": "POST",
+      "path": "/cloudflare-stream/upload",
+      "summary": "POST Upload Video to Cloudflare Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "list-cloudflare-stream-videos",
+      "operationId": "listCloudflareStreamVideos",
+      "method": "GET",
+      "path": "/cloudflare-stream/videos",
+      "summary": "GET List Cloudflare Stream Videos (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "get-cloudflare-stream-video",
+      "operationId": "getCloudflareStreamVideo",
+      "method": "GET",
+      "path": "/cloudflare-stream/videos/{id}",
+      "summary": "GET Get Cloudflare Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "delete-cloudflare-stream-video",
+      "operationId": "deleteCloudflareStreamVideo",
+      "method": "DELETE",
+      "path": "/cloudflare-stream/videos/{id}",
+      "summary": "DELETE Delete Cloudflare Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "cloudflare-stream",
+      "slug": "rename-cloudflare-stream-video",
+      "operationId": "renameCloudflareStreamVideo",
+      "method": "POST",
+      "path": "/cloudflare-stream/videos/{id}/rename",
+      "summary": "POST Rename Cloudflare Stream Video (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "list-mux-assets",
+      "operationId": "listMuxAssets",
+      "method": "GET",
+      "path": "/mux/assets",
+      "summary": "GET List Mux Assets (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-asset",
+      "operationId": "createMuxAsset",
+      "method": "POST",
+      "path": "/mux/assets",
+      "summary": "POST Create Mux Asset from a URL (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "get-mux-asset",
+      "operationId": "getMuxAsset",
+      "method": "GET",
+      "path": "/mux/assets/{id}",
+      "summary": "GET Get Mux Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "update-mux-asset",
+      "operationId": "updateMuxAsset",
+      "method": "PUT",
+      "path": "/mux/assets/{id}",
+      "summary": "PUT Update Mux Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "delete-mux-asset",
+      "operationId": "deleteMuxAsset",
+      "method": "DELETE",
+      "path": "/mux/assets/{id}",
+      "summary": "DELETE Delete Mux Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-upload",
+      "operationId": "createMuxUpload",
+      "method": "POST",
+      "path": "/mux/uploads",
+      "summary": "POST Create a Mux Direct Upload (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-upload-from-attachment",
+      "operationId": "createMuxUploadFromAttachment",
+      "method": "POST",
+      "path": "/mux/uploads/from-attachment",
+      "summary": "POST Send a Media Library Attachment to Mux (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "get-mux-upload",
+      "operationId": "getMuxUpload",
+      "method": "GET",
+      "path": "/mux/uploads/{id}",
+      "summary": "GET Get Mux Upload Status (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-asset-track",
+      "operationId": "createMuxAssetTrack",
+      "method": "POST",
+      "path": "/mux/assets/{id}/tracks",
+      "summary": "POST Add a Text or Audio Track to a Mux Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "generate-mux-track-subtitles",
+      "operationId": "generateMuxTrackSubtitles",
+      "method": "POST",
+      "path": "/mux/assets/{assetId}/tracks/{trackId}/generate-subtitles",
+      "summary": "POST Generate Subtitles for a Mux Track (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "delete-mux-asset-track",
+      "operationId": "deleteMuxAssetTrack",
+      "method": "DELETE",
+      "path": "/mux/assets/{assetId}/tracks/{trackId}",
+      "summary": "DELETE Delete a Mux Asset Track (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "list-mux-asset-captions",
+      "operationId": "listMuxAssetCaptions",
+      "method": "GET",
+      "path": "/mux/assets/{id}/captions",
+      "summary": "GET List Mux Asset Captions (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "update-mux-asset-mp4-support",
+      "operationId": "updateMuxAssetMp4Support",
+      "method": "PUT",
+      "path": "/mux/assets/{id}/mp4-support",
+      "summary": "PUT Set Mux Asset MP4 Support (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "list-mux-live-streams",
+      "operationId": "listMuxLiveStreams",
+      "method": "GET",
+      "path": "/mux/live-streams",
+      "summary": "GET List Mux Live Streams (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-live-stream",
+      "operationId": "createMuxLiveStream",
+      "method": "POST",
+      "path": "/mux/live-streams",
+      "summary": "POST Create Mux Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "get-mux-live-stream",
+      "operationId": "getMuxLiveStream",
+      "method": "GET",
+      "path": "/mux/live-streams/{id}",
+      "summary": "GET Get Mux Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "delete-mux-live-stream",
+      "operationId": "deleteMuxLiveStream",
+      "method": "DELETE",
+      "path": "/mux/live-streams/{id}",
+      "summary": "DELETE Delete Mux Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "reset-mux-live-stream-key",
+      "operationId": "resetMuxLiveStreamKey",
+      "method": "POST",
+      "path": "/mux/live-streams/{id}/reset-stream-key",
+      "summary": "POST Reset a Mux Live Stream Key (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "get-mux-delivery-usage",
+      "operationId": "getMuxDeliveryUsage",
+      "method": "GET",
+      "path": "/mux/delivery-usage",
+      "summary": "GET Get Mux Delivery Usage (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "generate-mux-signing-key",
+      "operationId": "generateMuxSigningKey",
+      "method": "POST",
+      "path": "/mux/signing-keys/generate",
+      "summary": "POST Generate a Mux Signing Key (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "list-mux-signing-keys",
+      "operationId": "listMuxSigningKeys",
+      "method": "GET",
+      "path": "/mux/signing-keys",
+      "summary": "GET List Mux Signing Keys (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "save-mux-signing-key",
+      "operationId": "saveMuxSigningKey",
+      "method": "POST",
+      "path": "/mux/signing-keys",
+      "summary": "POST Save a Mux Signing Key (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "delete-mux-signing-key",
+      "operationId": "deleteMuxSigningKey",
+      "method": "DELETE",
+      "path": "/mux/signing-keys/{id}",
+      "summary": "DELETE Delete a Mux Signing Key (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "list-mux-playback-restrictions",
+      "operationId": "listMuxPlaybackRestrictions",
+      "method": "GET",
+      "path": "/mux/playback-restrictions",
+      "summary": "GET List Mux Playback Restrictions (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "create-mux-playback-restriction",
+      "operationId": "createMuxPlaybackRestriction",
+      "method": "POST",
+      "path": "/mux/playback-restrictions",
+      "summary": "POST Create a Mux Playback Restriction (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "mux",
+      "slug": "delete-mux-playback-restriction",
+      "operationId": "deleteMuxPlaybackRestriction",
+      "method": "DELETE",
+      "path": "/mux/playback-restrictions/{id}",
+      "summary": "DELETE Delete a Mux Playback Restriction (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "list-gumlet-assets",
+      "operationId": "listGumletAssets",
+      "method": "GET",
+      "path": "/gumlet/assets",
+      "summary": "GET List Gumlet Assets (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "get-gumlet-asset",
+      "operationId": "getGumletAsset",
+      "method": "GET",
+      "path": "/gumlet/assets/{id}",
+      "summary": "GET Get Gumlet Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "delete-gumlet-asset",
+      "operationId": "deleteGumletAsset",
+      "method": "DELETE",
+      "path": "/gumlet/assets/{id}",
+      "summary": "DELETE Delete Gumlet Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "get-gumlet-asset-status",
+      "operationId": "getGumletAssetStatus",
+      "method": "GET",
+      "path": "/gumlet/assets/{id}/status",
+      "summary": "GET Get Gumlet Asset Processing Status (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "upload-gumlet-asset",
+      "operationId": "uploadGumletAsset",
+      "method": "POST",
+      "path": "/gumlet/upload",
+      "summary": "POST Upload to Gumlet (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "rename-gumlet-asset",
+      "operationId": "renameGumletAsset",
+      "method": "POST",
+      "path": "/gumlet/assets/{id}/rename",
+      "summary": "POST Rename Gumlet Asset (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "create-gumlet-live-stream",
+      "operationId": "createGumletLiveStream",
+      "method": "POST",
+      "path": "/gumlet/live",
+      "summary": "POST Create Gumlet Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "get-gumlet-live-stream",
+      "operationId": "getGumletLiveStream",
+      "method": "GET",
+      "path": "/gumlet/live/{id}",
+      "summary": "GET Get Gumlet Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "gumlet",
+      "slug": "delete-gumlet-live-stream",
+      "operationId": "deleteGumletLiveStream",
+      "method": "DELETE",
+      "path": "/gumlet/live/{id}",
+      "summary": "DELETE Delete Gumlet Live Stream (Pro)",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    }
+  ]
+}

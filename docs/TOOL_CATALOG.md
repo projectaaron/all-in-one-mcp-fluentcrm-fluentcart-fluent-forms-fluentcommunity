@@ -14,7 +14,7 @@ the tool refuses and explains what would happen. Set
 `FLUENT_TOOL_MODE=grouped` to serve the legacy one-tool-per-area surface
 instead (an `action` parameter selects the operation).
 
-## FluentCRM (`crm_*`, 24 areas, 372 tools)
+## FluentCRM (`crm_*`, 24 areas, 376 tools)
 
 | Area | Class | Tools | Description |
 |------|-------|-------|-------------|
@@ -36,7 +36,7 @@ instead (an `action` parameter selects the operation).
 | `crm_messaging` | read/write/delete | 16 | Send and manage SMS and WhatsApp messages: messaging campaigns, two-way message threads, per-contact message logs, and WhatsApp templates (FluentCRM Pro, needs a messaging provider connected). |
 | `crm_reports` | read | 30 | Read-only CRM analytics: dashboard stats, subscriber growth, email and revenue reports, commerce reports, and global search. |
 | `crm_abandoned_carts` | read/write/delete | 3 | View abandoned-cart records and their report summary, and delete records in bulk (FluentCRM Pro commerce feature). |
-| `crm_settings` | read/write/delete | 47 | Read or update FluentCRM settings such as double opt-in, business info, email preferences, compliance, and experimental features. |
+| `crm_settings` | read/write/delete | 51 | Read or update FluentCRM settings such as double opt-in, business info, email preferences, compliance, and experimental features. |
 | `crm_settings_pro` | read/write/delete | 7 | Read or update FluentCRM Pro settings such as the plugin license and Pro-only features. |
 | `crm_utilities` | read/write/delete | 29 | Administrative utilities: import contacts from CSV or WordPress users, export contacts, migrate from other tools, list WordPress users and roles, browse in-app docs, and receive bounce webhooks. |
 | `crm_ai` | read/write | 7 | FluentCRM's AI assistant: generate or rewrite text and email bodies, summarize a contact, list provider models, and manage the AI provider settings and connection test. |
@@ -68,34 +68,34 @@ Example calls:
 - `crm_ai`: `{"name":"crm_ai_get_settings","arguments":{}}`
 - `crm_email_patterns`: `{"name":"crm_email_patterns_list_categories","arguments":{"per_page":5}}`
 
-## FluentCart (`cart_*`, 25 areas, 438 tools)
+## FluentCart (`cart_*`, 25 areas, 513 tools)
 
 | Area | Class | Tools | Description |
 |------|-------|-------|-------------|
-| `cart_orders` | read/write/delete | 34 | Look up, create, update, refund, and manage store orders, including their statuses, transactions, addresses, and disputes. |
-| `cart_products` | read/write/delete | 32 | Look up, create, update, delete, and bulk-edit store products, including search, duplication, taxonomy terms, and shipping/tax classes. |
+| `cart_orders` | read/write/delete | 45 | Look up, create, update, refund, and manage store orders, including their statuses, transactions, addresses, and disputes. |
+| `cart_products` | read/write/delete | 42 | Look up, create, update, delete, and bulk-edit store products, including search, duplication, taxonomy terms, and shipping/tax classes. |
 | `cart_product_variants` | read/write/delete | 22 | Manage product variations: pricing, inventory and stock, bundles, upgrade paths, media, and variant search. |
 | `cart_product_assets` | read/write/delete | 9 | Manage products' downloadable files and per-product integration feeds. |
-| `cart_customers` | read/write/delete | 18 | Look up, create, update, and manage store customers, their addresses, purchase stats, and linked WordPress users. |
-| `cart_coupons` | read/write/delete | 12 | Manage discount coupons: create, update, delete, apply to or remove from orders, and check product eligibility. |
+| `cart_customers` | read/write/delete | 19 | Look up, create, update, and manage store customers, their addresses, purchase stats, and linked WordPress users. |
+| `cart_coupons` | read/write/delete | 18 | Manage discount coupons: create, update, delete, apply to or remove from orders, and check product eligibility. |
 | `cart_subscriptions` | read/write/delete | 19 | View and manage recurring subscriptions: cancel, re-sync from the payment gateway, switch payment methods, and handle early payments. |
 | `cart_tax` | read/write/delete | 27 | Manage tax classes, tax rates, per-country configuration, EU VAT/OSS overrides, and order tax records. |
-| `cart_shipping` | read/write/delete | 19 | Manage shipping zones, shipping methods, and shipping classes. |
-| `cart_settings` | read/write/delete | 39 | Read or update store settings: general store options, modules and addons, permissions, payment methods, storage drivers, and checkout fields. |
+| `cart_shipping` | read/write/delete | 22 | Manage shipping zones, shipping methods, and shipping classes. |
+| `cart_settings` | read/write/delete | 48 | Read or update store settings: general store options, modules and addons, permissions, payment methods, storage drivers, and checkout fields. |
 | `cart_email_notifications` | read/write/delete | 15 | Manage the store's transactional email templates, global email settings, reminders, and previews. |
-| `cart_reports` | read | 41 | Read-only store analytics: revenue, orders, products, customers, subscriptions, refunds, licenses, and dashboard summaries. |
+| `cart_reports` | read | 53 | Read-only store analytics: revenue, orders, products, customers, subscriptions, refunds, licenses, and dashboard summaries. |
 | `cart_integrations` | read/write/delete | 12 | Manage global integration feeds and provider settings, and install or activate integration addons. |
 | `cart_files` | read/write/delete | 5 | List, upload, and delete files in the store's configured storage drivers. |
 | `cart_labels_attributes` | read/write/delete | 15 | Manage store labels and product attribute groups and their terms. |
-| `cart_utilities` | read/write/delete | 28 | Store utilities: dashboard stats and onboarding, activity log, order notes, print templates, country data, filter options, and retention snapshots; saved list views (filters) for the admin UI. |
-| `cart_storefront` | read | 3 | Read-only public storefront data: published products, rendered product listings, and product search — no authentication required. |
+| `cart_utilities` | read/write/delete | 29 | Store utilities: dashboard stats and onboarding, activity log, order notes, print templates, country data, filter options, and retention snapshots; saved list views (filters) for the admin UI. |
+| `cart_storefront` | read/write/delete | 12 | Read-only public storefront data: published products, rendered product listings, and product search — no authentication required. |
 | `cart_checkout` | read/write | 7 | Checkout-session operations: place an order, fetch payment and shipping info for the cart, and log a customer in. |
-| `cart_customer_portal` | read/write/delete | 18 | Customer-portal operations on the logged-in customer's own profile, orders, addresses, subscriptions, and downloads. |
+| `cart_customer_portal` | read/write/delete | 20 | Customer-portal operations on the logged-in customer's own profile, orders, addresses, subscriptions, and downloads. |
 | `cart_licensing` | read/write/delete | 26 | Manage software licenses: view, extend, regenerate keys, change limits, activate or deactivate sites, plus the public license verification endpoints (FluentCart Pro). |
 | `cart_roles` | read/write/delete | 7 | Manage FluentCart shop roles, permissions, and user assignments (FluentCart Pro). |
-| `cart_order_bumps` | read/write/delete | 5 | Manage checkout order bumps: list, create, update, and delete (FluentCart Pro). |
-| `cart_inventory` | read/write/delete | 6 | Stock across all products and variants: list and stats, single and bulk stock updates, adjustment history, and inventory export. |
-| `cart_data_export` | read/write | 8 | Batch data exports of customers, orders, subscriptions and licenses, plus the export schema (available columns) for each. |
+| `cart_order_bumps` | read/write/delete | 13 | Manage checkout order bumps: list, create, update, and delete (FluentCart Pro). |
+| `cart_inventory` | read/write/delete | 7 | Stock across all products and variants: list and stats, single and bulk stock updates, adjustment history, and inventory export. |
+| `cart_data_export` | read/write | 10 | Batch data exports of customers, orders, subscriptions and licenses, plus the export schema (available columns) for each. |
 | `cart_pdf_templates` | read/write/delete | 11 | PDF receipt/invoice templates: list, get, save and delete templates, factory defaults, PDF engine status, preview download, and the seller details printed on documents. |
 
 Example calls:
@@ -278,6 +278,30 @@ Example calls:
 - `affiliate_admin`: `{"name":"affiliate_admin_list_managers","arguments":{"per_page":5}}`
 - `affiliate_portal`: `{"name":"affiliate_portal_list_referrals","arguments":{"per_page":5}}`
 
+## FluentPlayer (`player_*`, 8 areas, 161 tools)
+
+| Area | Class | Tools | Description |
+|------|-------|-------|-------------|
+| `player_media` | read/write/delete | 25 | Videos and audio in FluentPlayer: list, search, read, create from a URL or provider, update (title, source, player settings, layers), trash, restore, delete for good, duplicate, bulk actions, tags, subtitles and imported YouTube or Vimeo captions, timed content, and page-builder previews. |
+| `player_playlists` | read/write/delete | 9 | Playlists: list, read, create, update, duplicate, bulk actions, trash, restore and delete for good. |
+| `player_presets` | read/write/delete | 5 | Player presets (saved player looks and behaviour): list, read, create, update and delete. |
+| `player_analytics` | read | 19 | Read-only viewing analytics: overall stats, top videos and viewers, locations, devices, new vs returning viewers, retention and performance over time, for all media, one video or one viewer. |
+| `player_settings` | read/write/delete | 20 | Player settings and connections: global settings (read, update, reset), smartcodes, the connected YouTube channel, integrations and email providers (settings, lists and tags, connection tests, captured-email export), and the forms, shortcodes and FluentCart products and coupons that can be shown as layers over a video. |
+| `player_admin` | read/write/delete | 8 | Administration: the plugin's own MCP server (status, on/off, client snippets, activity log, adapter install) and the Pro license. |
+| `player_migration` | read/write/delete | 11 | Import from other WordPress video players: list and detect sources, scan one, migrate presets, settings, media, playlists, visits and captured emails, rewrite post content to FluentPlayer, and reset a migration. |
+| `player_hosting` | read/write/delete | 64 | Video hosts connected to FluentPlayer: Bunny Stream and Bunny Storage, Cloudflare R2, Cloudflare Stream, Mux (assets, uploads, tracks and captions, live streams, signing keys, playback restrictions, delivery usage) and Gumlet (assets, uploads, live streams). |
+
+Example calls:
+
+- `player_media`: `{"name":"player_media_list","arguments":{"per_page":5}}`
+- `player_playlists`: `{"name":"player_playlists_list","arguments":{"per_page":5}}`
+- `player_presets`: `{"name":"player_presets_list","arguments":{"per_page":5}}`
+- `player_analytics`: `{"name":"player_analytics_get_stats","arguments":{}}`
+- `player_settings`: `{"name":"player_settings_list_smartcodes","arguments":{"per_page":5}}`
+- `player_admin`: `{"name":"player_admin_get_mcp_status","arguments":{}}`
+- `player_migration`: `{"name":"player_migration_list_sources","arguments":{"per_page":5}}`
+- `player_hosting`: `{"name":"player_hosting_list_bunny_stream_libraries","arguments":{"per_page":5}}`
+
 ## Server built-ins (6 tools)
 
 | Tool | Class | Description |
@@ -293,4 +317,4 @@ Examples: `{"name": "verify_setup", "arguments": {}}` ·
 `{"name": "tool_map", "arguments": {"search": "refund"}}` ·
 `{"name": "wp_media_upload_from_url", "arguments": {"source_url": "https://cdn.example.com/photo.jpg", "alt_text": "Product photo"}}`
 
-**Total: 1822 tools** (`FLUENT_TOOL_MODE=grouped` serves 104 instead).
+**Total: 2062 tools** (`FLUENT_TOOL_MODE=grouped` serves 112 instead).

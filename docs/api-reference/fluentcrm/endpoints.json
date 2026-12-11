@@ -1,10 +1,10 @@
 {
   "product": "fluentcrm",
   "source": "https://developers.fluentcrm.com/rest-api/",
-  "scraped": "2026-11-02",
+  "scraped": "2026-12-07",
   "baseUrl": "https://{website}/wp-json/fluent-crm/v2",
   "namespace": "fluent-crm/v2",
-  "count": 365,
+  "count": 369,
   "endpoints": [
     {
       "group": "contacts",
@@ -3685,6 +3685,54 @@
       "method": "POST",
       "path": "/setting/double-optin/preview",
       "summary": "POST Preview Double Opt-in",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "delete-audit-logs",
+      "operationId": "deleteAuditLogs",
+      "method": "DELETE",
+      "path": "/setting/audit-logs",
+      "summary": "DELETE Audit Logs",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "export-audit-logs",
+      "operationId": "exportAuditLogs",
+      "method": "POST",
+      "path": "/setting/audit-logs/export",
+      "summary": "POST Export Audit Logs",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "get-audit-log-filters",
+      "operationId": "getAuditLogFilters",
+      "method": "GET",
+      "path": "/setting/audit-logs/filters",
+      "summary": "GET Audit Log Filters",
+      "security": [
+        "ApplicationPasswords"
+      ],
+      "deprecated": false
+    },
+    {
+      "group": "settings",
+      "slug": "get-audit-logs",
+      "operationId": "getAuditLogs",
+      "method": "GET",
+      "path": "/setting/audit-logs",
+      "summary": "GET Audit Logs",
       "security": [
         "ApplicationPasswords"
       ],

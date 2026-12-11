@@ -1,7 +1,7 @@
 # Tool map
 
 The fast map of this server: **every tool, one line each, grouped by area** —
-1822 tools in 102 areas. **Generated** by
+2062 tools in 110 areas. **Generated** by
 `scripts/gen-tool-catalog.mjs` from the live registry; regenerate after any
 tool-surface change. Sessions get the same map at runtime from the
 `tool_map` tool (no args = area overview, `{"area": …}` /
@@ -35,36 +35,36 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 | `crm_messaging` | 16 | Send and manage SMS and WhatsApp messages: messaging campaigns, two-way message threads, per-contact message logs, and WhatsApp templates (FluentCRM Pro, needs a messaging provider connected). |
 | `crm_reports` | 30 | Read-only CRM analytics: dashboard stats, subscriber growth, email and revenue reports, commerce reports, and global search. |
 | `crm_abandoned_carts` | 3 | View abandoned-cart records and their report summary, and delete records in bulk (FluentCRM Pro commerce feature). |
-| `crm_settings` | 47 | Read or update FluentCRM settings such as double opt-in, business info, email preferences, compliance, and experimental features. |
+| `crm_settings` | 51 | Read or update FluentCRM settings such as double opt-in, business info, email preferences, compliance, and experimental features. |
 | `crm_settings_pro` | 7 | Read or update FluentCRM Pro settings such as the plugin license and Pro-only features. |
 | `crm_utilities` | 29 | Administrative utilities: import contacts from CSV or WordPress users, export contacts, migrate from other tools, list WordPress users and roles, browse in-app docs, and receive bounce webhooks. |
 | `crm_ai` | 7 | FluentCRM's AI assistant: generate or rewrite text and email bodies, summarize a contact, list provider models, and manage the AI provider settings and connection test. |
 | `crm_email_patterns` | 11 | Reusable email content patterns and their categories: list, create (incl. from wp_block payloads), update, delete, and bulk actions. |
 | `crm_analytics` | 3 | Read-only analysis FluentCRM's REST API has no single endpoint for: per-email automation stats, why contacts left an automation, likely bot signups. |
-| `cart_orders` | 34 | Look up, create, update, refund, and manage store orders, including their statuses, transactions, addresses, and disputes. |
-| `cart_products` | 32 | Look up, create, update, delete, and bulk-edit store products, including search, duplication, taxonomy terms, and shipping/tax classes. |
+| `cart_orders` | 45 | Look up, create, update, refund, and manage store orders, including their statuses, transactions, addresses, and disputes. |
+| `cart_products` | 42 | Look up, create, update, delete, and bulk-edit store products, including search, duplication, taxonomy terms, and shipping/tax classes. |
 | `cart_product_variants` | 22 | Manage product variations: pricing, inventory and stock, bundles, upgrade paths, media, and variant search. |
 | `cart_product_assets` | 9 | Manage products' downloadable files and per-product integration feeds. |
-| `cart_customers` | 18 | Look up, create, update, and manage store customers, their addresses, purchase stats, and linked WordPress users. |
-| `cart_coupons` | 12 | Manage discount coupons: create, update, delete, apply to or remove from orders, and check product eligibility. |
+| `cart_customers` | 19 | Look up, create, update, and manage store customers, their addresses, purchase stats, and linked WordPress users. |
+| `cart_coupons` | 18 | Manage discount coupons: create, update, delete, apply to or remove from orders, and check product eligibility. |
 | `cart_subscriptions` | 19 | View and manage recurring subscriptions: cancel, re-sync from the payment gateway, switch payment methods, and handle early payments. |
 | `cart_tax` | 27 | Manage tax classes, tax rates, per-country configuration, EU VAT/OSS overrides, and order tax records. |
-| `cart_shipping` | 19 | Manage shipping zones, shipping methods, and shipping classes. |
-| `cart_settings` | 39 | Read or update store settings: general store options, modules and addons, permissions, payment methods, storage drivers, and checkout fields. |
+| `cart_shipping` | 22 | Manage shipping zones, shipping methods, and shipping classes. |
+| `cart_settings` | 48 | Read or update store settings: general store options, modules and addons, permissions, payment methods, storage drivers, and checkout fields. |
 | `cart_email_notifications` | 15 | Manage the store's transactional email templates, global email settings, reminders, and previews. |
-| `cart_reports` | 41 | Read-only store analytics: revenue, orders, products, customers, subscriptions, refunds, licenses, and dashboard summaries. |
+| `cart_reports` | 53 | Read-only store analytics: revenue, orders, products, customers, subscriptions, refunds, licenses, and dashboard summaries. |
 | `cart_integrations` | 12 | Manage global integration feeds and provider settings, and install or activate integration addons. |
 | `cart_files` | 5 | List, upload, and delete files in the store's configured storage drivers. |
 | `cart_labels_attributes` | 15 | Manage store labels and product attribute groups and their terms. |
-| `cart_utilities` | 28 | Store utilities: dashboard stats and onboarding, activity log, order notes, print templates, country data, filter options, and retention snapshots; saved list views (filters) for the admin UI. |
-| `cart_storefront` | 3 | Read-only public storefront data: published products, rendered product listings, and product search — no authentication required. |
+| `cart_utilities` | 29 | Store utilities: dashboard stats and onboarding, activity log, order notes, print templates, country data, filter options, and retention snapshots; saved list views (filters) for the admin UI. |
+| `cart_storefront` | 12 | Read-only public storefront data: published products, rendered product listings, and product search — no authentication required. |
 | `cart_checkout` | 7 | Checkout-session operations: place an order, fetch payment and shipping info for the cart, and log a customer in. |
-| `cart_customer_portal` | 18 | Customer-portal operations on the logged-in customer's own profile, orders, addresses, subscriptions, and downloads. |
+| `cart_customer_portal` | 20 | Customer-portal operations on the logged-in customer's own profile, orders, addresses, subscriptions, and downloads. |
 | `cart_licensing` | 26 | Manage software licenses: view, extend, regenerate keys, change limits, activate or deactivate sites, plus the public license verification endpoints (FluentCart Pro). |
 | `cart_roles` | 7 | Manage FluentCart shop roles, permissions, and user assignments (FluentCart Pro). |
-| `cart_order_bumps` | 5 | Manage checkout order bumps: list, create, update, and delete (FluentCart Pro). |
-| `cart_inventory` | 6 | Stock across all products and variants: list and stats, single and bulk stock updates, adjustment history, and inventory export. |
-| `cart_data_export` | 8 | Batch data exports of customers, orders, subscriptions and licenses, plus the export schema (available columns) for each. |
+| `cart_order_bumps` | 13 | Manage checkout order bumps: list, create, update, and delete (FluentCart Pro). |
+| `cart_inventory` | 7 | Stock across all products and variants: list and stats, single and bulk stock updates, adjustment history, and inventory export. |
+| `cart_data_export` | 10 | Batch data exports of customers, orders, subscriptions and licenses, plus the export schema (available columns) for each. |
 | `cart_pdf_templates` | 11 | PDF receipt/invoice templates: list, get, save and delete templates, factory defaults, PDF engine status, preview download, and the seller details printed on documents. |
 | `social_reviews` | 11 | Manage the reviews collected from connected platforms: list, edit, duplicate, categorize, change status, or mark as spam. |
 | `social_testimonials` | 11 | Manage hand-written testimonials, their statuses, spam flags, and categories. |
@@ -118,6 +118,14 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 | `affiliate_settings` | 23 | Program settings: referral settings (rates, cookie, payout method), email sender and notification emails, features, portal and registration pages and form fields, integrations (FluentCart, WooCommerce and others), captcha, and select-option lookups. |
 | `affiliate_admin` | 26 | Administration: affiliate managers, license, PayPal payout settings, connected sites, addon installs, the plugin's own MCP switch, and migrations from other affiliate plugins (including the data wipe). |
 | `affiliate_portal` | 8 | The affiliate portal as the signed-in user sees it: their own stats, referrals, transactions, visits, creatives and settings. |
+| `player_media` | 25 | Videos and audio in FluentPlayer: list, search, read, create from a URL or provider, update (title, source, player settings, layers), trash, restore, delete for good, duplicate, bulk actions, tags, subtitles and imported YouTube or Vimeo captions, timed content, and page-builder previews. |
+| `player_playlists` | 9 | Playlists: list, read, create, update, duplicate, bulk actions, trash, restore and delete for good. |
+| `player_presets` | 5 | Player presets (saved player looks and behaviour): list, read, create, update and delete. |
+| `player_analytics` | 19 | Read-only viewing analytics: overall stats, top videos and viewers, locations, devices, new vs returning viewers, retention and performance over time, for all media, one video or one viewer. |
+| `player_settings` | 20 | Player settings and connections: global settings (read, update, reset), smartcodes, the connected YouTube channel, integrations and email providers (settings, lists and tags, connection tests, captured-email export), and the forms, shortcodes and FluentCart products and coupons that can be shown as layers over a video. |
+| `player_admin` | 8 | Administration: the plugin's own MCP server (status, on/off, client snippets, activity log, adapter install) and the Pro license. |
+| `player_migration` | 11 | Import from other WordPress video players: list and detect sources, scan one, migrate presets, settings, media, playlists, visits and captured emails, rewrite post content to FluentPlayer, and reset a migration. |
+| `player_hosting` | 64 | Video hosts connected to FluentPlayer: Bunny Stream and Bunny Storage, Cloudflare R2, Cloudflare Stream, Mux (assets, uploads, tracks and captions, live streams, signing keys, playback restrictions, delivery usage) and Gumlet (assets, uploads, live streams). |
 | `server` | 6 | Built-in tools: this map, setup verification, a support report for bug reports, and the WordPress media library. |
 
 ## FluentCRM (`crm_*`)
@@ -489,6 +497,10 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `crm_settings_get_db_index_health` — Database Index Health
 - `crm_settings_repair_db_indexes` ⚠ — Repair Database Indexes
 - `crm_settings_preview_double_optin` — Preview Double Opt-in
+- `crm_settings_delete_audit_logs` ⚠ — Audit Logs
+- `crm_settings_export_audit_logs` — Export Audit Logs
+- `crm_settings_get_audit_log_filters` — Audit Log Filters
+- `crm_settings_get_audit_logs` — Audit Logs
 - `crm_settings_get_mcp_config_snippet` — MCP Client Config Snippet
 - `crm_settings_get_mcp_status` — MCP Status
 - `crm_settings_install_mcp_adapter` ⚠ — Install MCP Adapter
@@ -604,6 +616,17 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_orders_void_renewal(order)` ⚠ — Void Renewal Invoice
 - `cart_orders_list_currencies` — List Order Currencies (paginated)
 - `cart_orders_price` — Price Order
+- `cart_orders_resend_receipt(order)` ⚠ — Resend Order Receipt
+- `cart_orders_resync_refund(order_id, transaction_id)` ⚠ — Resync Refund Status From Gateway
+- `cart_orders_list_shipments(order_id)` — List Order Shipments (paginated)
+- `cart_orders_quote_shipment(order_id)` ⚠ — Quote Shipment Rates
+- `cart_orders_create_shipment(order_id)` ⚠ — Create Shipment
+- `cart_orders_recheck_unconfirmed_shipment(order_id)` ⚠ — Recheck Unconfirmed Shipment
+- `cart_orders_dismiss_unconfirmed_shipment(order_id)` ⚠ — Dismiss Unconfirmed Shipment
+- `cart_orders_update_shipment(order_id, shipment_id)` ⚠ — Update Shipment Status
+- `cart_orders_delete_shipment(order_id, shipment_id)` ⚠ — Shipment
+- `cart_orders_refresh_shipment_tracking(order_id, shipment_id)` ⚠ — Refresh Shipment Tracking
+- `cart_orders_get_shipment_label(order_id, shipment_id)` — Shipment Label
 
 ### cart_products — Look up, create, update, delete, and bulk-edit store products, including search, duplication, taxonomy terms, and shipping/tax classes. cart_products_update: despite its /pricing API path this is the FULL product update and the only action that writes the product gallery/featured image — gallery is [{id, url, title}] where id is a WP media attachment ID, gallery[0] becomes the featured image, and an empty gallery [] deletes the thumbnail. post_title and post_status are set unconditionally, so always send them (omitting them blanks the stored values). Omit variants entirely unless you mean to rewrite them: item_price there is multiplied by 100 on write, so round-tripping read values inflates every price 100×.
 
@@ -639,6 +662,16 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_products_group_bulk_update_variants` ⚠ — Group Bulk Update Variants
 - `cart_products_toggle_tax_exemption(postId)` — Toggle Product Tax Exempt
 - `cart_products_update_variant_tax_exemption(variantId)` — Update Variant Tax Settings
+- `cart_products_list_reviews` — List Product Reviews (paginated)
+- `cart_products_create_review` — Create Product Review
+- `cart_products_get_review_stats` — Review Stats
+- `cart_products_get_review(id)` — Product Review
+- `cart_products_update_review(id)` — Update Product Review
+- `cart_products_delete_review(id)` ⚠ — Product Review
+- `cart_products_bulk_review_action` ⚠ — Bulk Review Action
+- `cart_products_reply_to_review(id)` — Reply To Product Review
+- `cart_products_delete_review_reply(reviewId, replyId)` ⚠ — Review Reply
+- `cart_products_bulk_reply_to_reviews` ⚠ — Bulk Reply To Reviews
 
 ### cart_product_variants — Manage product variations: pricing, inventory and stock, bundles, upgrade paths, media, and variant search. PRICE UNITS: despite the API docs' blanket 'cents' claim, variation create/update prices (item_price, compare_price) are plain DOLLARS — sending cents stores a 100× price; read back after writing to confirm. Stock updates expect a variants wrapper with total_stock/available (422 errors name the missing fields).
 
@@ -697,6 +730,7 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_customers_update_additional_info(customerId)` — Update Additional Info (Labels)
 - `cart_customers_update_address(customerId)` — Update Address
 - `cart_customers_update(customerId)` — Update Customer
+- `cart_customers_mark_email_verified(customerId)` ⚠ — Mark Customer Email Verified
 
 ### cart_coupons — Manage discount coupons: create, update, delete, apply to or remove from orders, and check product eligibility.
 
@@ -712,6 +746,12 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_coupons_re_apply` — Re-apply Coupons
 - `cart_coupons_store_settings` — Store Coupon Settings
 - `cart_coupons_update(id)` — Update Coupon
+- `cart_coupons_list_pricing_rules` — List Pricing Rules (paginated)
+- `cart_coupons_create_pricing_rule` ⚠ — Create Pricing Rule
+- `cart_coupons_get_pricing_rule(id)` — Pricing Rule
+- `cart_coupons_update_pricing_rule(id)` ⚠ — Update Pricing Rule
+- `cart_coupons_delete_pricing_rule(id)` ⚠ — Pricing Rule
+- `cart_coupons_update_pricing_rule_status(id)` ⚠ — Update Pricing Rule Status
 
 ### cart_subscriptions — View and manage recurring subscriptions: cancel, re-sync from the payment gateway, switch payment methods, and handle early payments.
 
@@ -782,10 +822,13 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_shipping_update_method` — Update Shipping Method
 - `cart_shipping_update_zone(id)` — Update Shipping Zone
 - `cart_shipping_update_zone_order` — Update Zone Order
-- `cart_shipping_get_class_profile(id)` — Get Shipping Class Profile
 - `cart_shipping_get_packages` — Get Shipping Packages
 - `cart_shipping_get_zone_countries` — Get Countries By Continent
 - `cart_shipping_save_packages` — Save Shipping Packages
+- `cart_shipping_list_carriers` — List Shipping Carriers (paginated)
+- `cart_shipping_update_carrier_settings(slug)` ⚠ — Update Shipping Carrier Settings
+- `cart_shipping_run_carrier_action(slug, carrier_action)` ⚠ — Run Shipping Carrier Action
+- `cart_shipping_get_carrier_options` — Carrier Options For Shipments
 
 ### cart_settings — Read or update store settings: general store options, modules and addons, permissions, payment methods, storage drivers, and checkout fields.
 
@@ -828,6 +871,15 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_settings_reset_storage_driver` ⚠ — Reset Storage Driver Settings
 - `cart_settings_toggle_mcp` ⚠ — Toggle MCP
 - `cart_settings_verify_turnstile_keys` — Verify Turnstile Keys
+- `cart_settings_save_checkout_field_order` — Save Checkout Field Order
+- `cart_settings_test_payment_method_connection` ⚠ — Test Payment Method Connection
+- `cart_settings_enable_mcp_hub` ⚠ — Enable FluentHub MCP Server
+- `cart_settings_get_multi_currency` — Multi-Currency Settings
+- `cart_settings_save_multi_currency` ⚠ — Save Multi-Currency Settings
+- `cart_settings_get_currency_rates` — Currency Exchange Rates
+- `cart_settings_save_currency_rates` ⚠ — Save Currency Exchange Rates
+- `cart_settings_add_s3_compatible_storage` ⚠ — Add S3-Compatible Storage Provider
+- `cart_settings_delete_s3_compatible_storage(id)` ⚠ — S3-Compatible Storage Provider
 
 ### cart_email_notifications — Manage the store's transactional email templates, global email settings, reminders, and previews.
 
@@ -850,46 +902,58 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 ### cart_reports — Read-only store analytics: revenue, orders, products, customers, subscriptions, refunds, licenses, and dashboard summaries.
 
 - `cart_reports_country_heat_map` — Get Country Heat Map
-- `cart_reports_customer` — Get Customer Report
-- `cart_reports_daily_signups` — Get Daily Signups
 - `cart_reports_dashboard_stats` — Get Dashboard Stats
 - `cart_reports_fetch_new_vs_returning_customer` — Get New vs Returning Customers
-- `cart_reports_fetch_order_by_group` — Get Orders by Group
 - `cart_reports_fetch_by_day_and_hour` — Get Report by Day and Hour
 - `cart_reports_fetch_meta` — Get Report Meta
 - `cart_reports_fetch_top_sold_products` — Get Top Sold Products
-- `cart_reports_fetch_top_sold_variants` — Get Top Sold Variants
 - `cart_reports_future_renewals` — Get Future Renewals
-- `cart_reports_get_dashboard_summary` — Get Dashboard Summary
-- `cart_reports_get_overview` — Get Revenue Overview
+- `cart_reports_get_overview` — Get Reports Overview
 - `cart_reports_get_recent_activities` — Get Recent Activities
 - `cart_reports_get_recent_orders` — Get Recent Orders
 - `cart_reports_get_revenue` — Get Revenue Data
 - `cart_reports_item_count_distribution` — Get Item Count Distribution
-- `cart_reports_license_chart` — Get License Line Chart
+- `cart_reports_license_chart` — Get License Chart
 - `cart_reports_license_pie_chart` — Get License Pie Chart
 - `cart_reports_license_summary` — Get License Summary
 - `cart_reports_order_chart` — Get Order Chart
 - `cart_reports_order_completion_time` — Get Order Completion Time
 - `cart_reports_order_value_distribution` — Get Order Value Distribution
-- `cart_reports_product_performance` — Get Product Performance
-- `cart_reports_product` — Get Product Report
-- `cart_reports_quick_order_stats` — Get Quick Order Stats
-- `cart_reports_refund_chart` — Get Refund Chart
-- `cart_reports_refund_data_by_group` — Get Refund Data by Group
-- `cart_reports_overview` — Get Report Overview
-- `cart_reports_retention_chart` — Get Retention Chart
-- `cart_reports_revenue_by_group` — Get Revenue by Group
-- `cart_reports_sales_growth` — Get Sales Growth
 - `cart_reports_sales_growth_chart` — Get Sales Growth Chart
-- `cart_reports_sales` — Get Sales Report
-- `cart_reports_search_repeat_customer` — Search Repeat Customers (paginated)
 - `cart_reports_sources` — Get Source Report
-- `cart_reports_subscription_chart` — Get Subscription Chart
 - `cart_reports_subscription_cohorts` — Get Subscription Cohorts
 - `cart_reports_subscription_retention` — Get Subscription Retention
-- `cart_reports_top_products_sold` — Get Top Products Sold
 - `cart_reports_weeks_between_refund` — Get Weeks Between Refund
+- `cart_reports_channel_rules` — Get Channel Rules
+- `cart_reports_coupon_overview` — Get Coupon Overview
+- `cart_reports_coupons` — Get Coupons
+- `cart_reports_customer_insights` — Get Customer Insights
+- `cart_reports_customer_overview` — Get Customer Overview
+- `cart_reports_customer_repeat` — Get Customer Repeat Purchases
+- `cart_reports_customer_segment_customers` — Get Customer Segment Customers
+- `cart_reports_customer_segments` — Get Customer Segments
+- `cart_reports_customer_value` — Get Customer Value
+- `cart_reports_failed_orders` — Get Failed Orders
+- `cart_reports_installments` — Get Installments
+- `cart_reports_installments_at_risk` — Get Installments at Risk
+- `cart_reports_installments_variations` — Get Installments by Variation
+- `cart_reports_locations` — Get Locations
+- `cart_reports_order_mix` — Get Order Mix
+- `cart_reports_payment_methods` — Get Payment Methods
+- `cart_reports_payment_methods_disputes` — Get Payment Method Disputes
+- `cart_reports_payment_methods_methods` — Get Payment Method Types
+- `cart_reports_product_comparison` — Get Product Comparison
+- `cart_reports_product_comparison_launch` — Get Product Comparison Since Launch
+- `cart_reports_product_detail` — Get Product Detail
+- `cart_reports_product_sales` — Get Product Sales
+- `cart_reports_refunds_overview` — Get Refunds Overview
+- `cart_reports_source_channels` — Get Source Channels
+- `cart_reports_subscription_health` — Get Subscription Health
+- `cart_reports_subscription_rebuys` — Get Subscription Rebuys
+- `cart_reports_subscription_variations` — Get Subscription Variations
+- `cart_reports_subscriptions_overview` — Get Subscriptions Overview
+- `cart_reports_product_comparison_subscriptions` — Product Comparison: Subscriptions
+- `cart_reports_product_comparison_overlap` — Product Comparison: Customer Overlap
 
 ### cart_integrations — Manage global integration feeds and provider settings, and install or activate integration addons.
 
@@ -935,7 +999,8 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 ### cart_utilities — Store utilities: dashboard stats and onboarding, activity log, order notes, print templates, country data, filter options, and retention snapshots; saved list views (filters) for the admin UI.
 
 - `cart_utilities_generate_retention_snapshots` — Generate Retention Snapshots
-- `cart_utilities_retention_snapshots_status` — Check Retention Snapshot Status
+- `cart_utilities_retention_snapshots_step` — Retention Snapshot Step
+- `cart_utilities_save_channel_rules` — Save Channel Rules
 - `cart_utilities_attach_note_to_order` — Attach Note to Order
 - `cart_utilities_create_all_pages` — Create All Pages
 - `cart_utilities_create_single_page` — Create Single Page
@@ -968,6 +1033,15 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_storefront_get_product_views` — Get Product Views
 - `cart_storefront_list_products` — List Products (paginated)
 - `cart_storefront_search_products` — Search Products (paginated)
+- `cart_storefront_list_product_reviews(postId)` — List Published Reviews For A Product (paginated)
+- `cart_storefront_get_product_rating_summary(postId)` — Product Rating Summary
+- `cart_storefront_list_all_product_reviews` — List Published Reviews Across Products (paginated)
+- `cart_storefront_list_review_replies(postId, reviewId)` — List Review Replies (paginated)
+- `cart_storefront_get_review_modal(postId, reviewId)` — Review Modal View
+- `cart_storefront_submit_review(postId)` ⚠ — Submit A Review As The Current User
+- `cart_storefront_update_own_review(postId, reviewId)` — Update The Current User's Review
+- `cart_storefront_vote_review(reviewId)` — Vote On A Review
+- `cart_storefront_reply_to_own_review(postId, reviewId)` — Reply On A Review Thread
 
 ### cart_checkout — Checkout-session operations: place an order, fetch payment and shipping info for the cart, and log a customer in. These endpoints expect a customer browser session (cookie + nonce); most will be rejected under Application Password auth — see docs/api-reference/auth.md.
 
@@ -999,6 +1073,8 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_customer_portal_get_sections` — Get Portal Sections
 - `cart_customer_portal_pause_subscription(subscription_uuid)` ⚠ — Pause Subscription
 - `cart_customer_portal_resume_subscription(subscription_uuid)` — Resume Subscription
+- `cart_customer_portal_list_my_reviews` — List The Current Customer's Reviews (paginated)
+- `cart_customer_portal_get_review_submission_form` — Review Submission Form
 
 ### cart_licensing — Manage software licenses: view, extend, regenerate keys, change limits, activate or deactivate sites, plus the public license verification endpoints (FluentCart Pro).
 
@@ -1046,6 +1122,14 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_order_bumps_get(id)` — Get Order Bump
 - `cart_order_bumps_list` — List Order Bumps (paginated)
 - `cart_order_bumps_update(id)` — Update Order Bump
+- `cart_order_bumps_get_settings` — Order Bump Settings
+- `cart_order_bumps_save_settings` ⚠ — Save Order Bump Settings
+- `cart_order_bumps_create_template` — Create Order Bump Template
+- `cart_order_bumps_get_template(template_id)` — Order Bump Template
+- `cart_order_bumps_update_template(template_id)` — Update Order Bump Template
+- `cart_order_bumps_delete_template(template_id)` ⚠ — Order Bump Template
+- `cart_order_bumps_reset_template(template_id)` ⚠ — Reset Order Bump Template
+- `cart_order_bumps_update_status(id)` ⚠ — Update Order Bump Status
 
 ### cart_inventory — Stock across all products and variants: list and stats, single and bulk stock updates, adjustment history, and inventory export. bulk_update_stock rewrites stock levels for many variants in one call and is confirm-gated; update_stock changes one.
 
@@ -1055,6 +1139,7 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_inventory_get_stats` — Get Inventory Stats
 - `cart_inventory_list` — List Inventory (paginated)
 - `cart_inventory_update_stock` — Update Stock
+- `cart_inventory_list_variants` — List Inventory Variants (paginated)
 
 ### cart_data_export — Batch data exports of customers, orders, subscriptions and licenses, plus the export schema (available columns) for each. Exports are paged batches: read the schema first, then call the batch export repeatedly with the offset it returns.
 
@@ -1066,6 +1151,8 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `cart_data_export_get_licenses_schema` — Get Licenses Export Schema
 - `cart_data_export_get_orders_schema` — Get Orders Export Schema
 - `cart_data_export_get_subscriptions_schema` — Get Subscriptions Export Schema
+- `cart_data_export_get_accounting_schema` — Accounting Export Schema
+- `cart_data_export_accounting_batch` — Export Accounting Batch
 
 ### cart_pdf_templates — PDF receipt/invoice templates: list, get, save and delete templates, factory defaults, PDF engine status, preview download, and the seller details printed on documents.
 
@@ -2254,6 +2341,193 @@ Full endpoint schemas: [`docs/api-reference/`](./api-reference/).
 - `affiliate_portal_get_settings` — Get the Signed-in Affiliate's Settings
 - `affiliate_portal_update_settings` — Update the Signed-in Affiliate's Settings
 - `affiliate_portal_list_creatives` — List Creatives for the Signed-in Affiliate (Pro) (paginated)
+
+## FluentPlayer (`player_*`)
+
+### player_media — Videos and audio in FluentPlayer: list, search, read, create from a URL or provider, update (title, source, player settings, layers), trash, restore, delete for good, duplicate, bulk actions, tags, subtitles and imported YouTube or Vimeo captions, timed content, and page-builder previews. Subtitles, captions, timed content and duplicating need FluentPlayer Pro.
+
+- `player_media_list` — List Media (paginated)
+- `player_media_create` — Create Media (a video or audio item from a URL or provider)
+- `player_media_get_metadata` — Get Media Metadata (provider details for a URL)
+- `player_media_get_page_builder_preview` — Get Media Page-Builder Preview
+- `player_media_get_playlist_page_builder_preview` — Get Playlist Page-Builder Preview
+- `player_media_search` — Search Media (paginated)
+- `player_media_bulk_action` ⚠ — Bulk Action on Media (trash, restore, delete, tag)
+- `player_media_list_tags` — List Media Tags (paginated)
+- `player_media_create_tag` — Create Media Tag
+- `player_media_rename_tag` — Rename Media Tag
+- `player_media_delete_tag` ⚠ — Delete Media Tag
+- `player_media_get(id)` — Get Media
+- `player_media_update(id)` — Update Media (title, source, player settings, layers)
+- `player_media_delete(id)` ⚠ — Move Media to Trash
+- `player_media_restore(id)` — Restore Media from Trash
+- `player_media_force_delete(id)` ⚠ — Permanently Delete Media
+- `player_media_upload_subtitle(id)` — Add a Subtitle Track to Media (Pro)
+- `player_media_delete_subtitle(id, subtitleId)` ⚠ — Delete a Subtitle Track (Pro)
+- `player_media_list_youtube_captions(id)` — List YouTube Captions for Media (Pro) (paginated)
+- `player_media_import_youtube_captions(id)` — Import YouTube Captions into Media (Pro)
+- `player_media_list_vimeo_captions(id)` — List Vimeo Captions for Media (Pro) (paginated)
+- `player_media_import_vimeo_captions(id)` — Import Vimeo Captions into Media (Pro)
+- `player_media_generate_youtube_storyboard(id)` — Generate YouTube Storyboard Thumbnails for Media (Pro)
+- `player_media_update_timed_content(id)` — Update Media Timed Content (Pro)
+- `player_media_duplicate(id)` — Duplicate Media (Pro)
+
+### player_playlists — Playlists: list, read, create, update, duplicate, bulk actions, trash, restore and delete for good. Playlists need FluentPlayer Pro.
+
+- `player_playlists_list` — List Playlists (Pro) (paginated)
+- `player_playlists_create` — Create Playlist (Pro)
+- `player_playlists_bulk_action` ⚠ — Bulk Action on Playlists (Pro)
+- `player_playlists_get(id)` — Get Playlist (Pro)
+- `player_playlists_update(id)` — Update Playlist (Pro)
+- `player_playlists_delete(id)` ⚠ — Move Playlist to Trash (Pro)
+- `player_playlists_duplicate(id)` — Duplicate Playlist (Pro)
+- `player_playlists_restore(id)` — Restore Playlist from Trash (Pro)
+- `player_playlists_force_delete(id)` ⚠ — Permanently Delete Playlist (Pro)
+
+### player_presets — Player presets (saved player looks and behaviour): list, read, create, update and delete. Creating, changing and deleting presets needs FluentPlayer Pro.
+
+- `player_presets_list` — List Player Presets (paginated)
+- `player_presets_create` — Create Player Preset (Pro)
+- `player_presets_get(slug)` — Get Player Preset
+- `player_presets_update(slug)` — Update Player Preset (Pro)
+- `player_presets_delete(slug)` ⚠ — Delete Player Preset (Pro)
+
+### player_analytics — Read-only viewing analytics: overall stats, top videos and viewers, locations, devices, new vs returning viewers, retention and performance over time, for all media, one video or one viewer. Analytics need FluentPlayer Pro.
+
+- `player_analytics_get_stats` — Get Overall Viewing Stats (Pro)
+- `player_analytics_get_top_videos` — Get Top Videos (Pro)
+- `player_analytics_get_top_users` — Get Top Viewers (Pro)
+- `player_analytics_get_location_breakdown` — Get Viewer Location Breakdown (Pro)
+- `player_analytics_get_new_returning_viewers` — Get New vs Returning Viewers (Pro)
+- `player_analytics_get_performance_over_time` — Get Performance Over Time, All Media (Pro)
+- `player_analytics_get_scoped_performance_over_time(scope)` — Get Performance Over Time for a Scope (Pro)
+- `player_analytics_get_item_performance_over_time(scope, id)` — Get Performance Over Time for One Video or User (Pro)
+- `player_analytics_get_retention` — Get Audience Retention (Pro)
+- `player_analytics_get_devices` — Get Device Breakdown (Pro)
+- `player_analytics_get_video_stats(id)` — Get One Video's Stats (Pro)
+- `player_analytics_get_video_retention(id)` — Get One Video's Retention (Pro)
+- `player_analytics_get_video_devices(id)` — Get One Video's Devices (Pro)
+- `player_analytics_get_video_location_breakdown(id)` — Get One Video's Viewer Locations (Pro)
+- `player_analytics_get_video_top_users(id)` — Get One Video's Top Viewers (Pro)
+- `player_analytics_get_user(id)` — Get One Viewer (Pro)
+- `player_analytics_get_user_stats(id)` — Get One Viewer's Stats (Pro)
+- `player_analytics_get_user_top_videos(id)` — Get One Viewer's Top Videos (Pro)
+- `player_analytics_get_user_retention(id)` — Get One Viewer's Retention (Pro)
+
+### player_settings — Player settings and connections: global settings (read, update, reset), smartcodes, the connected YouTube channel, integrations and email providers (settings, lists and tags, connection tests, captured-email export), and the forms, shortcodes and FluentCart products and coupons that can be shown as layers over a video.
+
+- `player_settings_get` — Get Player Settings
+- `player_settings_update` — Update Player Settings
+- `player_settings_reset` ⚠ — Reset Player Settings to Defaults
+- `player_settings_list_smartcodes` — List Smartcodes (paginated)
+- `player_settings_get_youtube_channel_info` — Get Connected YouTube Channel Info
+- `player_settings_list_integrations` — List Integrations (paginated)
+- `player_settings_get_integration_fields` — Get Integration Settings Fields
+- `player_settings_save_integration(integration)` ⚠ — Save Integration Settings
+- `player_settings_test_integration_connection(integration)` — Test an Integration Connection
+- `player_settings_get_email_providers` — Get Email Provider Settings
+- `player_settings_save_email_provider` ⚠ — Save Email Provider Settings
+- `player_settings_export_emails` — Export Captured Emails
+- `player_settings_get_email_provider_resource(provider, resource)` — Get an Email Provider Resource (lists, tags, …)
+- `player_settings_validate_email_provider_field(provider, field)` — Validate an Email Provider Field
+- `player_settings_list_layer_forms(type)` — List Forms Available for a Layer (paginated)
+- `player_settings_get_layer_form_preview` — Get Layer Form Preview
+- `player_settings_get_layer_shortcode_preview` — Get Layer Shortcode Preview
+- `player_settings_list_layer_fluentcart_products` — List FluentCart Products for a Layer (paginated)
+- `player_settings_list_layer_fluentcart_coupons` — List FluentCart Coupons for a Layer (paginated)
+- `player_settings_get_layer_fluentcart_preview` — Get FluentCart Layer Preview
+
+### player_admin — Administration: the plugin's own MCP server (status, on/off, client snippets, activity log, adapter install) and the Pro license.
+
+- `player_admin_get_mcp_status` — Get the Plugin's Own MCP Status
+- `player_admin_toggle_mcp` ⚠ — Turn the Plugin's Own MCP Server On or Off
+- `player_admin_install_mcp_adapter` ⚠ 🔒 — Install the MCP Adapter Plugin
+- `player_admin_get_mcp_config_snippets` — Get MCP Client Config Snippets
+- `player_admin_get_mcp_activity` — Get the Plugin's MCP Activity Log
+- `player_admin_get_license` — Get License Status (Pro)
+- `player_admin_save_license` ⚠ — Activate a License Key (Pro)
+- `player_admin_deactivate_license` ⚠ — Deactivate the License (Pro)
+
+### player_migration — Import from other WordPress video players: list and detect sources, scan one, migrate presets, settings, media, playlists, visits and captured emails, rewrite post content to FluentPlayer, and reset a migration.
+
+- `player_migration_list_sources` — List Migration Sources (paginated)
+- `player_migration_detect_sources` — Detect Installed Video Players to Migrate From
+- `player_migration_scan_source` — Scan a Source for Items to Migrate
+- `player_migration_migrate_presets` ⚠ — Migrate Presets
+- `player_migration_migrate_settings` ⚠ — Migrate Settings
+- `player_migration_migrate_media` ⚠ — Migrate Media
+- `player_migration_migrate_playlists` ⚠ — Migrate Playlists
+- `player_migration_migrate_visits` ⚠ — Migrate Visits
+- `player_migration_migrate_email_submissions` ⚠ — Migrate Email Submissions
+- `player_migration_rewrite_content` ⚠ — Rewrite Post Content to FluentPlayer Shortcodes and Blocks
+- `player_migration_reset` ⚠ — Reset Migration (remove migrated items)
+
+### player_hosting — Video hosts connected to FluentPlayer: Bunny Stream and Bunny Storage, Cloudflare R2, Cloudflare Stream, Mux (assets, uploads, tracks and captions, live streams, signing keys, playback restrictions, delivery usage) and Gumlet (assets, uploads, live streams). Video hosts need FluentPlayer Pro and the host connected in FluentPlayer's settings. Upload routes take a multipart file from the browser; through this server create from a URL instead (Mux create asset, or media create).
+
+- `player_hosting_list_bunny_stream_libraries` — List Bunny Stream Libraries (Pro) (paginated)
+- `player_hosting_list_bunny_stream_videos` — List Bunny Stream Videos (Pro) (paginated)
+- `player_hosting_create_bunny_stream_video` — Create Bunny Stream Video (Pro)
+- `player_hosting_upload_bunny_stream_video` — Upload Bunny Stream Video (Pro)
+- `player_hosting_list_bunny_stream_collections` — List Bunny Stream Collections (Pro) (paginated)
+- `player_hosting_create_bunny_stream_collection` — Create Bunny Stream Collection (Pro)
+- `player_hosting_update_bunny_stream_video(id)` — Update Bunny Stream Video (Pro)
+- `player_hosting_delete_bunny_stream_video(id)` ⚠ — Delete Bunny Stream Video (Pro)
+- `player_hosting_update_bunny_stream_collection(id)` — Update Bunny Stream Collection (Pro)
+- `player_hosting_delete_bunny_stream_collection(id)` ⚠ — Delete Bunny Stream Collection (Pro)
+- `player_hosting_list_bunny_storage_zones` — List Bunny Storage Zones (Pro) (paginated)
+- `player_hosting_list_bunny_storage_videos` — List Bunny Storage Videos (Pro) (paginated)
+- `player_hosting_upload_bunny_storage_video` — Upload Video to Bunny Storage (Pro)
+- `player_hosting_get_bunny_storage_video` — Get Bunny Storage Video (Pro)
+- `player_hosting_create_bunny_storage_directory` — Create Bunny Storage Directory (Pro)
+- `player_hosting_delete_bunny_storage_video` ⚠ — Delete Bunny Storage Video (Pro)
+- `player_hosting_get_bunny_storage_stream` — Get Bunny Storage Stream URL (Pro)
+- `player_hosting_upload_r2_object` — Upload to Cloudflare R2 (Pro)
+- `player_hosting_list_r2_objects` — List Cloudflare R2 Objects (Pro) (paginated)
+- `player_hosting_create_r2_folder` — Create Cloudflare R2 Folder (Pro)
+- `player_hosting_delete_r2_folder` ⚠ — Delete Cloudflare R2 Folder (Pro)
+- `player_hosting_rename_r2_folder` — Rename Cloudflare R2 Folder (Pro)
+- `player_hosting_delete_r2_object` ⚠ — Delete Cloudflare R2 Object (Pro)
+- `player_hosting_create_cloudflare_stream_upload_url` — Create a Cloudflare Stream Direct-Upload URL (Pro)
+- `player_hosting_upload_cloudflare_stream_video` — Upload Video to Cloudflare Stream (Pro)
+- `player_hosting_list_cloudflare_stream_videos` — List Cloudflare Stream Videos (Pro) (paginated)
+- `player_hosting_get_cloudflare_stream_video(id)` — Get Cloudflare Stream Video (Pro)
+- `player_hosting_delete_cloudflare_stream_video(id)` ⚠ — Delete Cloudflare Stream Video (Pro)
+- `player_hosting_rename_cloudflare_stream_video(id)` — Rename Cloudflare Stream Video (Pro)
+- `player_hosting_list_mux_assets` — List Mux Assets (Pro) (paginated)
+- `player_hosting_create_mux_asset` — Create Mux Asset from a URL (Pro)
+- `player_hosting_get_mux_asset(id)` — Get Mux Asset (Pro)
+- `player_hosting_update_mux_asset(id)` — Update Mux Asset (Pro)
+- `player_hosting_delete_mux_asset(id)` ⚠ — Delete Mux Asset (Pro)
+- `player_hosting_create_mux_upload` — Create a Mux Direct Upload (Pro)
+- `player_hosting_create_mux_upload_from_attachment` — Send a Media Library Attachment to Mux (Pro)
+- `player_hosting_get_mux_upload(id)` — Get Mux Upload Status (Pro)
+- `player_hosting_create_mux_asset_track(id)` — Add a Text or Audio Track to a Mux Asset (Pro)
+- `player_hosting_generate_mux_track_subtitles(assetId, trackId)` — Generate Subtitles for a Mux Track (Pro)
+- `player_hosting_delete_mux_asset_track(assetId, trackId)` ⚠ — Delete a Mux Asset Track (Pro)
+- `player_hosting_list_mux_asset_captions(id)` — List Mux Asset Captions (Pro) (paginated)
+- `player_hosting_update_mux_asset_mp4_support(id)` — Set Mux Asset MP4 Support (Pro)
+- `player_hosting_list_mux_live_streams` — List Mux Live Streams (Pro) (paginated)
+- `player_hosting_create_mux_live_stream` — Create Mux Live Stream (Pro)
+- `player_hosting_get_mux_live_stream(id)` — Get Mux Live Stream (Pro)
+- `player_hosting_delete_mux_live_stream(id)` ⚠ — Delete Mux Live Stream (Pro)
+- `player_hosting_reset_mux_live_stream_key(id)` ⚠ — Reset a Mux Live Stream Key (Pro)
+- `player_hosting_get_mux_delivery_usage` — Get Mux Delivery Usage (Pro)
+- `player_hosting_generate_mux_signing_key` ⚠ — Generate a Mux Signing Key (Pro)
+- `player_hosting_list_mux_signing_keys` — List Mux Signing Keys (Pro) (paginated)
+- `player_hosting_save_mux_signing_key` ⚠ — Save a Mux Signing Key (Pro)
+- `player_hosting_delete_mux_signing_key(id)` ⚠ — Delete a Mux Signing Key (Pro)
+- `player_hosting_list_mux_playback_restrictions` — List Mux Playback Restrictions (Pro) (paginated)
+- `player_hosting_create_mux_playback_restriction` — Create a Mux Playback Restriction (Pro)
+- `player_hosting_delete_mux_playback_restriction(id)` ⚠ — Delete a Mux Playback Restriction (Pro)
+- `player_hosting_list_gumlet_assets` — List Gumlet Assets (Pro) (paginated)
+- `player_hosting_get_gumlet_asset(id)` — Get Gumlet Asset (Pro)
+- `player_hosting_delete_gumlet_asset(id)` ⚠ — Delete Gumlet Asset (Pro)
+- `player_hosting_get_gumlet_asset_status(id)` — Get Gumlet Asset Processing Status (Pro)
+- `player_hosting_upload_gumlet_asset` — Upload to Gumlet (Pro)
+- `player_hosting_rename_gumlet_asset(id)` — Rename Gumlet Asset (Pro)
+- `player_hosting_create_gumlet_live_stream` — Create Gumlet Live Stream (Pro)
+- `player_hosting_get_gumlet_live_stream(id)` — Get Gumlet Live Stream (Pro)
+- `player_hosting_delete_gumlet_live_stream(id)` ⚠ — Delete Gumlet Live Stream (Pro)
 
 ## Server built-ins
 

@@ -67,8 +67,8 @@ describe('individual tool names', () => {
     expect(lists.list_lists).toBe('crm_lists_list');
     const cart = PRODUCTS.find((p) => p.key === 'fluentcart')!;
     const reports = individualNamesFor(cart.tools.find((t) => t.name === 'cart_reports')!);
-    // report_overview: "report" is an area word and NOT position-protected.
-    expect(reports.report_overview).toBe('cart_reports_overview');
+    // get_overview: "get" is the leading verb; the area word "reports" is not part of the name.
+    expect(reports.get_overview).toBe('cart_reports_get_overview');
   });
 
   it('honor an explicit toolName override (external-API name pinning)', () => {

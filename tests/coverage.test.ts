@@ -3,6 +3,7 @@
  *  one tool action, and the surface stays within its design constraints. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_LOCKED_TOOLS } from '../src/core/config.js';
 import { annotationsFor } from '../src/core/tool-factory.js';
 import { PRODUCTS } from '../src/products/index.js';
 
@@ -120,6 +121,41 @@ describe('overall surface', () => {
     expect(actions.save_event_cart_settings).toMatchObject({ method: 'POST', path: '/calendars/{id}/events/{event_id}/cart-settings', destructive: true, requiredBody: ['settings'] });
     expect(actions.create_cart_product).toMatchObject({ method: 'POST', path: '/integrations/create/cart-product', destructive: true, requiredBody: ['title', 'price'] });
     expect(actions.list_cart_products).toMatchObject({ method: 'GET', path: '/integrations/options/cart-products', destructive: false });
+  });
+
+  it('FluentPlayer credential, code, migration and permanent-delete operations are gated', () => {
+    const player = PRODUCTS.find((p) => p.key === 'fluentplayer')!;
+    const def = (tool: string, action: string) => {
+      const d = player.tools.find((t) => t.name === tool)?.actions[action];
+      if (!d) throw new Error(`${tool}.${action} not found`);
+      return d;
+    };
+    for (const [tool, action] of [
+      ['player_settings', 'reset_settings'],
+      ['player_settings', 'save_integration_settings'],
+      ['player_settings', 'save_email_provider'],
+      ['player_admin', 'toggle_mcp'],
+      ['player_admin', 'install_mcp_adapter'],
+      ['player_admin', 'save_license'],
+      ['player_migration', 'migrate_media'],
+      ['player_migration', 'rewrite_content'],
+      ['player_migration', 'reset_migration'],
+      ['player_media', 'force_delete_media'],
+      ['player_media', 'bulk_action_media'],
+      ['player_playlists', 'force_delete_playlist'],
+      ['player_hosting', 'generate_mux_signing_key'],
+      ['player_hosting', 'reset_mux_live_stream_key'],
+      ['player_hosting', 'delete_mux_asset'],
+    ] as const) {
+      expect(def(tool, action).destructive, `${tool}.${action}`).toBe(true);
+    }
+    // Reads and ordinary authoring stay ungated.
+    expect(def('player_media', 'list_media').destructive).toBe(false);
+    expect(def('player_media', 'update_media').destructive).toBe(false);
+    expect(def('player_analytics', 'get_item_performance_over_time')).toMatchObject({
+      method: 'GET', path: '/analytics/performance-over-time/{scope}/{id}', destructive: false,
+    });
+    expect(DEFAULT_LOCKED_TOOLS).toContain('player_admin_install_mcp_adapter');
   });
 
   it('FluentAffiliate writes that would clear or disable on a missing key require it', () => {

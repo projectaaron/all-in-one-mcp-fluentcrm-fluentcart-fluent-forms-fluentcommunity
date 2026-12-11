@@ -1,8 +1,8 @@
 # Tool surface design
 
-How 1,809 REST endpoints across eight products (FluentCRM 365,
-FluentCart 438, WP Social Ninja 126, Fluent Forms 91, FluentCommunity 278,
-Fluent Support 253, FluentBooking 142, FluentAffiliate 116) become **1,809 individualized MCP tools plus a fast map** without losing coverage or
+How 2,049 REST endpoints across nine products (FluentCRM 365,
+FluentCart 502, WP Social Ninja 126, Fluent Forms 91, FluentCommunity 278,
+Fluent Support 253, FluentBooking 142, FluentAffiliate 116, FluentPlayer 161) become **2,049 individualized MCP tools plus a fast map** without losing coverage or
 maintainability. Companion documents: `TOOL_MAP.md` (one line per tool,
 generated), `TOOL_CATALOG.md` (area-level classes + examples, generated),
 `PROJECT_MAP.md` (where the code lives), `api-reference/` (the endpoint
@@ -90,10 +90,11 @@ clients that can't handle a large tool list. Same specs, same handlers, same
 gating; only the registration differs (`src/core/tool-factory.ts` vs
 `src/core/action-tools.ts`, both funneling into a shared `executeAction`).
 
-**Responses** are `structuredContent` conforming to one shared
-`outputSchema` — `{ok, status, action, data, pagination?, note?}` with
+**Responses** are `structuredContent` of one shared shape —
+`{ok, status, action, data, pagination?, note?}` (no per-tool
+`outputSchema` since 1.9.0: it was half of `tools/list`) with
 `data` deliberately open-shaped (the upstream response shapes vary per
-endpoint and version; faithfully passing them through beats maintaining 1,809
+endpoint and version; faithfully passing them through beats maintaining 2,049
 brittle schemas) — plus a one-line text summary ("12 of 481 orders,
 page 1"). Errors return `isError` with an actionable message (what failed,
 likely cause, what to try).
@@ -125,8 +126,8 @@ likely cause, what to try).
   Notable catches: FluentCRM's `reset_database` (full CRM wipe) and
   FluentCart's `regenerate_license_key` are confirm-gated, as is every operation that
   installs/activates plugin code, grants manager rights or permissions, or
-  mints an API key. 329 of 1,809 endpoint actions classify as destructive (330 tools with `crm_contacts_bulk_action_by_filter`).
-- **Locked tools — a tier above `confirm`.** Seventeen operations have no
+  mints an API key. 400 of 2,049 endpoint actions classify as destructive (401 tools with `crm_contacts_bulk_action_by_filter`).
+- **Locked tools — a tier above `confirm`.** Eighteen operations have no
   legitimate agent use and refuse unconditionally (server-side, both modes):
   `crm_settings_reset_database`, `crm_contacts_delete_contacts`,
   `crm_settings_delete_rest_key`, `crm_settings_test_delete_request`,
@@ -221,10 +222,10 @@ each area's endpoints are its individual tools) — or 46 in grouped mode.
   with tool search find `cart_orders_refund` directly. The cost — a large
   `tools/list` — is paid once by clients with deferred tool loading and
   avoided entirely via the grouped fallback.
-- **The map is a tool, not just a document.** Descriptions of 1,809 tools are
+- **The map is a tool, not just a document.** Descriptions of 2,049 tools are
   no substitute for an index: `tool_map` gives a session the whole surface
   in ~50 lines, then exact per-area detail on demand — cheaper than reading
-  1,809 schemas and faster than guessing names.
+  2,049 schemas and faster than guessing names.
 - **Area prefix stays in the name.** The docs' resource groups are still
   the natural seams; keeping *area = docs page = generated reference file*
   as the name prefix preserves the stable correspondence (splitting only
@@ -240,7 +241,7 @@ each area's endpoints are its individual tools) — or 46 in grouped mode.
   sessions (documented in `api-reference/auth.md`); with Application
   Passwords most calls will 401. They exist for endpoint coverage and for
   sites with custom auth setups; their descriptions say so plainly.
-- **Open-shaped `body`/`query`.** Full Zod modeling of 1,809 request bodies
+- **Open-shaped `body`/`query`.** Full Zod modeling of 2,049 request bodies
   would be enormous, drift-prone, and mostly redundant — WordPress validates
   server-side and our references document every schema. Zod validates the
   envelope (path params, param types, confirm gating); the per-endpoint
@@ -267,3 +268,18 @@ each area's endpoints are its individual tools) — or 46 in grouped mode.
 3. `scripts/gen-tool-catalog.mjs` renders `TOOL_MAP.md` and
    `TOOL_CATALOG.md` from the same specs, so the human map can't drift from
    the real surface.
+
+## Lean mode (2026-12-11)
+
+A third surface, `lean`, serves every operation through 7 tools:
+`tool_map`, `verify_setup`, `support_report`, `describe_tool` and the
+runners `run_read`, `run_write`, `run_destructive`. The individual tools are
+still built (same handlers, same schemas, same gates) but registered on a
+capture object instead of the MCP server (`src/core/lean.ts`); a runner
+looks the operation up, checks it belongs to its class, refuses unknown
+parameters, validates the arguments against the operation's own Zod shape
+and calls the captured handler. Splitting the runner by class keeps MCP
+annotations truthful, so clients still prompt before destructive calls.
+`tools/list` shrinks from ~3.3 MB (6.8 MB before 1.9.0 dropped the
+per-tool `outputSchema`) to ~6.7 KB. The WordPress plugin `all-in-one-mcp-for-fluent-suite` uses the
+same idea natively (Abilities API + MCP Adapter, 6 tools).

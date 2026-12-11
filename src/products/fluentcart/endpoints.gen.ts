@@ -247,6 +247,106 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/orders/price",
       "summary": "Price Order",
       "destructive": false
+    },
+    "resend_receipt": {
+      "op": "orders/resend-receipt",
+      "method": "POST",
+      "path": "/orders/{order}/resend-receipt",
+      "summary": "Resend Order Receipt",
+      "destructive": true,
+      "bodyNote": "Emails the order receipt to the customer again. Requires confirm:true."
+    },
+    "resync_refund": {
+      "op": "orders/resync-refund",
+      "method": "POST",
+      "path": "/orders/{order_id}/refund/{transaction_id}/resync",
+      "summary": "Resync Refund Status From Gateway",
+      "destructive": true,
+      "bodyNote": "Asks the payment gateway for the refund's current state and updates the transaction and order to match. Requires confirm:true."
+    },
+    "list_shipments": {
+      "op": "orders/list-shipments",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "List Order Shipments",
+      "destructive": false
+    },
+    "quote_shipment": {
+      "op": "orders/quote-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/quote",
+      "summary": "Quote Shipment Rates",
+      "destructive": true,
+      "requiredBody": [
+        "items"
+      ],
+      "bodyNote": "items: [{order_item_id, qty}]; optional carrier_slug. Writes nothing, but each quote spends the carrier account's API quota. Requires confirm:true."
+    },
+    "create_shipment": {
+      "op": "orders/create-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments",
+      "summary": "Create Shipment",
+      "destructive": true,
+      "requiredBody": [
+        "items"
+      ],
+      "bodyNote": "items: [{order_item_id, qty}] (whole numbers); optional carrier_slug, carrier_name, tracking_number, tracking_url, notes, notify_customer, shipped_at, cost, cost_currency, selected_rate_id (from quote_shipment — buys that label with the carrier). Can email the customer. Requires confirm:true."
+    },
+    "recheck_unconfirmed_shipment": {
+      "op": "orders/recheck-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/recheck-unconfirmed",
+      "summary": "Recheck Unconfirmed Shipment",
+      "destructive": true,
+      "requiredBody": [
+        "unconfirmed_id"
+      ],
+      "bodyNote": "Re-asks the carrier whether an unconfirmed label purchase went through (spends carrier quota). Requires confirm:true."
+    },
+    "dismiss_unconfirmed_shipment": {
+      "op": "orders/dismiss-unconfirmed-shipment",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/dismiss-unconfirmed",
+      "summary": "Dismiss Unconfirmed Shipment",
+      "destructive": true,
+      "requiredBody": [
+        "unconfirmed_id"
+      ],
+      "bodyNote": "Drops the record of an unconfirmed label purchase; if the carrier did charge for it, the label is no longer tracked here. Requires confirm:true."
+    },
+    "update_shipment": {
+      "op": "orders/update-shipment",
+      "method": "PUT",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Update Shipment Status",
+      "destructive": true,
+      "requiredBody": [
+        "status"
+      ],
+      "bodyNote": "status: a FluentCart shipment status; changes the order's shipping status and can notify the customer. Requires confirm:true."
+    },
+    "delete_shipment": {
+      "op": "orders/delete-shipment",
+      "method": "DELETE",
+      "path": "/orders/{order_id}/shipments/{shipment_id}",
+      "summary": "Shipment",
+      "destructive": true
+    },
+    "refresh_shipment_tracking": {
+      "op": "orders/refresh-shipment-tracking",
+      "method": "POST",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/refresh-tracking",
+      "summary": "Refresh Shipment Tracking",
+      "destructive": true,
+      "bodyNote": "Pulls tracking from the carrier and re-derives the order's shipping status (spends carrier quota). Requires confirm:true."
+    },
+    "get_shipment_label": {
+      "op": "orders/get-shipment-label",
+      "method": "GET",
+      "path": "/orders/{order_id}/shipments/{shipment_id}/label",
+      "summary": "Shipment Label",
+      "destructive": false
     }
   },
   "cart_products": {
@@ -404,7 +504,8 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "method": "GET",
       "path": "/products/suggest-sku",
       "summary": "Suggest SKU",
-      "destructive": false
+      "destructive": false,
+      "bodyNote": "Pass query: {\"title\": \"<product title>\"}, optional \"variant_title\" and \"exclude_id\". Without title FluentCart answers 422."
     },
     "sync_taxonomy_terms": {
       "op": "products/sync-taxonomy-terms",
@@ -477,6 +578,97 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/products/variants/{variantId}/tax-exempt",
       "summary": "Update Variant Tax Settings",
       "destructive": false
+    },
+    "list_reviews": {
+      "op": "products/list-reviews",
+      "method": "GET",
+      "path": "/reviews",
+      "summary": "List Product Reviews",
+      "destructive": false
+    },
+    "create_review": {
+      "op": "products/create-review",
+      "method": "POST",
+      "path": "/reviews",
+      "summary": "Create Product Review",
+      "destructive": false,
+      "requiredBody": [
+        "post_id",
+        "content",
+        "reviewer_name"
+      ],
+      "bodyNote": "Admin-authored review: post_id (product), content, reviewer_name; optional reviewer_email, title, rating (0-5), status, is_verified (0/1), item_id."
+    },
+    "get_review_stats": {
+      "op": "products/get-review-stats",
+      "method": "GET",
+      "path": "/reviews/stats",
+      "summary": "Review Stats",
+      "destructive": false
+    },
+    "get_review": {
+      "op": "products/get-review",
+      "method": "GET",
+      "path": "/reviews/{id}",
+      "summary": "Product Review",
+      "destructive": false
+    },
+    "update_review": {
+      "op": "products/update-review",
+      "method": "PUT",
+      "path": "/reviews/{id}",
+      "summary": "Update Product Review",
+      "destructive": false,
+      "bodyNote": "Any of rating, title, content, status, is_verified; omitted keys stay."
+    },
+    "delete_review": {
+      "op": "products/delete-review",
+      "method": "DELETE",
+      "path": "/reviews/{id}",
+      "summary": "Product Review",
+      "destructive": true
+    },
+    "bulk_review_action": {
+      "op": "products/bulk-review-action",
+      "method": "POST",
+      "path": "/reviews/bulk-action",
+      "summary": "Bulk Review Action",
+      "destructive": true,
+      "requiredBody": [
+        "action_type",
+        "review_ids"
+      ],
+      "bodyNote": "action_type (e.g. approve, unapprove, spam, trash, delete); review_ids: [ids]. Requires confirm:true."
+    },
+    "reply_to_review": {
+      "op": "products/reply-to-review",
+      "method": "POST",
+      "path": "/reviews/{id}/reply",
+      "summary": "Reply To Product Review",
+      "destructive": false,
+      "requiredBody": [
+        "content"
+      ],
+      "bodyNote": "Publishes a store reply under the review."
+    },
+    "delete_review_reply": {
+      "op": "products/delete-review-reply",
+      "method": "DELETE",
+      "path": "/reviews/{reviewId}/replies/{replyId}",
+      "summary": "Review Reply",
+      "destructive": true
+    },
+    "bulk_reply_to_reviews": {
+      "op": "products/bulk-reply-to-reviews",
+      "method": "POST",
+      "path": "/reviews/bulk-reply",
+      "summary": "Bulk Reply To Reviews",
+      "destructive": true,
+      "requiredBody": [
+        "review_ids",
+        "content"
+      ],
+      "bodyNote": "Publishes the same reply under every listed review. Requires confirm:true."
     }
   },
   "cart_product_variants": {
@@ -827,6 +1019,14 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/customers/{customerId}",
       "summary": "Update Customer",
       "destructive": false
+    },
+    "mark_email_verified": {
+      "op": "customers/mark-email-verified",
+      "method": "POST",
+      "path": "/customers/{customerId}/mark-email-verified",
+      "summary": "Mark Customer Email Verified",
+      "destructive": true,
+      "bodyNote": "Marks the customer's pending email change as verified without the customer confirming it (and can merge linked duplicate customers). Requires confirm:true."
     }
   },
   "cart_coupons": {
@@ -913,6 +1113,53 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/coupons/{id}",
       "summary": "Update Coupon",
       "destructive": false
+    },
+    "list_pricing_rules": {
+      "op": "coupons/list-pricing-rules",
+      "method": "GET",
+      "path": "/pricing_rules",
+      "summary": "List Pricing Rules",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "create_pricing_rule": {
+      "op": "coupons/create-pricing-rule",
+      "method": "POST",
+      "path": "/pricing_rules",
+      "summary": "Create Pricing Rule",
+      "destructive": true,
+      "bodyNote": "Creates an automatic price/discount rule applied at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "get_pricing_rule": {
+      "op": "coupons/get-pricing-rule",
+      "method": "GET",
+      "path": "/pricing_rules/{id}",
+      "summary": "Pricing Rule",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "update_pricing_rule": {
+      "op": "coupons/update-pricing-rule",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}",
+      "summary": "Update Pricing Rule",
+      "destructive": true,
+      "bodyNote": "Changes an automatic price/discount rule. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "delete_pricing_rule": {
+      "op": "coupons/delete-pricing-rule",
+      "method": "DELETE",
+      "path": "/pricing_rules/{id}",
+      "summary": "Pricing Rule",
+      "destructive": true
+    },
+    "update_pricing_rule_status": {
+      "op": "coupons/update-pricing-rule-status",
+      "method": "PUT",
+      "path": "/pricing_rules/{id}/status",
+      "summary": "Update Pricing Rule Status",
+      "destructive": true,
+      "bodyNote": "Turns an automatic price/discount rule on or off. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
     }
   },
   "cart_subscriptions": {
@@ -1347,13 +1594,6 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Update Zone Order",
       "destructive": false
     },
-    "get_shipping_class_profile": {
-      "op": "shipping/get-shipping-class-profile",
-      "method": "GET",
-      "path": "/shipping/classes/{id}/profile",
-      "summary": "Get Shipping Class Profile",
-      "destructive": false
-    },
     "get_shipping_packages": {
       "op": "shipping/get-shipping-packages",
       "method": "GET",
@@ -1373,6 +1613,37 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "method": "POST",
       "path": "/shipping/packages",
       "summary": "Save Shipping Packages",
+      "destructive": false
+    },
+    "list_carriers": {
+      "op": "shipping/list-carriers",
+      "method": "GET",
+      "path": "/shipping/carriers",
+      "summary": "List Shipping Carriers",
+      "destructive": false,
+      "bodyNote": "Returns each carrier's settings blob, which can include API credentials — do not repeat them back."
+    },
+    "update_carrier_settings": {
+      "op": "shipping/update-carrier-settings",
+      "method": "PUT",
+      "path": "/shipping/carriers/{slug}/settings",
+      "summary": "Update Shipping Carrier Settings",
+      "destructive": true,
+      "bodyNote": "Saves a carrier's settings (API credentials, accounts, defaults); send the carrier's settings object from list_carriers. Requires confirm:true."
+    },
+    "run_carrier_action": {
+      "op": "shipping/run-carrier-action",
+      "method": "POST",
+      "path": "/shipping/carriers/{slug}/actions/{carrier_action}",
+      "summary": "Run Shipping Carrier Action",
+      "destructive": true,
+      "bodyNote": "Runs a carrier-defined action (for example connect or test); what it does depends on the carrier. Requires confirm:true."
+    },
+    "get_carrier_options": {
+      "op": "shipping/get-carrier-options",
+      "method": "GET",
+      "path": "/shipping/carrier-options",
+      "summary": "Carrier Options For Shipments",
       "destructive": false
     }
   },
@@ -1657,6 +1928,85 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/settings/modules/turnstile/verify",
       "summary": "Verify Turnstile Keys",
       "destructive": false
+    },
+    "save_checkout_field_order": {
+      "op": "settings/save-checkout-field-order",
+      "method": "POST",
+      "path": "/checkout-fields/save-field-order",
+      "summary": "Save Checkout Field Order",
+      "destructive": false,
+      "requiredBody": [
+        "section",
+        "order"
+      ],
+      "bodyNote": "section: the address section key (e.g. billing, shipping); order: the field keys in display order."
+    },
+    "test_payment_method_connection": {
+      "op": "settings/test-payment-method-connection",
+      "method": "POST",
+      "path": "/settings/payment-methods/test-connection",
+      "summary": "Test Payment Method Connection",
+      "destructive": true,
+      "requiredBody": [
+        "method",
+        "mode"
+      ],
+      "bodyNote": "method: payment method key (e.g. stripe); mode: test or live. Calls the gateway with the stored credentials. Requires confirm:true."
+    },
+    "enable_mcp_hub": {
+      "op": "settings/enable-mcp-hub",
+      "method": "POST",
+      "path": "/settings/mcp/enable-hub",
+      "summary": "Enable FluentHub MCP Server",
+      "destructive": true,
+      "bodyNote": "Privilege change: turns on the FluentHub MCP server (a second AI control surface); optional target (default hub). Needs manage_options. Requires confirm:true."
+    },
+    "get_multi_currency": {
+      "op": "settings/get-multi-currency",
+      "method": "GET",
+      "path": "/settings/multi-currency",
+      "summary": "Multi-Currency Settings",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "save_multi_currency": {
+      "op": "settings/save-multi-currency",
+      "method": "POST",
+      "path": "/settings/multi-currency",
+      "summary": "Save Multi-Currency Settings",
+      "destructive": true,
+      "bodyNote": "Changes which currencies shoppers see and pay in. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "get_currency_rates": {
+      "op": "settings/get-currency-rates",
+      "method": "GET",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Currency Exchange Rates",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "save_currency_rates": {
+      "op": "settings/save-currency-rates",
+      "method": "POST",
+      "path": "/settings/multi-currency/rates",
+      "summary": "Save Currency Exchange Rates",
+      "destructive": true,
+      "bodyNote": "Changes the exchange rates used to price orders in other currencies. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "add_s3_compatible_storage": {
+      "op": "settings/add-s3-compatible-storage",
+      "method": "POST",
+      "path": "/settings/storage-drivers/s3-compatible",
+      "summary": "Add S3-Compatible Storage Provider",
+      "destructive": true,
+      "bodyNote": "Stores credentials for an S3-compatible bucket (DigitalOcean Spaces, Wasabi, Backblaze B2, MinIO) used for downloadable files. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "delete_s3_compatible_storage": {
+      "op": "settings/delete-s3-compatible-storage",
+      "method": "DELETE",
+      "path": "/settings/storage-drivers/s3-compatible/{id}",
+      "summary": "S3-Compatible Storage Provider",
+      "destructive": true
     }
   },
   "cart_email_notifications": {
@@ -1775,20 +2125,6 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Country Heat Map",
       "destructive": false
     },
-    "customer_report": {
-      "op": "reports/customer-report",
-      "method": "GET",
-      "path": "/reports/customer-report",
-      "summary": "Get Customer Report",
-      "destructive": false
-    },
-    "daily_signups": {
-      "op": "reports/daily-signups",
-      "method": "GET",
-      "path": "/reports/daily-signups",
-      "summary": "Get Daily Signups",
-      "destructive": false
-    },
     "dashboard_stats": {
       "op": "reports/dashboard-stats",
       "method": "GET",
@@ -1801,13 +2137,6 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "method": "GET",
       "path": "/reports/fetch-new-vs-returning-customer",
       "summary": "Get New vs Returning Customers",
-      "destructive": false
-    },
-    "fetch_order_by_group": {
-      "op": "reports/fetch-order-by-group",
-      "method": "GET",
-      "path": "/reports/fetch-order-by-group",
-      "summary": "Get Orders by Group",
       "destructive": false
     },
     "fetch_report_by_day_and_hour": {
@@ -1831,13 +2160,6 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Top Sold Products",
       "destructive": false
     },
-    "fetch_top_sold_variants": {
-      "op": "reports/fetch-top-sold-variants",
-      "method": "GET",
-      "path": "/reports/fetch-top-sold-variants",
-      "summary": "Get Top Sold Variants",
-      "destructive": false
-    },
     "future_renewals": {
       "op": "reports/future-renewals",
       "method": "GET",
@@ -1845,18 +2167,11 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Future Renewals",
       "destructive": false
     },
-    "get_dashboard_summary": {
-      "op": "reports/get-dashboard-summary",
-      "method": "GET",
-      "path": "/reports/get-dashboard-summary",
-      "summary": "Get Dashboard Summary",
-      "destructive": false
-    },
     "get_overview": {
       "op": "reports/get-overview",
       "method": "GET",
       "path": "/reports/overview",
-      "summary": "Get Revenue Overview",
+      "summary": "Get Reports Overview",
       "destructive": false
     },
     "get_recent_activities": {
@@ -1891,7 +2206,7 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "op": "reports/license-chart",
       "method": "GET",
       "path": "/reports/license-chart",
-      "summary": "Get License Line Chart",
+      "summary": "Get License Chart",
       "destructive": false
     },
     "license_pie_chart": {
@@ -1929,69 +2244,6 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Order Value Distribution",
       "destructive": false
     },
-    "product_performance": {
-      "op": "reports/product-performance",
-      "method": "GET",
-      "path": "/reports/product-performance",
-      "summary": "Get Product Performance",
-      "destructive": false
-    },
-    "product_report": {
-      "op": "reports/product-report",
-      "method": "GET",
-      "path": "/reports/product-report",
-      "summary": "Get Product Report",
-      "destructive": false
-    },
-    "quick_order_stats": {
-      "op": "reports/quick-order-stats",
-      "method": "GET",
-      "path": "/reports/quick-order-stats",
-      "summary": "Get Quick Order Stats",
-      "destructive": false
-    },
-    "refund_chart": {
-      "op": "reports/refund-chart",
-      "method": "GET",
-      "path": "/reports/refund-chart",
-      "summary": "Get Refund Chart",
-      "destructive": false
-    },
-    "refund_data_by_group": {
-      "op": "reports/refund-data-by-group",
-      "method": "GET",
-      "path": "/reports/refund-data-by-group",
-      "summary": "Get Refund Data by Group",
-      "destructive": false
-    },
-    "report_overview": {
-      "op": "reports/report-overview",
-      "method": "GET",
-      "path": "/reports/report-overview",
-      "summary": "Get Report Overview",
-      "destructive": false
-    },
-    "retention_chart": {
-      "op": "reports/retention-chart",
-      "method": "GET",
-      "path": "/reports/retention-chart",
-      "summary": "Get Retention Chart",
-      "destructive": false
-    },
-    "revenue_by_group": {
-      "op": "reports/revenue-by-group",
-      "method": "GET",
-      "path": "/reports/revenue-by-group",
-      "summary": "Get Revenue by Group",
-      "destructive": false
-    },
-    "sales_growth": {
-      "op": "reports/sales-growth",
-      "method": "GET",
-      "path": "/reports/sales-growth",
-      "summary": "Get Sales Growth",
-      "destructive": false
-    },
     "sales_growth_chart": {
       "op": "reports/sales-growth-chart",
       "method": "GET",
@@ -1999,32 +2251,11 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Sales Growth Chart",
       "destructive": false
     },
-    "sales_report": {
-      "op": "reports/sales-report",
-      "method": "GET",
-      "path": "/reports/sales-report",
-      "summary": "Get Sales Report",
-      "destructive": false
-    },
-    "search_repeat_customer": {
-      "op": "reports/search-repeat-customer",
-      "method": "GET",
-      "path": "/reports/search-repeat-customer",
-      "summary": "Search Repeat Customers",
-      "destructive": false
-    },
     "sources": {
       "op": "reports/sources",
       "method": "GET",
       "path": "/reports/sources",
       "summary": "Get Source Report",
-      "destructive": false
-    },
-    "subscription_chart": {
-      "op": "reports/subscription-chart",
-      "method": "GET",
-      "path": "/reports/subscription-chart",
-      "summary": "Get Subscription Chart",
       "destructive": false
     },
     "subscription_cohorts": {
@@ -2041,19 +2272,224 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Get Subscription Retention",
       "destructive": false
     },
-    "top_products_sold": {
-      "op": "reports/top-products-sold",
-      "method": "GET",
-      "path": "/reports/top-products-sold",
-      "summary": "Get Top Products Sold",
-      "destructive": false
-    },
     "weeks_between_refund": {
       "op": "reports/weeks-between-refund",
       "method": "GET",
       "path": "/reports/weeks-between-refund",
       "summary": "Get Weeks Between Refund",
       "destructive": false
+    },
+    "channel_rules": {
+      "op": "reports/channel-rules",
+      "method": "GET",
+      "path": "/reports/channel-rules",
+      "summary": "Get Channel Rules",
+      "destructive": false
+    },
+    "coupon_overview": {
+      "op": "reports/coupon-overview",
+      "method": "GET",
+      "path": "/reports/coupon-overview",
+      "summary": "Get Coupon Overview",
+      "destructive": false
+    },
+    "coupons": {
+      "op": "reports/coupons",
+      "method": "GET",
+      "path": "/reports/coupons",
+      "summary": "Get Coupons",
+      "destructive": false
+    },
+    "customer_insights": {
+      "op": "reports/customer-insights",
+      "method": "GET",
+      "path": "/reports/customer-insights",
+      "summary": "Get Customer Insights",
+      "destructive": false
+    },
+    "customer_overview": {
+      "op": "reports/customer-overview",
+      "method": "GET",
+      "path": "/reports/customer-overview",
+      "summary": "Get Customer Overview",
+      "destructive": false
+    },
+    "customer_repeat": {
+      "op": "reports/customer-repeat",
+      "method": "GET",
+      "path": "/reports/customer-repeat",
+      "summary": "Get Customer Repeat Purchases",
+      "destructive": false
+    },
+    "customer_segment_customers": {
+      "op": "reports/customer-segment-customers",
+      "method": "GET",
+      "path": "/reports/customer-segment-customers",
+      "summary": "Get Customer Segment Customers",
+      "destructive": false
+    },
+    "customer_segments": {
+      "op": "reports/customer-segments",
+      "method": "GET",
+      "path": "/reports/customer-segments",
+      "summary": "Get Customer Segments",
+      "destructive": false
+    },
+    "customer_value": {
+      "op": "reports/customer-value",
+      "method": "GET",
+      "path": "/reports/customer-value",
+      "summary": "Get Customer Value",
+      "destructive": false
+    },
+    "failed_orders": {
+      "op": "reports/failed-orders",
+      "method": "GET",
+      "path": "/reports/failed-orders",
+      "summary": "Get Failed Orders",
+      "destructive": false
+    },
+    "installments": {
+      "op": "reports/installments",
+      "method": "GET",
+      "path": "/reports/installments",
+      "summary": "Get Installments",
+      "destructive": false
+    },
+    "installments_at_risk": {
+      "op": "reports/installments-at-risk",
+      "method": "GET",
+      "path": "/reports/installments/at-risk",
+      "summary": "Get Installments at Risk",
+      "destructive": false
+    },
+    "installments_variations": {
+      "op": "reports/installments-variations",
+      "method": "GET",
+      "path": "/reports/installments/variations",
+      "summary": "Get Installments by Variation",
+      "destructive": false
+    },
+    "locations": {
+      "op": "reports/locations",
+      "method": "GET",
+      "path": "/reports/locations",
+      "summary": "Get Locations",
+      "destructive": false
+    },
+    "order_mix": {
+      "op": "reports/order-mix",
+      "method": "GET",
+      "path": "/reports/order-mix",
+      "summary": "Get Order Mix",
+      "destructive": false
+    },
+    "payment_methods": {
+      "op": "reports/payment-methods",
+      "method": "GET",
+      "path": "/reports/payment-methods",
+      "summary": "Get Payment Methods",
+      "destructive": false
+    },
+    "payment_methods_disputes": {
+      "op": "reports/payment-methods-disputes",
+      "method": "GET",
+      "path": "/reports/payment-methods/disputes",
+      "summary": "Get Payment Method Disputes",
+      "destructive": false
+    },
+    "payment_methods_methods": {
+      "op": "reports/payment-methods-methods",
+      "method": "GET",
+      "path": "/reports/payment-methods/methods",
+      "summary": "Get Payment Method Types",
+      "destructive": false
+    },
+    "product_comparison": {
+      "op": "reports/product-comparison",
+      "method": "GET",
+      "path": "/reports/product-comparison",
+      "summary": "Get Product Comparison",
+      "destructive": false
+    },
+    "product_comparison_launch": {
+      "op": "reports/product-comparison-launch",
+      "method": "GET",
+      "path": "/reports/product-comparison-launch",
+      "summary": "Get Product Comparison Since Launch",
+      "destructive": false
+    },
+    "product_detail": {
+      "op": "reports/product-detail",
+      "method": "GET",
+      "path": "/reports/product-detail",
+      "summary": "Get Product Detail",
+      "destructive": false
+    },
+    "product_sales": {
+      "op": "reports/product-sales",
+      "method": "GET",
+      "path": "/reports/product-sales",
+      "summary": "Get Product Sales",
+      "destructive": false
+    },
+    "refunds_overview": {
+      "op": "reports/refunds-overview",
+      "method": "GET",
+      "path": "/reports/refunds-overview",
+      "summary": "Get Refunds Overview",
+      "destructive": false
+    },
+    "source_channels": {
+      "op": "reports/source-channels",
+      "method": "GET",
+      "path": "/reports/source-channels",
+      "summary": "Get Source Channels",
+      "destructive": false
+    },
+    "subscription_health": {
+      "op": "reports/subscription-health",
+      "method": "GET",
+      "path": "/reports/subscription-health",
+      "summary": "Get Subscription Health",
+      "destructive": false
+    },
+    "subscription_rebuys": {
+      "op": "reports/subscription-rebuys",
+      "method": "GET",
+      "path": "/reports/subscription-rebuys",
+      "summary": "Get Subscription Rebuys",
+      "destructive": false
+    },
+    "subscription_variations": {
+      "op": "reports/subscription-variations",
+      "method": "GET",
+      "path": "/reports/subscription-variations",
+      "summary": "Get Subscription Variations",
+      "destructive": false
+    },
+    "subscriptions_overview": {
+      "op": "reports/subscriptions-overview",
+      "method": "GET",
+      "path": "/reports/subscriptions-overview",
+      "summary": "Get Subscriptions Overview",
+      "destructive": false
+    },
+    "product_comparison_subscriptions": {
+      "op": "reports/product-comparison-subscriptions",
+      "method": "GET",
+      "path": "/reports/product-comparison-subscriptions",
+      "summary": "Product Comparison: Subscriptions",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "product_comparison_overlap": {
+      "op": "reports/product-comparison-overlap",
+      "method": "GET",
+      "path": "/reports/product-comparison-overlap",
+      "summary": "Product Comparison: Customer Overlap",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
     }
   },
   "cart_integrations": {
@@ -2111,7 +2547,8 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "method": "GET",
       "path": "/integration/global-settings",
       "summary": "Global Integration Settings",
-      "destructive": false
+      "destructive": false,
+      "bodyNote": "Pass query: {\"settings_key\": \"<integration slug>\"} (from cart_integrations_list_addons). Without a registered key FluentCart answers 422."
     },
     "install_addon_plugin": {
       "op": "integration/install-addon-plugin",
@@ -2295,11 +2732,18 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Generate Retention Snapshots",
       "destructive": false
     },
-    "retention_snapshots_status": {
-      "op": "reports/retention-snapshots-status",
-      "method": "GET",
-      "path": "/reports/retention-snapshots/status",
-      "summary": "Check Retention Snapshot Status",
+    "retention_snapshots_step": {
+      "op": "reports/retention-snapshots-step",
+      "method": "POST",
+      "path": "/reports/retention-snapshots/step",
+      "summary": "Retention Snapshot Step",
+      "destructive": false
+    },
+    "save_channel_rules": {
+      "op": "reports/save-channel-rules",
+      "method": "POST",
+      "path": "/reports/channel-rules",
+      "summary": "Save Channel Rules",
       "destructive": false
     },
     "attach_note_to_order": {
@@ -2507,6 +2951,76 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/public/product-search",
       "summary": "Search Products",
       "destructive": false
+    },
+    "list_product_reviews": {
+      "op": "public-shop/list-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/{postId}",
+      "summary": "List Published Reviews For A Product",
+      "destructive": false
+    },
+    "get_product_rating_summary": {
+      "op": "public-shop/get-product-rating-summary",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/summary",
+      "summary": "Product Rating Summary",
+      "destructive": false
+    },
+    "list_all_product_reviews": {
+      "op": "public-shop/list-all-product-reviews",
+      "method": "GET",
+      "path": "/public/reviews/all",
+      "summary": "List Published Reviews Across Products",
+      "destructive": false
+    },
+    "list_review_replies": {
+      "op": "public-shop/list-review-replies",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/replies",
+      "summary": "List Review Replies",
+      "destructive": false
+    },
+    "get_review_modal": {
+      "op": "public-shop/get-review-modal",
+      "method": "GET",
+      "path": "/public/reviews/{postId}/{reviewId}/modal",
+      "summary": "Review Modal View",
+      "destructive": false
+    },
+    "submit_review": {
+      "op": "public-shop/submit-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}",
+      "summary": "Submit A Review As The Current User",
+      "destructive": true,
+      "requiredBody": [
+        "content"
+      ],
+      "bodyNote": "Storefront route: posts a review as the authenticated user (needs a qualifying order unless guests may review); optional title, rating, item_id, order_hash. Requires confirm:true."
+    },
+    "update_own_review": {
+      "op": "public-shop/update-own-review",
+      "method": "PUT",
+      "path": "/public/reviews/{postId}/{reviewId}",
+      "summary": "Update The Current User's Review",
+      "destructive": false,
+      "bodyNote": "Storefront route: edits a review the authenticated user wrote."
+    },
+    "vote_review": {
+      "op": "public-shop/vote-review",
+      "method": "POST",
+      "path": "/public/reviews/vote/{reviewId}",
+      "summary": "Vote On A Review",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "reply_to_own_review": {
+      "op": "public-shop/reply-to-own-review",
+      "method": "POST",
+      "path": "/public/reviews/{postId}/{reviewId}/reply",
+      "summary": "Reply On A Review Thread",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
     }
   },
   "cart_checkout": {
@@ -2687,6 +3201,21 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/customer-profile/subscriptions/{subscription_uuid}/resume",
       "summary": "Resume Subscription",
       "destructive": false
+    },
+    "list_my_reviews": {
+      "op": "customer-profile/list-my-reviews",
+      "method": "GET",
+      "path": "/customer-profile/reviews",
+      "summary": "List The Current Customer's Reviews",
+      "destructive": false
+    },
+    "get_review_submission_form": {
+      "op": "customer-profile/get-review-submission-form",
+      "method": "GET",
+      "path": "/customer-profile/reviews/submission-form",
+      "summary": "Review Submission Form",
+      "destructive": false,
+      "bodyNote": "Pass query: {\"post_id\": <published product id>}. Answers 404 when reviews are disabled in FluentCart settings or the product is not published."
     }
   },
   "cart_licensing": {
@@ -2969,6 +3498,68 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/order_bump/{id}",
       "summary": "Update Order Bump",
       "destructive": false
+    },
+    "get_order_bump_settings": {
+      "op": "order-bumps/get-order-bump-settings",
+      "method": "GET",
+      "path": "/order_bump/settings",
+      "summary": "Order Bump Settings",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "save_order_bump_settings": {
+      "op": "order-bumps/save-order-bump-settings",
+      "method": "POST",
+      "path": "/order_bump/settings",
+      "summary": "Save Order Bump Settings",
+      "destructive": true,
+      "bodyNote": "Changes how order bumps show at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
+    },
+    "create_order_bump_template": {
+      "op": "order-bumps/create-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates",
+      "summary": "Create Order Bump Template",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "get_order_bump_template": {
+      "op": "order-bumps/get-order-bump-template",
+      "method": "GET",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Order Bump Template",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "update_order_bump_template": {
+      "op": "order-bumps/update-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Update Order Bump Template",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "delete_order_bump_template": {
+      "op": "order-bumps/delete-order-bump-template",
+      "method": "DELETE",
+      "path": "/order_bump/templates/{template_id}",
+      "summary": "Order Bump Template",
+      "destructive": true
+    },
+    "reset_order_bump_template": {
+      "op": "order-bumps/reset-order-bump-template",
+      "method": "POST",
+      "path": "/order_bump/templates/{template_id}/reset",
+      "summary": "Reset Order Bump Template",
+      "destructive": true
+    },
+    "update_order_bump_status": {
+      "op": "order-bumps/update-order-bump-status",
+      "method": "PUT",
+      "path": "/order_bump/{id}/status",
+      "summary": "Update Order Bump Status",
+      "destructive": true,
+      "bodyNote": "Turns an order bump on or off at checkout. FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape. Requires confirm:true."
     }
   },
   "cart_inventory": {
@@ -3014,6 +3605,14 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/inventory/update-stock",
       "summary": "Update Stock",
       "destructive": false
+    },
+    "list_inventory_variants": {
+      "op": "inventory/list-inventory-variants",
+      "method": "GET",
+      "path": "/inventory/variants",
+      "summary": "List Inventory Variants",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
     }
   },
   "cart_data_export": {
@@ -3072,6 +3671,22 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "path": "/data-export/subscriptions/schema",
       "summary": "Get Subscriptions Export Schema",
       "destructive": false
+    },
+    "get_accounting_export_schema": {
+      "op": "data-export/get-accounting-export-schema",
+      "method": "GET",
+      "path": "/data-export/accounting/schema",
+      "summary": "Accounting Export Schema",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
+    },
+    "export_accounting_batch": {
+      "op": "data-export/export-accounting-batch",
+      "method": "POST",
+      "path": "/data-export/accounting/batch",
+      "summary": "Export Accounting Batch",
+      "destructive": false,
+      "bodyNote": "FluentCart Pro route (2.3.5), found in the live route index; the request body is not documented — read the record first and send the same shape."
     }
   },
   "cart_pdf_templates": {

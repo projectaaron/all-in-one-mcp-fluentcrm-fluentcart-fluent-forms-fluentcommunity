@@ -363,3 +363,7 @@ whatsapp/create-whatsapp-template
 whatsapp/get-subscriber-whatsapp-messages
 whatsapp/list-whatsapp-templates
 whatsapp/send-subscriber-whatsapp-message
+settings/delete-audit-logs
+settings/export-audit-logs
+settings/get-audit-log-filters
+settings/get-audit-logs

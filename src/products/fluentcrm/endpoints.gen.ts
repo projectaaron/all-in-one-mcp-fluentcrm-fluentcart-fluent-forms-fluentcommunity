@@ -2216,6 +2216,34 @@ export const TOOL_ENDPOINTS: Record<string, Record<string, EndpointDef>> = {
       "summary": "Preview Double Opt-in",
       "destructive": false
     },
+    "delete_audit_logs": {
+      "op": "settings/delete-audit-logs",
+      "method": "DELETE",
+      "path": "/setting/audit-logs",
+      "summary": "Audit Logs",
+      "destructive": true
+    },
+    "export_audit_logs": {
+      "op": "settings/export-audit-logs",
+      "method": "POST",
+      "path": "/setting/audit-logs/export",
+      "summary": "Export Audit Logs",
+      "destructive": false
+    },
+    "get_audit_log_filters": {
+      "op": "settings/get-audit-log-filters",
+      "method": "GET",
+      "path": "/setting/audit-logs/filters",
+      "summary": "Audit Log Filters",
+      "destructive": false
+    },
+    "get_audit_logs": {
+      "op": "settings/get-audit-logs",
+      "method": "GET",
+      "path": "/setting/audit-logs",
+      "summary": "Audit Logs",
+      "destructive": false
+    },
     "get_mcp_config_snippet": {
       "op": "mcp/get-mcp-config-snippet",
       "method": "GET",

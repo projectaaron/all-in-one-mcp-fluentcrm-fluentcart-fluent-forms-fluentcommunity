@@ -10,7 +10,6 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { FluentApiError } from './errors.js';
 import type { FluentClient } from './http.js';
-import { OUTPUT_SHAPE } from './tool-factory.js';
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const MAX_REDIRECTS = 5;
@@ -352,7 +351,6 @@ export function registerWpMediaTools(server: McpServer, client: FluentClient): s
         alt_text: z.string().optional().describe('Accessibility alt text to set after upload'),
         ...SHAPING_SHAPE,
       },
-      outputSchema: OUTPUT_SHAPE,
       annotations: { title: 'Upload Image From URL', readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     guard('wp_media_upload_from_url', (args: { source_url: string; filename?: string; title?: string; alt_text?: string } & Shaping) =>
@@ -368,7 +366,6 @@ export function registerWpMediaTools(server: McpServer, client: FluentClient): s
         id: z.union([z.string(), z.number()]).describe('Attachment ID, e.g. 92401'),
         ...SHAPING_SHAPE,
       },
-      outputSchema: OUTPUT_SHAPE,
       annotations: { title: 'Get Media', readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     guard('wp_media_get', (args: { id: string | number } & Shaping) =>
@@ -386,7 +383,6 @@ export function registerWpMediaTools(server: McpServer, client: FluentClient): s
         per_page: z.number().int().min(1).max(100).optional().describe('Items per page (default 20)'),
         ...SHAPING_SHAPE,
       },
-      outputSchema: OUTPUT_SHAPE,
       annotations: { title: 'List Media', readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     guard('wp_media_list', (args: { query?: Record<string, unknown>; page?: number; per_page?: number } & Shaping) =>
@@ -418,7 +414,6 @@ export function registerWpMediaTool(server: McpServer, client: FluentClient): vo
         per_page: z.number().int().min(1).max(100).optional().describe('Items per page for list_media (default 20)'),
         ...SHAPING_SHAPE,
       },
-      outputSchema: OUTPUT_SHAPE,
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     async (args) => {
@@ -439,8 +434,8 @@ export function registerWpMediaTool(server: McpServer, client: FluentClient): vo
 }
 
 /** Map entries for the media tools, for the tool_map / TOOL_MAP.md renderers. */
-export function wpMediaMapTools(mode: 'individual' | 'grouped') {
-  const n = (individual: string, grouped: string) => (mode === 'individual' ? individual : grouped);
+export function wpMediaMapTools(mode: 'individual' | 'grouped' | 'lean') {
+  const n = (individual: string, grouped: string) => (mode !== 'grouped' ? individual : grouped);
   return [
     { name: n('wp_media_upload_from_url', 'wp_media.upload_from_url'), summary: 'Upload an image from a URL (server-side fetch)', params: ['source_url'], destructive: false, paginated: false },
     { name: n('wp_media_get', 'wp_media.get_media'), summary: 'Get one media attachment', params: ['id'], destructive: false, paginated: false },

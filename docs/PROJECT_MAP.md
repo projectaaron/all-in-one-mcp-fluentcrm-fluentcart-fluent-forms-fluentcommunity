@@ -36,6 +36,8 @@ fluentMCP/
 │   │   ├── tool-factory.ts       # Shared executeAction (path substitution, pagination
 │   │   │                         #   defaults, confirm gating, shaping) + the legacy grouped
 │   │   │                         #   registration (one tool per area, action enum)
+│   │   ├── lean.ts               # Lean mode: capture the individual tools, serve them via
+│   │   │                         #   describe_tool + run_read/run_write/run_destructive
 │   │   ├── action-tools.ts       # Individual registration (default): one tool per operation —
 │   │   │                         #   deterministic <area>_<operation> names, focused schemas,
 │   │   │                         #   per-operation annotations
@@ -67,8 +69,10 @@ fluentMCP/
 │       │                         #   see scripts/gen-fluentbooking-docs.mjs)
 │       ├── fluentaffiliate/      # Same layout (live route index + free plugin source —
 │       │                         #   see scripts/gen-fluentaffiliate-docs.mjs)
+│       ├── fluentplayer/         # Same layout (live route index + free plugin source —
+│       │                         #   see scripts/gen-fluentplayer-docs.mjs)
 │       └── _template/            # Scaffold (.tpl files, ignored by tsc/generators)
-├── tests/                        # Vitest, mocked HTTP, no network — 597 tests
+├── tests/                        # Vitest, mocked HTTP, no network — 640 tests
 │   ├── helpers.ts                # mockFetch + client factory
 │   ├── core/*.test.ts            # http, config, shape, factory, verify (via in-memory MCP client)
 │   ├── products.test.ts          # Table-driven (grouped handler): EVERY action × routing/gating
@@ -85,6 +89,7 @@ fluentMCP/
 │   ├── gen-fluentsupport-docs.mjs # Fluent Support inventory from the live route index
 │   ├── gen-fluentbooking-docs.mjs # FluentBooking inventory (official docs + optional live check)
 │   ├── gen-fluentaffiliate-docs.mjs # FluentAffiliate inventory (live route index + free plugin source)
+│   ├── gen-fluentplayer-docs.mjs # FluentPlayer inventory (live route index + free plugin source)
 │   ├── gen-tool-catalog.mjs      # dist registry -> docs/TOOL_MAP.md + TOOL_CATALOG.md + manifest sync
 │   ├── smoke-test.mjs            # Post-install READ-ONLY smoke test over stdio
 │   └── *-operations.txt          # Discovered operation lists (ordering + offline fallback)
@@ -103,7 +108,7 @@ fluentMCP/
 │   ├── api-reference/            # GENERATED per-product endpoint inventories (endpoints.json + overview);
 │   │                         #   schemas live in WPManageNinja's own docs (see README → API references)
 │   │   ├── <product>.md          # Overviews (fluentcrm, fluentcart, wpsocialninja,
-│   │   │                         #   fluentforms, fluentcommunity, fluentsupport, fluentbooking, fluentaffiliate)
+│   │   │                         #   fluentforms, fluentcommunity, fluentsupport, fluentbooking, fluentaffiliate, fluentplayer)
 │   │   ├── <product>/            # Per-endpoint docs + endpoints.json
 │   │   ├── auth.md               # Confirmed auth models (hand-written)
 │   │   └── MAINTAINING.md        # How scraping works + how to refresh (hand-written)

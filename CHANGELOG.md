@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.9.0 — 2026-12-11
+
+### Added
+- **FluentPlayer**, the ninth product: `player_*`, 8 areas, 161 operations
+  (media, playlists, presets, analytics, settings and integrations, admin,
+  migrations, video hosting: Bunny, R2, Cloudflare Stream, Mux, Gumlet).
+  Inventory from the live route index and the free plugin's route file
+  (`scripts/gen-fluentplayer-docs.mjs`, with a live drift check). 40
+  operations confirm-gated (credential saves, MCP switch, migrations,
+  content rewrite, Mux signing keys, deletes);
+  `player_admin_install_mcp_adapter` locked by default (18 locked).
+- **Lean tool mode** (`FLUENT_TOOL_MODE=lean` or `/mcp/<token>/lean`): 7
+  tools instead of 2,062 (`describe_tool` plus `run_read`, `run_write`,
+  `run_destructive`), same gates, locks and validation; `tools/list` drops
+  from ~6.8 MB to ~6.7 KB. Opt-in: the default stays `individual`.
+
+- **FluentCart 2.3.5 routes** the vendor docs do not list yet (64 operations,
+  from the 2.3.5 source and the live route index of a Pro site): order
+  shipments (list, quote, create, update, delete, label, refresh tracking,
+  unconfirmed recheck/dismiss), shipping carriers, product reviews (admin
+  moderation and replies in `cart_products`, storefront reviews in
+  `cart_storefront`, the customer's own in `cart_customer_portal`),
+  `cart_orders_resend_receipt`, refund resync, mark-email-verified, checkout
+  field order, payment connection test, FluentHub MCP switch, and the Pro
+  pricing rules (`cart_coupons`), multi-currency and rates, S3-compatible
+  storage, order bump settings/templates/status, inventory variants,
+  accounting export and two product-comparison reports. Kept in
+  `docs/api-reference/fluentcart/supplement.json`, which
+  `scripts/gen-api-docs.mjs` now merges on every refresh. 31 of them are
+  confirm-gated (carrier quota, customer emails, money, credentials,
+  privilege); Pro bodies are route-named, not documented.
+
+### Changed
+- **No per-tool `outputSchema`**: it was half of the tool list, so the
+  individual `tools/list` is now ~3.3 MB instead of ~6.8 MB. Responses are
+  unchanged (`structuredContent` plus the same JSON in the text block).
+
+### Fixed
+- **`cart_shipping_get_class_profile` removed**: FluentCart's docs list
+  `GET /shipping/classes/{id}/profile`, but no FluentCart version registers
+  it (404). The supplement's exclude list keeps it out after doc refreshes.
+- **Sibling-route guard ignores case**, like WordPress route matching
+  (`preg_match('@^…$@i')`): `order_id: "Do-Bulk-Action"` on
+  `cart_orders_update` is refused like `do-bulk-action`, instead of reaching
+  the confirm-gated bulk route.
+
+
 ## 1.8.2 — 2026-12-07
 
 ### Changed
